@@ -456,7 +456,7 @@ export const startOrbitScene = (canvas: HTMLCanvasElement, castCanvas: HTMLCanva
             view.coreX = ((current.x + 1) / 2) * view.width;
             view.coreY = ((1 - current.y) / 2) * view.height;
             updateCast(cast, castPoses, view, dom, from, to, mix);
-            const workWeight = (from === dom.workStage ? 1 - mix : 0) + (to === dom.workStage ? (from === to ? 0 : mix) : 0);
+            const workWeight = (from === dom.workStage ? 1 - mix : 0) + (to === dom.workStage && from !== to ? mix : 0);
             updateCastLabel(dom, view, cast, Math.min(workWeight, 1), castLabel);
             placeCast(mix < 0.5 ? from : to);
         }
@@ -598,7 +598,9 @@ export const startOrbitScene = (canvas: HTMLCanvasElement, castCanvas: HTMLCanva
         surface?.dispose();
         scene.traverse(object => {
             if (object instanceof Mesh || object instanceof Points || object instanceof LineSegments) {
-                object.geometry.dispose();
+                if (object.geometry instanceof BufferGeometry) {
+                    object.geometry.dispose();
+                }
                 if (object.material instanceof ShaderMaterial) {
                     object.material.dispose();
                 }

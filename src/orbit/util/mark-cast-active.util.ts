@@ -2,8 +2,8 @@ export const markCastActive = (elements: readonly HTMLElement[], index: number, 
     if (index === previous) {
         return previous;
     }
-    elements[previous]?.removeAttribute('data-cast-active');
-    elements[index]?.setAttribute('data-cast-active', '');
+    elements[previous]?.toggleAttribute('data-cast-active', false);
+    elements[index]?.toggleAttribute('data-cast-active', true);
 
     return index;
 };

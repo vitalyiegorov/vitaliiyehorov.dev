@@ -4,10 +4,10 @@ Personal landing page of Vitalii Yehorov. One Next.js 16 app at the repo root, d
 
 ## Stack
 
-- Next.js 16.4 (App Router, Cache Components, React Compiler), React 19.3, TypeScript 7 strict, Tailwind CSS 4 (CSS-first `@theme inline` in `src/app/globals.css`).
+- Next.js 16.5 (App Router, Cache Components, React Compiler), React 19.3, TypeScript 7 strict, Tailwind CSS 4 (CSS-first `@theme inline` in `src/app/globals.css`).
 - three.js for the fixed WebGL "agent fleet in orbit" scene, loaded lazily on the client after idle. Scroll drives the scene through keyframes in `src/orbit/constant/orbit-frames.constant.ts`.
 - Foreground motion is CSS only: scroll-driven animations (`animation-timeline: view()/scroll()`) behind `@supports` and `prefers-reduced-motion: no-preference`.
-- pnpm, Node 24. Read the version-matched Next.js docs in `node_modules/next/dist/docs/` before relying on memory for a Next API.
+- Bun 1.5.0 for install, scripts, format, lint and type check (`bun fmt`, `bun lint`, `bun check`); Next.js and Playwright run on Node 24, so `src/` uses no Bun APIs. Read the version-matched Next.js docs in `node_modules/next/dist/docs/` before relying on memory for a Next API.
 
 ## Conventions
 
@@ -15,7 +15,7 @@ Personal landing page of Vitalii Yehorov. One Next.js 16 app at the repo root, d
 - No comments in source.
 - Server components by default. `'use client'` only for the canvas (`orbit-stage`) and the stat counters.
 - Explicit, flat JSX with copy inline in the section that renders it. No config arrays mapped into JSX for content.
-- 4-space indent, single quotes, 140 columns (oxfmt). oxlint runs type-aware with `--deny-warnings`.
+- 4-space indent, single quotes, 140 columns (`.oxfmtrc.json`). `bun lint` runs type-aware with `--deny-warnings` (`.oxlintrc.json`). No disable comments; rules that are off are recorded in `docs/lint-rejected-rules.md`.
 - Colours are OKLCH CSS variables; one accent (lime). Fonts: Bricolage Grotesque (display/body), Geist Mono (telemetry labels).
 - Every user-visible change keeps: one h1, landmarks, visible `:focus-visible`, AA contrast, no horizontal scroll at 390px, full content under reduced motion, a CSS fallback without WebGL.
 - PR and issue screenshots and videos go on GitHub itself: attach them with the GitHub CLI `--attach` flag (gh ≥ 2.99). `gh pr create|edit|comment` and `gh issue create|comment` accept repeatable `--attach './before.png#Alt text'`; reference the file in the body as Markdown, `![Before](./before.png)`, outside code spans, and gh swaps in the uploaded URL. This works in private repos, so never push media to a branch (`pr-media`, `media/*`, `pr-assets/*`) or to another repo. Never upload real user data. Uploading needs a user login (`gh auth login`); GitHub App installation tokens cannot upload attachments, so without a user login ask the owner to attach the media, never push it to a branch.
@@ -26,10 +26,11 @@ The repo is public. Never publish: phone numbers, private email addresses, "open
 
 ## Commands
 
-- `pnpm dev` / `pnpm build` / `pnpm start`
-- `pnpm check` runs `fmt:check`, `ts` and `lint`
-- `pnpm test:e2e` runs Playwright (desktop 1440x900 and mobile 390x844) against the production build; run `pnpm build` first
-- Commits follow Conventional Commits (commitlint on commit-msg). pre-commit runs lint-staged and `pnpm ts`. Never use `--no-verify`.
+- `bun install --frozen-lockfile`
+- `bun run dev` / `bun run build` / `bun run start`
+- `bun run check` runs `fmt:check`, `ts`, `lint`, `deadcode` (knip) and `cpd` (jscpd); `bun run fmt` formats
+- `bun run test:e2e` runs Playwright (desktop 1440x900 and mobile 390x844) against the production build; run `bun run build` first. `bun test` is not used: there are no unit tests, and it would pick up the Playwright specs
+- Commits follow Conventional Commits (commitlint on commit-msg). pre-commit runs lint-staged and `bun run ts`. Never use `--no-verify`.
 
 ## Skills
 

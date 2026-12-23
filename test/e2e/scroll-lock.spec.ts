@@ -25,7 +25,13 @@ const settle = (page: Page): Promise<void> =>
     page.evaluate(
         () =>
             new Promise<void>(resolve => {
-                requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            resolve();
+                        });
+                    });
+                });
             })
     );
 

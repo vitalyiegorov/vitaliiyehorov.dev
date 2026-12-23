@@ -1,5 +1,4 @@
 {
-    "$schema": "./node_modules/oxfmt/configuration_schema.json",
     "singleQuote": true,
     "jsxSingleQuote": false,
     "printWidth": 140,
@@ -21,7 +20,7 @@
     "ignorePatterns": [
         ".agents/**",
         ".claude/**",
-        "pnpm-lock.yaml",
+        "bun.lock",
         "skills-lock.json",
         "next-env.d.ts",
         "playwright-report/**",
