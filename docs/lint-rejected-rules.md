@@ -1,6 +1,6 @@
 # Lint rules that are off
 
-Measured with `bun lint` 1.5.0, type-aware, on 2026-12-23. Every rule is `error` or `off` in `.oxlintrc.json`.
+Measured with `bun lint` 1.5.0, type-aware, on 2026-12-23. The rules below are off in `.oxlintrc.json`, or off because no enabled category includes them.
 Turn a rule on again when its hits reach zero.
 
 ## Off everywhere
@@ -24,7 +24,7 @@ Turn a rule on again when its hits reach zero.
 | ---------------------------------- | ------------------------------------------ | ---: | ------------------------------------------------------- |
 | `max-lines` (300)                  | `src/orbit/util/start-orbit-scene.util.ts` |    1 | Known debt: split the scene.                            |
 | `import/max-dependencies`          | `src/orbit/util/start-orbit-scene.util.ts` |    1 | Known debt: split the scene.                            |
-| `typescript/no-non-null-assertion` | `test/**`                                  |    4 | `evaluate` callbacks query elements the page must have. |
+| `typescript/no-non-null-assertion` | `test/**/*.ts`                             |    4 | `evaluate` callbacks query elements the page must have. |
 | `no-await-in-loop`                 | `test/**/*.ts`                             |    - | Browser steps run in order.                             |
 | `nextjs/no-html-link-for-pages`    | `site-header`, `lost-section`              |    - | Existing plain links to `/` and its sections.           |
 | `import/no-default-export`         | `src/app/**`, `*.config.*`                 |    - | The framework or tool requires a default export.        |

@@ -149,13 +149,10 @@
         "typescript/prefer-string-starts-ends-with": "error",
         "typescript/use-unknown-in-catch-callback-variable": "error",
         "typescript/no-non-null-asserted-nullish-coalescing": "error",
-        "max-params": "off",
         "max-lines-per-function": "off",
         "require-await": "off",
         "typescript/require-await": "off",
         "typescript/strict-boolean-expressions": "off",
-        "typescript/prefer-destructuring": "off",
-        "typescript/promise-function-async": "off",
         "typescript/prefer-readonly-parameter-types": "off",
         "unicorn/no-useless-undefined": "off",
         "unicorn/prefer-number-coercion": "off"
@@ -192,12 +189,7 @@
         {
             "files": ["test/**/*.ts"],
             "rules": {
-                "no-await-in-loop": "off"
-            }
-        },
-        {
-            "files": ["test/**"],
-            "rules": {
+                "no-await-in-loop": "off",
                 "typescript/no-non-null-assertion": "off",
                 "max-lines": [
                     "error",

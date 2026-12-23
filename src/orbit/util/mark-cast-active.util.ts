@@ -2,14 +2,8 @@ export const markCastActive = (elements: readonly HTMLElement[], index: number, 
     if (index === previous) {
         return previous;
     }
-    const left = elements[previous];
-    const entered = elements[index];
-    if (left) {
-        delete left.dataset.castActive;
-    }
-    if (entered) {
-        entered.dataset.castActive = '';
-    }
+    elements[previous]?.toggleAttribute('data-cast-active', false);
+    elements[index]?.toggleAttribute('data-cast-active', true);
 
     return index;
 };
