@@ -17,7 +17,9 @@ const scrollThrough = async (page: Page): Promise<void> => {
         const step = Math.round(window.innerHeight * 0.8);
         for (let top = 0; top < document.documentElement.scrollHeight; top += step) {
             window.scrollTo({ top, behavior: 'instant' });
-            await new Promise(resolve => setTimeout(resolve, 60));
+            await new Promise(resolve => {
+                setTimeout(resolve, 60);
+            });
         }
     });
 };
@@ -76,7 +78,7 @@ const disableWebgl = async (page: Page): Promise<void> => {
     await page.addInitScript(() => {
         const original: unknown = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'getContext')?.value;
         Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
-            value(this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+            value(this: HTMLCanvasElement, type: string, ...rest: unknown[]): unknown {
                 return type.startsWith('webgl') || typeof original !== 'function' ? null : Reflect.apply(original, this, [type, ...rest]);
             }
         });
@@ -168,7 +170,7 @@ test('numbers the progress rail like the sections', async ({ page }, testInfo) =
         ['contact', '06']
     ] as const) {
         await page.evaluate(section => {
-            const element = document.getElementById(section);
+            const element = document.querySelector(`#${section}`);
             window.scrollTo({ top: (element?.getBoundingClientRect().top ?? 0) + window.scrollY + 40, behavior: 'instant' });
         }, id);
         await expect(current).toHaveText(label);

@@ -36,8 +36,8 @@ const writeFleet = (pose: CastPose, view: CastView, layer: CastLayer, weight: nu
         if (index < view.workCount) {
             const orbit = projectOrbit[index % projectOrbit.length] ?? 0;
             const angle = (projectPhase[index % projectPhase.length] ?? 0) + Math.sin(time * 0.22 + index * 1.3) * 0.05;
-            const radius = (orbitRadius[orbit] ?? 1) * reach;
-            const tilt = orbitTilt[orbit] ?? 0;
+            const radius = orbitRadius[orbit] * reach;
+            const tilt = orbitTilt[orbit];
             const depth = Math.sin(angle);
             const glow = at(view.workGlow, index);
             setCastPoint(

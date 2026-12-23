@@ -7,12 +7,15 @@
         "dev": "next dev",
         "build": "next build",
         "start": "next start",
-        "ts": "tsc --noEmit",
-        "lint": "oxlint --type-aware --deny-warnings",
-        "fmt": "oxfmt",
-        "fmt:check": "oxfmt --check",
+        "typegen": "next typegen",
+        "ts": "next typegen && bun check --no-script",
+        "lint": "next typegen && bun lint --no-script --type-aware --deny-warnings && ! git grep --untracked -nE '(oxlint|eslint)-disable|jscpd:ignore' -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' '*.mts' '*.cts'",
+        "fmt": "bun fmt --no-script",
+        "fmt:check": "bun fmt --no-script --check",
+        "deadcode": "knip",
+        "cpd": "jscpd",
         "test:e2e": "playwright test",
-        "check": "pnpm fmt:check && pnpm ts && pnpm lint",
+        "check": "bun run fmt:check && bun run ts && bun run lint && bun run deadcode && bun run cpd",
         "prepare": "husky"
     },
     "dependencies": {
@@ -35,16 +38,16 @@
         "@types/three": "0.187.0",
         "babel-plugin-react-compiler": "1.0.0",
         "husky": "9.1.7",
+        "jscpd": "5.4.4",
+        "knip": "6.57.0",
         "lint-staged": "17.6.0",
-        "oxfmt": "0.78.0",
-        "oxlint": "1.93.0",
-        "oxlint-tsgolint": "7.0.2006",
         "tailwindcss": "4.3.4",
         "typescript": "7.0.2"
     },
     "engines": {
-        "node": ">=24.22.0",
-        "pnpm": ">=12"
+        "bun": "1.5.0",
+        "node": ">=24.22.0"
     },
-    "packageManager": "pnpm@12.14.0"
+    "packageManager": "bun@1.5.0",
+    "trustedDependencies": []
 }

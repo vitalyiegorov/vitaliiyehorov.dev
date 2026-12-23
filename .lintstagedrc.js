@@ -8,8 +8,10 @@ export default {
         }
         const scripts = fileNames.filter(fileName => /\.(?:[cm]?[jt]s|[jt]sx)$/u.test(fileName));
         const lint =
-            scripts.length > 0 ? [`oxlint --type-aware --fix --deny-warnings --no-error-on-unmatched-pattern ${quote(scripts)}`] : [];
+            scripts.length > 0
+                ? [`bun lint --no-script --type-aware --fix --deny-warnings --no-error-on-unmatched-pattern ${quote(scripts)}`]
+                : [];
 
-        return [...lint, `oxfmt --no-error-on-unmatched-pattern ${quote(fileNames)}`];
+        return [...lint, `bun fmt --no-script --no-error-on-unmatched-pattern ${quote(fileNames)}`];
     }
 };

@@ -32,7 +32,7 @@ export default defineConfig({
         }
     ],
     webServer: {
-        command: `pnpm exec next start -p ${port}`,
+        command: `bunx --no-install next start -p ${port}`,
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 60_000
