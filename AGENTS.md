@@ -4,7 +4,7 @@ Personal landing page of Vitalii Yehorov. One Next.js 16 app at the repo root, d
 
 ## Stack
 
-- Next.js 16.4 (App Router, Cache Components, React Compiler), React 19.3, TypeScript 7 strict, Tailwind CSS 4 (CSS-first `@theme inline` in `src/app/globals.css`).
+- Next.js 16.5 (App Router, Cache Components, React Compiler), React 19.3, TypeScript 7 strict, Tailwind CSS 4 (CSS-first `@theme inline` in `src/app/globals.css`).
 - three.js for the fixed WebGL "agent fleet in orbit" scene, loaded lazily on the client after idle. Scroll drives the scene through keyframes in `src/orbit/constant/orbit-frames.constant.ts`.
 - Foreground motion is CSS only: scroll-driven animations (`animation-timeline: view()/scroll()`) behind `@supports` and `prefers-reduced-motion: no-preference`.
 - Bun 1.5.0 for install, scripts, format, lint and type check (`bun fmt`, `bun lint`, `bun check`); Next.js and Playwright run on Node 24, so `src/` uses no Bun APIs. Read the version-matched Next.js docs in `node_modules/next/dist/docs/` before relying on memory for a Next API.
