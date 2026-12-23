@@ -1,0 +1,12 @@
+{
+    "$schema": "https://turborepo.org/schema.json",
+    "tasks": {
+        "lint:repo": {},
+        "ts:repo": {},
+        "build:repo": {
+            "inputs": ["$TURBO_DEFAULT$", ".env*"],
+            "env": ["VERCEL", "VERCEL_*"],
+            "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+        }
+    }
+}

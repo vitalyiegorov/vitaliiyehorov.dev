@@ -5,10 +5,13 @@
     "type": "module",
     "scripts": {
         "dev": "next dev",
-        "build": "next build",
+        "build": "turbo run build:repo",
+        "build:repo": "next build",
         "start": "next start",
-        "ts": "next typegen && bun check --no-script",
-        "lint": "next typegen && bun lint --no-script --deny-warnings && ! git grep --untracked -nE '(oxlint|eslint)-disable|jscpd:ignore' -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' '*.mts' '*.cts'",
+        "ts": "turbo run ts:repo",
+        "ts:repo": "next typegen && bun check --no-script",
+        "lint": "turbo run lint:repo",
+        "lint:repo": "next typegen && bun lint --no-script --deny-warnings && ! git --no-pager grep --untracked -nE '(oxlint|eslint)-disable|jscpd:ignore' -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' '*.mts' '*.cts'",
         "fmt": "bun fmt --no-script",
         "fmt:check": "bun fmt --no-script --check",
         "deadcode": "knip",
@@ -41,6 +44,7 @@
         "knip": "6.57.0",
         "lint-staged": "17.7.1",
         "tailwindcss": "4.3.5",
+        "turbo": "2.11.17",
         "typescript": "7.1.2"
     },
     "engines": {

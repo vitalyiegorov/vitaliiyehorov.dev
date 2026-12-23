@@ -30,6 +30,7 @@ The repo is public. Never publish: phone numbers, private email addresses, "open
 - `bun run dev` / `bun run build` / `bun run start`
 - `bun run check` runs `fmt:check`, `ts`, `lint`, `deadcode` (knip) and `cpd` (jscpd); `bun run fmt` formats
 - `bun run test:e2e` runs Playwright (desktop 1440x900 and mobile 390x844) against the production build; run `bun run build` first. `bun test` is not used: there are no unit tests, and it would pick up the Playwright specs
+- `ts`, `lint` and `build` run through Turborepo and are cached. Run checks only through these root scripts, never `tsc`, `bun check`, `bun lint` or `oxlint` directly.
 - Commits follow Conventional Commits (commitlint on commit-msg). pre-commit runs lint-staged and `bun run ts`. Never use `--no-verify`.
 
 ## Skills
