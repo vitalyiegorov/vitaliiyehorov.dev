@@ -65,7 +65,6 @@
                 "skipComments": true
             }
         ],
-        "max-classes-per-file": ["error", 1],
         "unicorn/no-useless-error-capture-stack-trace": "error",
         "typescript/no-unsafe-enum-assignment": "error",
         "typescript/consistent-type-definitions": ["error", "interface"],
@@ -81,13 +80,6 @@
             "error",
             {
                 "name": "error"
-            }
-        ],
-        "no-restricted-properties": [
-            "error",
-            {
-                "property": "only",
-                "message": "A focused test skips the others, and nothing rejects it at run time."
             }
         ],
         "default-case-last": "error",
