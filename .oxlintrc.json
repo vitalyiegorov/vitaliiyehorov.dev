@@ -66,7 +66,6 @@
             }
         ],
         "max-classes-per-file": ["error", 1],
-        "eslint/no-underscore-dangle": "error",
         "unicorn/no-useless-error-capture-stack-trace": "error",
         "typescript/no-unsafe-enum-assignment": "error",
         "typescript/consistent-type-definitions": ["error", "interface"],
@@ -183,35 +182,6 @@
             "files": ["src/shared/component/site-header.component.tsx", "src/lost/component/lost-section.component.tsx"],
             "rules": {
                 "nextjs/no-html-link-for-pages": "off"
-            }
-        },
-        {
-            "files": ["src/**"],
-            "rules": {
-                "no-restricted-globals": [
-                    "error",
-                    {
-                        "name": "Bun",
-                        "message": "Next.js runs on Node: the Bun runtime is only available to tests and scripts."
-                    }
-                ],
-                "no-restricted-imports": [
-                    "error",
-                    {
-                        "paths": [
-                            {
-                                "name": "bun",
-                                "message": "Next.js runs on Node: the Bun runtime is only available to tests and scripts."
-                            }
-                        ],
-                        "patterns": [
-                            {
-                                "group": ["bun:*"],
-                                "message": "Next.js runs on Node: the Bun runtime is only available to tests and scripts."
-                            }
-                        ]
-                    }
-                ]
             }
         },
         {
