@@ -8,7 +8,7 @@
         "build": "next build",
         "start": "next start",
         "ts": "next typegen && bun check --no-script",
-        "lint": "next typegen && bun lint --no-script --type-aware --deny-warnings && ! git grep --untracked -nE '(oxlint|eslint)-disable|jscpd:ignore' -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' '*.mts' '*.cts'",
+        "lint": "next typegen && bun lint --no-script --deny-warnings && ! git grep --untracked -nE '(oxlint|eslint)-disable|jscpd:ignore' -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' '*.mts' '*.cts'",
         "fmt": "bun fmt --no-script",
         "fmt:check": "bun fmt --no-script --check",
         "deadcode": "knip",

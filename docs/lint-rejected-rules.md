@@ -14,18 +14,20 @@ Turn a rule on again when its hits reach zero.
 | `typescript/prefer-destructuring`            |    6 | Style preference.                                                         |
 | `typescript/strict-boolean-expressions`      |    4 | Off in the fleet standard.                                                |
 | `unicorn/no-useless-undefined`               |    4 | `consistent-return` requires the explicit `return undefined` in effects.  |
-| `typescript/require-await`                   |    2 | Next.js types `headers` and `rewrites` as promise-returning.              |
+| `require-await`, `typescript/require-await`  |    2 | Next.js types `headers` and `rewrites` as promise-returning.              |
+| `react/react-in-jsx-scope`                   |    - | The JSX runtime needs no import.                                          |
 | `unicorn/prefer-number-coercion`             |    1 | Wrong fix: `Number('24px')` is `NaN`, `parseFloat` reads the pixel value. |
 
 ## Off for some paths
 
-| Rule                               | Path                                           | Hits | Reason                                                  |
-| ---------------------------------- | ---------------------------------------------- | ---: | ------------------------------------------------------- |
-| `max-lines` (300)                  | `src/orbit/util/start-orbit-scene.util.ts`     |    1 | Known debt: split the scene.                            |
-| `import/max-dependencies`          | `src/orbit/util/start-orbit-scene.util.ts`     |    1 | Known debt: split the scene.                            |
-| `typescript/no-non-null-assertion` | `test/**`                                      |    4 | `evaluate` callbacks query elements the page must have. |
-| `typescript/no-unsafe-*`           | `**/*.{js,mjs,cjs}`                            |   14 | Untyped JavaScript (`.lintstagedrc.js`).                |
-| `import/no-default-export`         | `src/app/**`, `*.config.*`, `.lintstagedrc.js` |    - | The framework or tool requires a default export.        |
+| Rule                               | Path                                       | Hits | Reason                                                  |
+| ---------------------------------- | ------------------------------------------ | ---: | ------------------------------------------------------- |
+| `max-lines` (300)                  | `src/orbit/util/start-orbit-scene.util.ts` |    1 | Known debt: split the scene.                            |
+| `import/max-dependencies`          | `src/orbit/util/start-orbit-scene.util.ts` |    1 | Known debt: split the scene.                            |
+| `typescript/no-non-null-assertion` | `test/**`                                  |    4 | `evaluate` callbacks query elements the page must have. |
+| `no-await-in-loop`                 | `test/**/*.ts`                             |    - | Browser steps run in order.                             |
+| `nextjs/no-html-link-for-pages`    | `site-header`, `lost-section`              |    - | Existing plain links to `/` and its sections.           |
+| `import/no-default-export`         | `src/app/**`, `*.config.*`                 |    - | The framework or tool requires a default export.        |
 
 ## Not adopted from the fleet standard
 
