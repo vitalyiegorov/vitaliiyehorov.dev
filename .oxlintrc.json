@@ -168,7 +168,7 @@
     ],
     "overrides": [
         {
-            "files": ["src/shared/component/site-header.component.tsx", "src/lost/component/lost-section.component.tsx"],
+            "files": ["src/shared/component/site-header.component.tsx"],
             "rules": {
                 "nextjs/no-html-link-for-pages": "off"
             }
@@ -177,13 +177,6 @@
             "files": ["src/app/**", "*.config.{ts,js,mjs}"],
             "rules": {
                 "import/no-default-export": "off"
-            }
-        },
-        {
-            "files": ["src/orbit/util/start-orbit-scene.util.ts"],
-            "rules": {
-                "max-lines": "off",
-                "import/max-dependencies": "off"
             }
         },
         {

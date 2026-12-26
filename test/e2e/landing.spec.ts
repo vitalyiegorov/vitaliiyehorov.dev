@@ -2,14 +2,50 @@ import { expect, test } from '@playwright/test';
 
 import type { Page } from '@playwright/test';
 
-const expectVisible = async (page: Page, selector: string): Promise<void> => {
-    const items = page.locator(selector);
-    const count = await items.count();
-    expect(count, selector).toBeGreaterThan(0);
-    for (let index = 0; index < count; index += 1) {
-        await expect(items.nth(index)).toHaveCSS('opacity', '1');
-        await expect(items.nth(index)).toBeVisible();
-    }
+const workLinks = [
+    'https://apps.apple.com/app/id6757147597',
+    'https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie',
+    'https://www.budgie.at',
+    'https://github.com/budgie-at/budgie',
+    'https://apps.apple.com/app/id6449440933',
+    'https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu',
+    'https://www.suuudokuuu.com',
+    'https://github.com/vitalyiegorov/suuudokuuu',
+    'https://apps.apple.com/app/id6814132709',
+    'https://ponygarden.games',
+    'https://jointlens.ai',
+    'https://dutrst.me',
+    'https://unyoke.dev',
+    'https://github.com/vitalyiegorov/tart-runner-fleet',
+    'https://github.com/rnw-community/rnw-community',
+    'https://www.npmjs.com/org/rnw-community',
+    'https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Avitalyiegorov',
+    'https://github.com/callstackincubator/simlock',
+    'https://github.com/callstack/agent-device',
+    'https://github.com/MobAI-App/simslim'
+];
+
+const worlds = [
+    'hand',
+    'budgie',
+    'sudoku',
+    'pony',
+    'joint',
+    'trust',
+    'unyoke',
+    'packages',
+    'tooling',
+    'plan',
+    'fan',
+    'council',
+    'year',
+    'career',
+    'hello'
+];
+
+const goLive = async (page: Page): Promise<void> => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-scene', 'live', { timeout: 20_000 });
 };
 
 const scrollThrough = async (page: Page): Promise<void> => {
@@ -24,54 +60,17 @@ const scrollThrough = async (page: Page): Promise<void> => {
     });
 };
 
-const workLinks = [
-    'https://www.budgie.at',
-    'https://github.com/budgie-at/budgie',
-    'https://apps.apple.com/app/id6449440933',
-    'https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu',
-    'https://suuudokuuu.com',
-    'https://github.com/vitalyiegorov/suuudokuuu',
-    'https://apps.apple.com/app/id6814132709',
-    'https://jointlens.ai',
-    'https://github.com/rnw-community/rnw-community',
-    'https://unyoke.dev',
-    'https://github.com/vitalyiegorov/tart-runner-fleet',
-    'https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Avitalyiegorov',
-    'https://github.com/callstackincubator/simlock',
-    'https://github.com/callstack/agent-device',
-    'https://github.com/MobAI-App/simslim'
-];
-
-const expectContent = async (page: Page): Promise<void> => {
+const expectStills = async (page: Page): Promise<void> => {
+    await expect(page.locator('html')).toHaveAttribute('data-scene', 'off', { timeout: 15_000 });
+    await expect(page.locator('.fleet-canvas')).toHaveCSS('opacity', '0');
     await scrollThrough(page);
-    await expectVisible(page, '#method ol > li');
-    await expectVisible(page, '#career ol > li');
-    await expectVisible(page, '#work ol > li');
-    await expect(page.locator('#work ol > li')).toHaveCount(7);
-    const hrefs = await page.locator('#work ol > li a').evaluateAll(links => links.map(link => link.getAttribute('href')));
-    expect(hrefs).toEqual(workLinks);
-};
-
-const workColors = (page: Page): Promise<number> =>
-    page.locator('#work ol > li h3').evaluateAll(titles => new Set(titles.map(title => getComputedStyle(title).color)).size);
-
-const railOpacity = (page: Page): Promise<string[]> =>
-    page.locator('#career .rail-dot').evaluateAll(dots => dots.map(dot => getComputedStyle(dot).opacity));
-
-const hiddenRail = ['0', '0', '0', '0', '0'];
-const shownRail = ['1', '1', '1', '1', '1'];
-
-const expectOneTimeline = async (page: Page, scene: boolean): Promise<void> => {
-    await expect(page.locator('.orbit-canvas')).toHaveAttribute('data-career', scene ? 'on' : 'off');
-    await expect.poll(() => railOpacity(page), { timeout: 10_000 }).toEqual(scene ? hiddenRail : shownRail);
-};
-
-const showCareer = async (page: Page): Promise<void> => {
-    await expect(page.locator('.orbit-stage')).toHaveAttribute('data-state', 'live', { timeout: 15_000 });
-    await page
-        .locator('#career ol > li')
-        .nth(1)
-        .evaluate(entry => entry.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const stills = page.locator('.slot-still');
+    await expect(stills).toHaveCount(worlds.length);
+    for (const still of await stills.all()) {
+        await still.scrollIntoViewIfNeeded();
+        await expect(still).toBeVisible();
+        await expect.poll(() => still.evaluate(image => image instanceof HTMLImageElement && image.naturalWidth > 0)).toBe(true);
+    }
 };
 
 const disableWebgl = async (page: Page): Promise<void> => {
@@ -85,142 +84,136 @@ const disableWebgl = async (page: Page): Promise<void> => {
     });
 };
 
-const expectMethodStep = async (page: Page, index: number): Promise<void> => {
-    const step = page.locator('#method [data-cast-step]').nth(index);
-    await expect(step).toHaveAttribute('data-cast-active', '');
-    await expect(page.locator('#method [data-cast-active]')).toHaveCount(1);
-    await expect(step.locator('.step-mark')).toHaveCSS('opacity', '1');
-    await expect
-        .poll(() =>
-            page
-                .locator('#method [data-cast-step] h3')
-                .evaluateAll(titles => new Set(titles.map(title => getComputedStyle(title).color)).size)
-        )
-        .toBe(2);
-};
-
-const centreMethodSteps = async (page: Page): Promise<void> => {
-    await page.evaluate(() => {
-        const top = document.querySelector('#method')!.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top, behavior: 'instant' });
-    });
-    await expectMethodStep(page, 0);
-    for (let index = 0; index < 3; index += 1) {
-        await page
-            .locator('#method [data-cast-step] h3')
-            .nth(index)
-            .evaluate(title => title.scrollIntoView({ block: 'center', behavior: 'instant' }));
-        await expectMethodStep(page, index);
-    }
-};
-
 test.beforeEach(async ({ page }) => {
     await page.route('**/_vercel/**', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
 });
 
-test('renders the hero with a single h1', async ({ page }) => {
+test('tells the story in order, one world per chapter', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle(/Vitalii Yehorov/u);
-    await expect(page.locator('h1')).toHaveCount(1);
+    const order = await page
+        .locator('[data-fleet]')
+        .evaluateAll(items => items.map(item => (item instanceof HTMLElement ? item.dataset.fleet : '')));
+    expect(order).toEqual(worlds);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Vitalii\s*Yehorov/u);
-    await expect(page.getByText('fleet of AI agents').first()).toBeVisible();
+    await expect(page.locator('#work ol > li')).toHaveCount(8);
+    await expect(page.locator('#method ol > li')).toHaveCount(3);
+    await expect(page.locator('#career ol > li')).toHaveCount(5);
+    await expect(page.locator('#numbers dl > div')).toHaveCount(2);
 });
 
-test('sets the hero sub-line as deliberate lines without orphan separators', async ({ page }, testInfo) => {
+test('links every project to its stores, site and source', async ({ page }) => {
     await page.goto('/');
-    const lines = await page.locator('#top p.max-w-md').evaluate(paragraph => {
-        const rows = new Map<number, string>();
-        const range = document.createRange();
-        const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
-        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-            const text = node.textContent ?? '';
-            for (let index = 0; index < text.length; index += 1) {
-                range.setStart(node, index);
-                range.setEnd(node, index + 1);
-                const rect = range.getClientRects()[0];
-                if (rect && rect.width > 0) {
-                    const top = Math.round(rect.top);
-                    rows.set(top, `${rows.get(top) ?? ''}${text[index]}`);
-                }
-            }
-        }
-
-        return [...rows.entries()].toSorted(([a], [b]) => a - b).map(([, row]) => row.trim());
-    });
-    expect(lines).toEqual(
-        testInfo.project.name === 'mobile'
-            ? ['Engineering Manager at ToolSense, Vienna', '15+ years · ex-founder, ex-CTO', 'still writes code']
-            : ['Engineering Manager at ToolSense, Vienna', '15+ years · ex-founder, ex-CTO · still writes code']
-    );
+    const hrefs = await page.locator('#work a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+    expect(hrefs).toEqual(workLinks);
 });
 
-test('numbers the progress rail like the sections', async ({ page }, testInfo) => {
+test('contact links point to email, LinkedIn, X and GitHub', async ({ page }) => {
     await page.goto('/');
-    if (testInfo.project.name === 'mobile') {
-        await expect(page.locator('[data-orbit-guard]')).toBeHidden();
-
-        return;
-    }
-    const current = page.locator('[data-orbit-guard] .rail-now > span:visible');
-    await expect(current).toHaveText('01');
-    await expect(page.locator('[data-orbit-guard] > .telemetry').last()).toHaveText('06');
-    for (const [id, label] of [
-        ['method', '03'],
-        ['work', '05'],
-        ['contact', '06']
-    ] as const) {
-        await page.evaluate(section => {
-            const element = document.querySelector(`#${section}`);
-            window.scrollTo({ top: (element?.getBoundingClientRect().top ?? 0) + window.scrollY + 40, behavior: 'instant' });
-        }, id);
-        await expect(current).toHaveText(label);
-    }
-});
-
-test('contact links point to LinkedIn, GitHub and email', async ({ page }) => {
-    await page.goto('/');
-    const expected = [
+    const contact = page.locator('#contact');
+    for (const [name, href] of [
+        ['vitalyiegorov@gmail.com', 'mailto:vitalyiegorov@gmail.com'],
         ['LinkedIn', 'https://www.linkedin.com/in/vitalii-iegorov'],
-        ['GitHub', 'https://github.com/vitalyiegorov'],
-        ['vitalyiegorov@gmail.com', 'mailto:vitalyiegorov@gmail.com']
-    ] as const;
-    for (const scope of ['#top', '#contact']) {
-        for (const [name, href] of expected) {
-            await expect(page.locator(scope).getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
-        }
+        ['X', 'https://x.com/vitalyiegorov'],
+        ['GitHub', 'https://github.com/vitalyiegorov']
+    ] as const) {
+        await expect(contact.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
     }
 });
 
-test('has no horizontal overflow', async ({ page }) => {
+test('has no horizontal overflow and keeps text inside the viewport', async ({ page }) => {
     await page.goto('/');
     await scrollThrough(page);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
+    const escaped = await page.evaluate(() => {
+        const wide = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        const out = [...document.querySelectorAll('main :is(h1 span, h2:not(.sr-only), h3, p, a, dt, dd)')].filter(element => {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            const rect = range.getBoundingClientRect();
+
+            return rect.width > 0 && (rect.left < -1 || rect.right > window.innerWidth + 1);
+        });
+
+        return { wide, out: out.map(element => element.textContent) };
+    });
+    expect(escaped).toEqual({ wide: 0, out: [] });
 });
 
-test('keeps every text element inside the viewport width', async ({ page }) => {
-    await page.goto('/');
-    await scrollThrough(page);
-    const escaped = await page.evaluate(
-        () =>
-            [...document.querySelectorAll('main :is(h1, h2, h3, p, a, dt, dd)')]
-                .map(element => element.getBoundingClientRect())
-                .filter(rect => rect.width > 0 && (rect.left < -1 || rect.right > window.innerWidth + 1)).length
+const titleClashes = async (page: Page): Promise<(string | null | undefined)[]> =>
+    page.evaluate(() =>
+        [...document.querySelectorAll('.world')]
+            .filter(item => {
+                const title = item.querySelector('.poster')?.getBoundingClientRect();
+                const copy = item.querySelector('.world-copy')?.getBoundingClientRect();
+
+                return !title || !copy || copy.top < title.bottom - 2;
+            })
+            .map(item => item.querySelector('.poster')?.textContent)
     );
-    expect(escaped).toBe(0);
-});
 
-test('fills the career rail as the section scrolls', async ({ page }) => {
+test('copy never overlaps the chapter title', async ({ page }) => {
     await page.goto('/');
-    const scale = (): Promise<number> =>
-        page.evaluate(() => new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.rail-fill')!).transform).d);
-    await page.evaluate(() => document.querySelector('#career')!.scrollIntoView({ behavior: 'instant', block: 'start' }));
-    await expect.poll(scale).toBeLessThan(0.9);
-    await page.evaluate(() => document.querySelector('#contact')!.scrollIntoView({ behavior: 'instant', block: 'start' }));
-    await expect.poll(scale).toBeGreaterThan(0.99);
+    expect(await titleClashes(page)).toEqual([]);
+    for (const [width, height] of [
+        [1280, 560],
+        [1366, 640],
+        [667, 375],
+        [844, 390],
+        [700, 600],
+        [320, 568],
+        [320, 240],
+        [390, 300]
+    ] as const) {
+        await page.setViewportSize({ width, height });
+        expect(await titleClashes(page), `${width}x${height}`).toEqual([]);
+        const cut = await page.evaluate(
+            () =>
+                [...document.querySelectorAll('.poster, .site-header a, .site-header button')].filter(element => {
+                    const range = document.createRange();
+                    range.selectNodeContents(element);
+
+                    return (
+                        Math.max(
+                            range.getBoundingClientRect().right,
+                            element.matches('.poster') ? 0 : element.getBoundingClientRect().right
+                        ) > window.innerWidth
+                    );
+                }).length
+        );
+        expect(cut, `${width}x${height}`).toBe(0);
+    }
 });
 
-test('logs no console errors while scrolling', async ({ page }) => {
+test('shows a visible focus ring on the footer link', async ({ page }) => {
+    await page.goto('/');
+    const link = page.getByRole('contentinfo').getByRole('link').last();
+    await link.focus();
+    await expect(link).toHaveCSS('outline-color', 'rgb(255, 255, 255)');
+});
+
+test('draws a loaded chapter while the one before it is still loading', async ({ page }) => {
+    await page.route('**/fleet/year.bin', async () => {
+        await new Promise(resolve => {
+            setTimeout(resolve, 60_000);
+        });
+    });
+    await page.goto('/#career');
+    await expect(page.locator('#career')).toHaveAttribute('data-built', '', { timeout: 20_000 });
+    await page.evaluate(() => {
+        window.scrollBy({ top: -0.4 * window.innerHeight, behavior: 'instant' });
+    });
+    await page.waitForTimeout(1500);
+    const clip = await page.locator('#career .slot').evaluate(slot => {
+        const { left, top, width } = slot.getBoundingClientRect();
+
+        return { x: Math.max(left, 0), y: top, width: Math.min(width, window.innerWidth) - 40, height: 200 };
+    });
+    const drawn = await page.screenshot({ clip });
+    await page.addStyleTag({ content: '.fleet-canvas { visibility: hidden }' });
+    const empty = await page.screenshot({ clip });
+    expect(drawn.length).toBeGreaterThan(empty.length * 1.5);
+});
+
+test('builds the live scene without console errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('console', message => {
         if (message.type() === 'error') {
@@ -228,227 +221,65 @@ test('logs no console errors while scrolling', async ({ page }) => {
         }
     });
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto('/');
-    await expect(page.locator('.orbit-stage')).toHaveAttribute('data-state', 'live', { timeout: 15_000 });
-    await expect(page.locator('.orbit-canvas')).toBeVisible();
-    await expect(page.locator('.orbit-canvas')).toHaveCSS('opacity', '1');
+    await goLive(page);
+    await expect(page.locator('#top')).toHaveAttribute('data-built', '');
+    await expect(page.locator('#top .slot-still')).toBeHidden();
+    await expect(page.locator('.fleet-canvas')).toHaveAttribute('aria-hidden', 'true');
     await scrollThrough(page);
-    await page.waitForTimeout(500);
+    await expect(page.locator('[data-fleet][data-built]')).toHaveCount(worlds.length, { timeout: 20_000 });
     expect(errors).toEqual([]);
 });
 
-test('keeps the scene decorative and the page structured', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('.orbit-stage')).toHaveAttribute('aria-hidden', 'true');
-    await expect(page.locator('main')).toHaveCount(1);
-    await expect(page.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main');
-    const schema = await page.locator('script[type="application/ld+json"]').textContent();
-    const parsed: unknown = JSON.parse(schema ?? '{}');
-    expect(parsed).toMatchObject({
-        '@graph': expect.arrayContaining([
-            expect.objectContaining({
-                '@type': 'Person',
-                name: 'Vitalii Yehorov',
-                jobTitle: 'Engineering Manager',
-                sameAs: expect.arrayContaining(['https://www.linkedin.com/in/vitalii-iegorov', 'https://github.com/vitalyiegorov'])
-            })
-        ])
-    });
-});
-
-test('shows the six trimmed sections', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('main > section')).toHaveCount(6);
-    await expect(page.locator('#numbers dl > div')).toHaveCount(4);
-    await expect(page.locator('#method ol > li')).toHaveCount(3);
-    await expect(page.locator('#principles')).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'jointlens.ai', exact: true })).toHaveAttribute('href', 'https://jointlens.ai');
-    await expect(page.getByText('Nodes 124 · Rings 04 · Link stable')).toHaveCount(0);
-});
-
-test('lets visitors pause the background motion', async ({ page }) => {
-    await page.goto('/');
+test('pauses and resumes the idle motion', async ({ page }) => {
+    await goLive(page);
     const toggle = page.getByRole('button', { name: 'Pause motion' });
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
     await toggle.click();
-    await expect(page.getByRole('button', { name: 'Resume motion' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'paused');
-    const hero = page.locator('.hero-exit').first();
-    const opacityAt = async (top: number): Promise<string> => {
-        await page.evaluate(value => window.scrollTo({ top: value, behavior: 'instant' }), top);
-        await page.waitForTimeout(150);
-        return hero.evaluate(element => getComputedStyle(element).opacity);
-    };
-    const resting = await opacityAt(0);
-    expect(resting).toBe('1');
-    expect(await opacityAt(360)).toBe(resting);
-    expect(await opacityAt(720)).toBe(resting);
-    await scrollThrough(page);
-    await expectVisible(page, '.reveal');
+    await toggle.click();
+    await expect(page.locator('html')).toHaveAttribute('data-motion', 'running');
 });
 
-test('redraws the scene after a resize while motion is paused', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('.orbit-stage')).toHaveAttribute('data-state', 'live', { timeout: 15_000 });
-    await page.getByRole('button', { name: 'Pause motion' }).click();
-    await expect(page.locator('html')).toHaveAttribute('data-motion', 'paused');
-    await page.evaluate(() => {
-        for (const selector of ['.grain', '.orbit-scrim', 'header', 'main', 'footer']) {
-            for (const element of document.querySelectorAll(selector)) {
-                if (element instanceof HTMLElement) {
-                    element.style.visibility = 'hidden';
-                }
-            }
-        }
-    });
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.waitForTimeout(500);
-    const shot = await page.locator('.orbit-stage').screenshot();
-    expect(shot.byteLength).toBeGreaterThan(20_000);
-});
-
-test('shows the full page without scroll-driven animation support', async ({ page }) => {
-    await page.route('**/*', async route => {
-        if (route.request().resourceType() !== 'document') {
-            return route.fallback();
-        }
-        const response = await route.fetch();
-        const body = (await response.text()).replace('<head>', '<head><style>* { animation: none !important; }</style>');
-        return route.fulfill({ response, body });
-    });
-    await page.goto('/');
-    await scrollThrough(page);
-    await expectVisible(page, '.reveal');
-    await expectVisible(page, '.step-body');
-    await expectVisible(page, '#method ol > li');
-    await expectVisible(page, '#career ol > li');
-    await expectVisible(page, '#work ol > li');
-});
-
-test.describe('with reduced motion', () => {
-    test.use({ reducedMotion: 'reduce' });
-
-    test('shows all content without scroll-driven motion', async ({ page }) => {
-        await page.goto('/');
-        for (const id of ['numbers', 'method', 'career', 'work', 'contact']) {
-            const section = page.locator(`#${id}`);
-            await section.scrollIntoViewIfNeeded();
-            await expect(section.locator('h2')).toBeAttached();
-        }
-        await expect(page.getByRole('heading', { name: 'Founder & CEO' })).toBeVisible();
-        await expect(page.getByRole('heading', { name: 'Budgie' })).toBeVisible();
-        await expect(page.locator('.orbit-stage')).toHaveAttribute('data-state', 'live', { timeout: 15_000 });
-        await expect.poll(() => railOpacity(page)).toEqual(['1', '1', '1', '1', '1']);
-        await expect(page.locator('#career .rail-dot').last()).not.toHaveCSS('box-shadow', 'none');
-        await expect(page.locator('#career .rail-dot').first()).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-        await expectContent(page);
-        const hidden = await page.evaluate(
-            () =>
-                [...document.querySelectorAll('.reveal, .step-body, .rise, .hero-exit, .hero-exit-slow')].filter(
-                    element => getComputedStyle(element).opacity !== '1'
-                ).length
-        );
-        expect(hidden).toBe(0);
-        if ((page.viewportSize()?.width ?? 0) >= 1024) {
-            await expect(page.locator('.career-intro')).toHaveCSS('top', '115px');
-        }
-        await expect(page.getByText('35,058', { exact: true }).first()).toBeAttached();
-    });
-
-    test('hands the timeline to the scene when reduced motion is switched off', async ({ page }) => {
-        await page.goto('/');
-        await showCareer(page);
-        await expectOneTimeline(page, false);
-        await page.emulateMedia({ reducedMotion: 'no-preference' });
-        await expectOneTimeline(page, true);
-        await page.emulateMedia({ reducedMotion: 'reduce' });
-        await expectOneTimeline(page, false);
-    });
-});
-
-test('takes the timeline back from the scene when reduced motion is switched on', async ({ page }) => {
-    await page.goto('/');
-    await showCareer(page);
-    await expectOneTimeline(page, true);
+test('swaps to stills when reduced motion is switched on, and back', async ({ page }) => {
+    await goLive(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expectOneTimeline(page, false);
+    await expect(page.locator('html')).toHaveAttribute('data-scene', 'off');
+    await expect(page.locator('#top .slot-still')).toBeVisible();
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await expectOneTimeline(page, true);
+    await expect(page.locator('html')).toHaveAttribute('data-scene', 'live', { timeout: 20_000 });
 });
 
-test('marks the method step nearest the viewport centre', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('.orbit-stage')).toHaveAttribute('data-state', 'live', { timeout: 15_000 });
-    await centreMethodSteps(page);
-    if ((page.viewportSize()?.width ?? 0) >= 1024) {
-        await page.setViewportSize({ width: 1280, height: 560 });
-        await centreMethodSteps(page);
-    }
-});
-
-test('keeps a deep link in place without WebGL', async ({ page }) => {
+test('shows stills without WebGL and keeps deep links in place', async ({ page }) => {
     await disableWebgl(page);
     await page.goto('/#career');
-    await expect(page.locator('.orbit-stage')).toHaveAttribute('data-state', 'fallback', { timeout: 15_000 });
-    await page.waitForTimeout(1500);
     await expect.poll(() => page.locator('#career').evaluate(section => Math.abs(section.getBoundingClientRect().top))).toBeLessThan(4);
+    await expectStills(page);
 });
 
-test('lists the work as an open ruled list, not cards', async ({ page }) => {
+test('keeps the picture on screen when the graphics context is lost', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#work ol[data-cast-list] > li[data-cast-row]')).toHaveCount(7);
-    await expect(page.locator('#work article, #work .panel')).toHaveCount(0);
-    await expect(page.locator('#work [data-cast-index]')).toHaveText(['W.01', 'W.02', 'W.03', 'W.04', 'W.05', 'W.06', 'W.07']);
-    await expect(page.locator('#work [data-cast-label]')).toHaveAttribute('aria-hidden', 'true');
-    await expectContent(page);
-});
-
-test('hands the career timeline to the live scene', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('.orbit-stage')).toHaveAttribute('data-state', 'live', { timeout: 15_000 });
-    await expect(page.locator('html')).toHaveAttribute('data-scene', 'live');
-    await expect(page.locator('#career .rail-dot')).toHaveCount(5);
-    await expect.poll(() => railOpacity(page), { timeout: 10_000 }).toEqual(['0', '0', '0', '0', '0']);
-    await expect(page.locator('#career .rail-fill')).toHaveCSS('opacity', '0');
-    await expect(page.locator('[data-cast-slot]:visible')).not.toHaveCount(0);
-    if ((page.viewportSize()?.width ?? 0) >= 1024) {
-        await expect(page.locator('.career-intro')).toHaveCSS('top', '315px');
-    }
-    await page
-        .locator('#work ol > li')
-        .nth(2)
-        .evaluate(row => row.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await expect(page.locator('#work [data-cast-active]')).toHaveCount(1);
-    await expect(page.locator('#work ol > li').nth(2)).toHaveAttribute('data-cast-active', '');
-    await expect.poll(() => workColors(page)).toBe(2);
-    await page
-        .locator('#work ol > li')
-        .nth(6)
-        .evaluate(row => row.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await expect(page.locator('#work ol > li').nth(6)).toHaveAttribute('data-cast-active', '');
-    await expectContent(page);
-});
-
-test('brings the career rail back when motion is paused', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('.orbit-stage')).toHaveAttribute('data-state', 'live', { timeout: 15_000 });
-    await expect.poll(() => railOpacity(page), { timeout: 10_000 }).toEqual(['0', '0', '0', '0', '0']);
-    await page.getByRole('button', { name: 'Pause motion' }).click();
-    await expect.poll(() => railOpacity(page)).toEqual(['1', '1', '1', '1', '1']);
-    await expectContent(page);
-    await expect.poll(() => workColors(page)).toBe(1);
-});
-
-test('falls back to the rail, the ruled list and static steps without WebGL', async ({ page }) => {
-    await disableWebgl(page);
-    await page.goto('/');
-    await expect(page.locator('.orbit-stage')).toHaveAttribute('data-state', 'fallback', { timeout: 15_000 });
+    await expect(page.locator('html')).toHaveAttribute('data-scene', 'live', { timeout: 20_000 });
+    await page.locator('#trust').scrollIntoViewIfNeeded();
+    await page.locator('.fleet-canvas').evaluate(canvas => canvas.dispatchEvent(new Event('webglcontextlost')));
     await expect(page.locator('html')).toHaveAttribute('data-scene', 'off');
-    await expect(page.locator('[data-cast-slot]:visible')).toHaveCount(0);
-    await expect.poll(() => railOpacity(page)).toEqual(['1', '1', '1', '1', '1']);
-    await expectContent(page);
-    await expect(page.locator('[data-cast-active]')).toHaveCount(0);
-    await expect.poll(() => workColors(page)).toBe(1);
+    const loaded = await page.locator('#trust .slot-still').evaluate(still => still instanceof HTMLImageElement && still.naturalWidth > 0);
+    expect(loaded).toBe(true);
+    await expect(page.locator('#trust .slot-still')).toBeVisible();
+});
+
+test('keeps the scene live when one formation fails to load', async ({ page }) => {
+    await page.route('**/fleet/pony.bin', route => route.fulfill({ status: 503, body: '' }));
+    await goLive(page);
+    await expect(page.locator('[data-fleet][data-built]')).toHaveCount(worlds.length - 1, { timeout: 20_000 });
+    await expect(page.locator('html')).toHaveAttribute('data-scene', 'live');
+    await expect(page.locator('[data-fleet="pony"] .slot-still')).toBeVisible();
+});
+
+test('shows stills when every formation fails to load', async ({ page }) => {
+    await page.route('**/fleet/*.bin', route => route.fulfill({ status: 500, body: '' }));
+    await page.goto('/');
+    await expectStills(page);
 });
 
 test('moves keyboard focus to the contact section from the header', async ({ page }) => {
@@ -458,4 +289,25 @@ test('moves keyboard focus to the contact section from the header', async ({ pag
     await expect(page).toHaveURL(/#contact$/u);
     await page.keyboard.press('Tab');
     await expect(page.locator('#contact a').first()).toBeFocused();
+});
+
+test.describe('with reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+
+    test('shows every chapter as a still', async ({ page }) => {
+        await page.goto('/');
+        await expectStills(page);
+        await expect(page.getByRole('button', { name: 'Pause motion' })).toBeHidden();
+    });
+});
+
+test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('shows the copy and the stills', async ({ page }) => {
+        await page.goto('/');
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await expect(page.locator('#top .slot-still')).toBeVisible();
+        await expect(page.locator('#work .lead').first()).toBeVisible();
+    });
 });

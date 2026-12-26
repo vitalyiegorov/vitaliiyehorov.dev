@@ -3,7 +3,7 @@ import { site } from '@/site/constant/site.constant';
 const personId = `${site.url}/#person`;
 const websiteId = `${site.url}/#website`;
 const pageId = `${site.url}/#profilepage`;
-const image = `${site.url}/opengraph-image`;
+const image = `${site.url}/opengraph-image.png`;
 
 export const profileSchema = {
     '@context': 'https://schema.org',
@@ -60,7 +60,7 @@ export const profileSchema = {
                 'Go',
                 'CI/CD'
             ],
-            sameAs: [site.linkedin, site.github],
+            sameAs: [site.linkedin, site.x, site.github],
             mainEntityOfPage: { '@id': pageId }
         }
     ]
