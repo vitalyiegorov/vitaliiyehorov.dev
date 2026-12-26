@@ -15,32 +15,27 @@ I lead engineers and a fleet of AI agents. Both ship to production.
 - Languages: English, Ukrainian
 - Location: Vienna, Austria (48.2082° N, 16.3738° E)
 
-## Numbers: one year, counted (12 months to Nov 2026)
+## Numbers: one year (12 months to 26 December 2026)
 
-- 35,058 GitHub contributions
-- 2,301 pull requests
-- 3,727 agent sessions orchestrated
-- 26 open-source npm packages
+- 41,327 GitHub contributions, day by day in bricks of about six each
+- 2,753 pull requests
+- 23 open-source npm packages
 
 ## Method: how I work with agents
 
-One orchestrator. Many agents. Nothing merges unreviewed. I plan the work, agents build it in parallel, and I own the merge.
-
 1. Plan once: one session reads the code, writes the plan and splits it into narrow briefs.
-2. Fan out: agents from different model families build in parallel.
-3. Review by council: one reviewer per model family reads the diff. A UI change stays only if it wins a blind before-and-after vote.
-
-Model families in rotation: Claude, GPT, Gemini, DeepSeek.
+2. Fan out: Claude, GPT, Gemini and DeepSeek agents build the parts in parallel.
+3. Judge hard: one reviewer per model family reads the change. Nothing merges unreviewed, and I own the merge.
 
 ## Career: fifteen years of building teams that ship
 
 ### Engineering Manager, ${site.employer}, Vienna (2023 to now)
 
-Product engineering for a B2B asset operations platform. AI-native engineering is the team's daily work.
+Product engineering for a B2B asset operations platform.
 
 ### CTO, OnTheWay, Nürnberg (2021 to 2023)
 
-A logistics marketplace from MVP to production, with a team of five.
+A logistics marketplace from MVP to production.
 
 ### VP of Engineering, Clearmove, Kyiv and London (2019 to 2021)
 
@@ -52,54 +47,64 @@ Two teams, one e-commerce SaaS.
 
 ### Founder and CEO, SamsonOS, Kyiv (2010 to 2017)
 
-40+ projects for startups in Europe and the US. A team of 20+ engineers.
+40+ projects for startups, with 20+ engineers.
 
 ## Selected work: things I build and maintain
 
 ### Budgie
 
-Open source, React Native. Privacy-first, offline-first money app with an AI chat over your own data.
+iOS and Android app, source available. A money app that works offline and keeps your data on your phone. You can ask its AI about your own spending.
 
+- App Store: https://apps.apple.com/app/id6757147597
+- Google Play: https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie
 - Site: https://www.budgie.at
 - Source: https://github.com/budgie-at/budgie
 
 ### Suuudokuuu
 
-Open source, Expo. Sudoku for web, iOS and Android from one codebase.
+Web, iOS and Android game, source available. Free sudoku with no ads. Its hints explain the technique, so you learn the next move instead of copying it.
 
 - App Store: https://apps.apple.com/app/id6449440933
 - Google Play: https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu
-- Site: https://suuudokuuu.com
+- Site: https://www.suuudokuuu.com
 - Source: https://github.com/vitalyiegorov/suuudokuuu
 
 ### Pony Garden
 
-Game, Swift, iPad and Mac. Solve hedge mazes and care for a pony. Offline play for ages 4 to 7, with no ads, accounts or in-app purchases.
+iPad, Mac and web game for ages 4 to 7. Solve hedge mazes, then feed, brush and dress a pony. No ads, no accounts, nothing to buy.
 
 - App Store: https://apps.apple.com/app/id6814132709
+- Site: https://ponygarden.games
 
 ### JointLens
 
-Product, Next.js and LLMs. An AI second opinion on MRI, CT and X-ray scans of eleven joints. Several models read the scan and agree on one report.
+Web product, medical imaging and LLMs. An AI second opinion on MRI, CT and X-ray scans of eleven joints. Several models read the scan and agree on one report.
 
 - Site: https://jointlens.ai
 
-### rnw-community
+### Trust Me
 
-Open source, TypeScript. 26 npm packages for NestJS and React Native. The largest gets 325k downloads a month.
+Web app, voice and AI. Say something for up to a minute. AI models estimate whether the claim holds up, and the app measures how your voice sounds.
 
-- Source: https://github.com/rnw-community/rnw-community
+- Site: https://dutrst.me
 
 ### Unyoke
 
-Open source, Go. GitHub Actions on your own Macs and Linux boxes. Every job gets a throwaway VM or container.
+Open source, Go. GitHub Actions on your own Macs and Linux machines. Every job gets a throwaway VM or container.
 
 - Site: https://unyoke.dev
 - Source: https://github.com/vitalyiegorov/tart-runner-fleet
 
+### rnw-community
+
+Open source, TypeScript. 23 npm packages for NestJS and React Native. The most used one had 580k downloads in the past month (December 2026).
+
+- Source: https://github.com/rnw-community/rnw-community
+- npm: https://www.npmjs.com/org/rnw-community
+
 ### Agent tooling
 
-Upstream contributions. 30 pull requests opened to t3code, plus fixes to simlock, agent-device and simslim.
+Upstream contributions. 33 pull requests to t3code by December 2026, plus work on simlock, agent-device and simslim.
 
 - t3code: https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Avitalyiegorov
 - simlock: https://github.com/callstackincubator/simlock
@@ -111,6 +116,7 @@ Upstream contributions. 30 pull requests opened to t3code, plus fixes to simlock
 Building with AI agents, or leading a team that does? Write to me.
 
 - LinkedIn: ${site.linkedin}
+- X: ${site.x}
 - GitHub: ${site.github}
 - Email: ${site.email}
 `;

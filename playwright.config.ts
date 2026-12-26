@@ -7,6 +7,7 @@ const launchOptions = { args: ['--use-angle=swiftshader', '--enable-unsafe-swift
 export default defineConfig({
     testDir: './test/e2e',
     fullyParallel: true,
+    workers: 4,
     forbidOnly: Boolean(process.env.CI),
     retries: process.env.CI ? 1 : 0,
     reporter: process.env.CI ? [['github'], ['list']] : 'list',

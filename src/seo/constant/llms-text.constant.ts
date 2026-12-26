@@ -16,27 +16,28 @@ Personal site: ${site.url}. Last updated: ${site.updated}.
 
 ## How he works with AI agents
 
-One session plans the work, agents from different model families build it in parallel, and a council of one reviewer per family reads every diff before merge. A UI change stays only if it wins a blind before-and-after vote.
+One session plans the work, agents from different model families build it in parallel, and a council of one reviewer per family reads every diff before merge.
 
-## Numbers (as of Nov 2026)
+## Numbers (12 months to 26 December 2026)
 
-- GitHub, last 12 months: 35,058 contributions, 2,301 pull requests
-- 3,727 agent sessions orchestrated
-- 26 open-source npm packages (rnw-community)
+- GitHub: 41,327 contributions, 2,753 pull requests
+- 23 open-source npm packages (rnw-community)
 
 ## Selected work
 
-- [Budgie](https://www.budgie.at): privacy-first, offline-first money app with an AI chat over your own data ([source](https://github.com/budgie-at/budgie))
-- [Suuudokuuu](https://suuudokuuu.com): sudoku for web, iOS and Android from one codebase ([App Store](https://apps.apple.com/app/id6449440933), [Google Play](https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu), [source](https://github.com/vitalyiegorov/suuudokuuu))
-- [Pony Garden](https://apps.apple.com/app/id6814132709): solve hedge mazes and care for a pony. Offline play on iPad and Mac for ages 4 to 7, with no ads, accounts or in-app purchases
+- [Budgie](https://www.budgie.at): a money app that works offline and keeps your data on your phone, with an AI you can ask about your own spending ([App Store](https://apps.apple.com/app/id6757147597), [Google Play](https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie), [source](https://github.com/budgie-at/budgie))
+- [Suuudokuuu](https://www.suuudokuuu.com): free sudoku for web, iOS and Android with no ads and hints that explain the technique ([App Store](https://apps.apple.com/app/id6449440933), [Google Play](https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu), [source](https://github.com/vitalyiegorov/suuudokuuu))
+- [Pony Garden](https://ponygarden.games): solve hedge mazes and care for a pony on iPad, Mac and the web. Ages 4 to 7, no ads, no accounts, nothing to buy ([App Store](https://apps.apple.com/app/id6814132709))
 - [JointLens](https://jointlens.ai): an AI second opinion on MRI, CT and X-ray scans of eleven joints
-- [rnw-community](https://github.com/rnw-community/rnw-community): 26 npm packages for NestJS and React Native. The largest gets 325k downloads a month
+- [Trust Me](https://dutrst.me): say something for up to a minute, and AI models estimate whether the claim holds up
 - [Unyoke](https://unyoke.dev): GitHub Actions on your own Macs and Linux machines, every job in a throwaway VM or container ([source](https://github.com/vitalyiegorov/tart-runner-fleet))
-- [Agent tooling](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Avitalyiegorov): 30 pull requests to t3code, plus fixes to simlock, agent-device and simslim
+- [rnw-community](https://github.com/rnw-community/rnw-community): 23 npm packages for NestJS and React Native. The most used one had 580k downloads in the past month (December 2026)
+- [Agent tooling](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Avitalyiegorov): 33 pull requests to t3code by December 2026, plus work on simlock, agent-device and simslim
 
 ## Contact
 
 - LinkedIn: ${site.linkedin}
+- X: ${site.x}
 - GitHub: ${site.github}
 - Email: ${site.email}
 

@@ -66,7 +66,7 @@ test('ships JSON-LD with a Person inside a ProfilePage', async ({ page }) => {
                 jobTitle: 'Engineering Manager',
                 url: origin,
                 worksFor: expect.objectContaining({ '@type': 'Organization', name: 'ToolSense' }),
-                sameAs: ['https://www.linkedin.com/in/vitalii-iegorov', 'https://github.com/vitalyiegorov']
+                sameAs: expect.arrayContaining(['https://x.com/vitalyiegorov', 'https://github.com/vitalyiegorov'])
             })
         ])
     });
@@ -92,6 +92,8 @@ test('serves robots.txt, sitemap.xml and llms.txt', async ({ request }) => {
     const text = await llms.text();
     expect(text.startsWith('# Vitalii Yehorov\n')).toBe(true);
     expect(text).toContain('https://www.linkedin.com/in/vitalii-iegorov');
+    expect(text).toContain('https://x.com/vitalyiegorov');
+    expect(text).toContain('https://dutrst.me');
     expect(text).toContain('https://github.com/vitalyiegorov');
     expect(text).toContain(`${origin}/llms-full.txt`);
 

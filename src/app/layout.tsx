@@ -3,10 +3,10 @@ import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
-import { sceneProbeScript } from '@/orbit/constant/scene-probe-script.constant';
+import { SiteFooter } from '@/shared/component/site-footer.component';
+import { SiteHeader } from '@/shared/component/site-header.component';
 import { site } from '@/site/constant/site.constant';
 import { displayFont } from '@/site/font/display.font';
-import { monoFont } from '@/site/font/mono.font';
 
 import './globals.css';
 
@@ -50,6 +50,7 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: 'summary_large_image',
+        creator: '@vitalyiegorov',
         title: site.title,
         description: site.description
     },
@@ -60,8 +61,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
     width: 'device-width',
     initialScale: 1,
-    colorScheme: 'dark',
-    themeColor: '#05080c'
+    colorScheme: 'light',
+    viewportFit: 'cover'
 };
 
 interface Props {
@@ -70,18 +71,14 @@ interface Props {
 
 export default function RootLayout({ children }: Props) {
     return (
-        <html lang="en" className={`${displayFont.variable} ${monoFont.variable}`} suppressHydrationWarning>
-            <head>
-                <script dangerouslySetInnerHTML={{ __html: sceneProbeScript }} />
-            </head>
+        <html lang="en" className={displayFont.variable}>
             <body>
-                <a
-                    className="fixed top-3 left-3 z-[70] -translate-y-24 rounded-full bg-accent px-5 py-3 font-mono text-sm text-bg-deep focus-visible:translate-y-0"
-                    href="#main"
-                >
+                <a className="skip-link" href="#main">
                     Skip to content
                 </a>
+                <SiteHeader />
                 {children}
+                <SiteFooter />
                 <Analytics />
             </body>
         </html>

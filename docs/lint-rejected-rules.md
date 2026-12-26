@@ -8,7 +8,7 @@ Turn a rule on again when its hits reach zero.
 | Rule                                         | Hits | Reason                                                                    |
 | -------------------------------------------- | ---: | ------------------------------------------------------------------------- |
 | `typescript/prefer-readonly-parameter-types` |  190 | Three.js, DOM and React types are mutable.                                |
-| `max-params` (3)                             |   26 | The orbit geometry writers take positional numbers on hot paths.          |
+| `max-params` (3)                             |   26 | Small geometry and motion helpers take positional numbers.                |
 | `typescript/promise-function-async`          |   22 | Playwright helpers return the promise they receive.                       |
 | `max-lines-per-function`                     |    8 | Scene setup and large JSX sections.                                       |
 | `typescript/prefer-destructuring`            |    6 | Style preference.                                                         |
@@ -20,14 +20,12 @@ Turn a rule on again when its hits reach zero.
 
 ## Off for some paths
 
-| Rule                               | Path                                       | Hits | Reason                                                  |
-| ---------------------------------- | ------------------------------------------ | ---: | ------------------------------------------------------- |
-| `max-lines` (300)                  | `src/orbit/util/start-orbit-scene.util.ts` |    1 | Known debt: split the scene.                            |
-| `import/max-dependencies`          | `src/orbit/util/start-orbit-scene.util.ts` |    1 | Known debt: split the scene.                            |
-| `typescript/no-non-null-assertion` | `test/**/*.ts`                             |    4 | `evaluate` callbacks query elements the page must have. |
-| `no-await-in-loop`                 | `test/**/*.ts`                             |    - | Browser steps run in order.                             |
-| `nextjs/no-html-link-for-pages`    | `site-header`, `lost-section`              |    - | Existing plain links to `/` and its sections.           |
-| `import/no-default-export`         | `src/app/**`, `*.config.*`                 |    - | The framework or tool requires a default export.        |
+| Rule                               | Path                       | Hits | Reason                                                  |
+| ---------------------------------- | -------------------------- | ---: | ------------------------------------------------------- |
+| `typescript/no-non-null-assertion` | `test/**/*.ts`             |    4 | `evaluate` callbacks query elements the page must have. |
+| `no-await-in-loop`                 | `test/**/*.ts`             |    - | Browser steps run in order.                             |
+| `nextjs/no-html-link-for-pages`    | `site-header`              |    - | Existing plain links to `/` and its sections.           |
+| `import/no-default-export`         | `src/app/**`, `*.config.*` |    - | The framework or tool requires a default export.        |
 
 ## Not adopted from the fleet standard
 

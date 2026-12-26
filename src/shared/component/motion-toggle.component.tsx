@@ -12,13 +12,10 @@ export function MotionToggle() {
     };
 
     return (
-        <button
-            type="button"
-            className="telemetry pointer-events-auto flex motion-reduce:hidden min-h-11 cursor-pointer items-center gap-2 px-1 text-muted transition-colors duration-300 hover:text-fg"
-            aria-pressed={paused}
-            onClick={toggle}
-        >
-            {paused ? 'Resume motion' : 'Pause motion'}
+        <button type="button" className="motion-toggle" aria-pressed={paused} aria-label="Pause motion" onClick={toggle}>
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path d={paused ? 'M3 1.5 10.5 6 3 10.5Z' : 'M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z'} fill="currentColor" />
+            </svg>
         </button>
     );
 }
