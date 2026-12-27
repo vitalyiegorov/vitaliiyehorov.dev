@@ -467,7 +467,7 @@ new MutationObserver(()=>{if(!root.classList.contains('live'))sounds.quiet(true)
 canvas.addEventListener('webglcontextlost',stop)
 guard(measure)();s.p=previous=position();activate(Math.round(s.p))
 document.fonts.ready.then(measure)
-import('./world.js?v=5').then(async m=>{
+import(new URL('./world.js?v=5',document.baseURI)).then(async m=>{
  if(!canvas.getContext("webgl2",{alpha:false,antialias:false,powerPreference:"high-performance"})){stop();return}
  const w=await m.create(canvas,s)
  if(!root.classList.contains('live'))return
