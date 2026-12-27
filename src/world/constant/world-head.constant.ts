@@ -28,6 +28,7 @@ export const worldHead = `
 <meta property="og:image:alt" content="${imageAlt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@vitalyiegorov">
+<style>@media (pointer: fine) { #tilt, #btn-tilt { display: none !important; } }</style>
 <script type="application/ld+json">${JSON.stringify(profileSchema).replaceAll('<', String.raw`\u003c`)}</script>
 <script>
 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };

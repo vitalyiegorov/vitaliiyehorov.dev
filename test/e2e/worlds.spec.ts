@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const worlds = ['both', 'flight', 'globe', 'railway', 'ship'];
+const worlds = ['both', 'flight', 'globe', 'orchestra', 'railway', 'ship'];
 const links = [
     'https://www.linkedin.com/in/vitalii-iegorov',
     'https://x.com/vitalyiegorov',
@@ -86,8 +86,8 @@ for (const world of worlds) {
     });
 }
 
-for (const world of ['flight', 'globe', 'railway', 'ship']) {
-    test(`${world} asks for the motion sensors on the first tap, once`, async ({ page }) => {
+for (const world of ['flight', 'globe', 'orchestra', 'railway', 'ship']) {
+    test(`${world} asks a phone for the motion sensors on the first tap, once, and a computer never`, async ({ isMobile, page }) => {
         await page.addInitScript({
             content: `
                 window.asked = [];
@@ -98,6 +98,15 @@ for (const world of ['flight', 'globe', 'railway', 'ship']) {
             `
         });
         await page.goto(`/${world}`);
+        if (!isMobile) {
+            await page.waitForLoadState('networkidle');
+            await page.waitForTimeout(1000);
+            await expect(page.locator('#tilt, #btn-tilt')).toBeHidden();
+            await page.locator('h1').click({ force: true });
+            await page.waitForTimeout(300);
+            expect(await page.evaluate<boolean[]>('window.asked.filter(Boolean)')).toEqual([]);
+            return;
+        }
         await expect(page.locator('#tilt, #shake, #btn-tilt')).toBeVisible({ timeout: 20_000 });
         const asked = async () => page.evaluate<boolean[]>('window.asked');
         expect((await asked()).filter(Boolean)).toEqual([]);
