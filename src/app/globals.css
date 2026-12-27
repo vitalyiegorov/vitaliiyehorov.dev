@@ -39,7 +39,7 @@ a {
 }
 
 a:focus-visible {
-    outline: 3px solid #fff4d2;
+    outline: 3px solid #10284f;
     outline-offset: 3px;
 }
 

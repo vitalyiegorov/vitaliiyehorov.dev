@@ -28,6 +28,11 @@ test('opens every world at the home address', async ({ request }) => {
 });
 
 for (const world of worlds) {
+    test(`${world} imports its files at an address Safari understands`, async ({ request }) => {
+        const html = await (await request.get(`/${world}`)).text();
+        expect(html).not.toMatch(/^\s*import\(['"`]\.\//mu);
+    });
+
     test(`${world} loads whole, with every link and no error`, async ({ page }) => {
         const problems: string[] = [];
         page.on('pageerror', error => problems.push(error.message));
