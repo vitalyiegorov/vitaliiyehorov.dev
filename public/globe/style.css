@@ -83,3 +83,4 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stro
 @media (prefers-reduced-motion:reduce){.btn,.tilt,.steps button{transition:none}.nudge .panel{animation:none}.film canvas{transition:opacity .22s ease}}
 /* without WebGL the opening keeps its picture and the rest is a calm printed page */
 .flat .film{position:absolute;left:0;right:0;top:0}.flat .beat:not(.open){height:auto}.flat .beat:not(.open) .hold{position:static;height:auto;padding-block:48px}.flat .contact,.flat .all{color:var(--ink)}.flat .contact .btn.main{background:var(--cobalt);color:#fff8e8}
+.flat #tilt{display:none}

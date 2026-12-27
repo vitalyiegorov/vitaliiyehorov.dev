@@ -37,5 +37,12 @@ document.addEventListener('click', event => {
     event.preventDefault();
     location.assign(location.pathname + location.search + link.getAttribute('href'));
 });
+const askMotion = event => {
+    const motion = document.querySelector(':is(#tilt, #shake, #btn-tilt):not([hidden])');
+    if (!motion?.checkVisibility?.({ visibilityProperty: true }) || !event.isTrusted || (event.target instanceof Element && event.target.closest('a:not([href^="#"]), #pause, #still-motion'))) return;
+    document.removeEventListener('click', askMotion);
+    if (!motion.contains(event.target)) motion.click();
+};
+document.addEventListener('click', askMotion);
 </script>
 <script defer src="/_vercel/insights/script.js"></script>`;
