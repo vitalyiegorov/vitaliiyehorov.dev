@@ -3,7 +3,7 @@ import { site } from '@/site/constant/site.constant';
 const personId = `${site.url}/#person`;
 const websiteId = `${site.url}/#website`;
 const pageId = `${site.url}/#profilepage`;
-const image = `${site.url}/opengraph-image.png`;
+const image = `${site.url}/opengraph-image.jpg`;
 
 export const profileSchema = {
     '@context': 'https://schema.org',

@@ -1,0 +1,41 @@
+import { profileSchema } from '@/seo/constant/profile-schema.constant';
+import { site } from '@/site/constant/site.constant';
+
+const image = `${site.url}/opengraph-image.jpg`;
+const imageAlt = 'Four worlds of Vitalii Yehorov side by side: a flight over Kyiv, a snow globe, a red steam train and a cargo ship.';
+
+export const worldHead = `
+<title>${site.title}</title>
+<meta name="description" content="${site.description}">
+<meta name="robots" content="index, follow">
+<meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
+<link rel="canonical" href="${site.url}/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="text/plain" href="${site.url}/llms.txt" title="llms.txt">
+<link rel="alternate" type="text/plain" href="${site.url}/llms-full.txt" title="llms-full.txt">
+<link rel="alternate" type="text/markdown" href="${site.url}/index.md" title="Markdown">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="${site.url}">
+<meta property="og:site_name" content="${site.name}">
+<meta property="og:title" content="${site.title}">
+<meta property="og:description" content="${site.description}">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="${image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${imageAlt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@vitalyiegorov">
+<script type="application/ld+json">${JSON.stringify(profileSchema).replaceAll('<', String.raw`\u003c`)}</script>
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+document.addEventListener('click', event => {
+    const link = event.target instanceof Element && event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    location.assign(location.pathname + location.search + link.getAttribute('href'));
+});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>`;

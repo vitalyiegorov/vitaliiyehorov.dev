@@ -1,0 +1,14 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import type { World } from '@/world/type/world.type';
+
+import { worldHead } from '@/world/constant/world-head.constant';
+
+const ownHead = /<title>[^<]*<\/title>|<meta name="description"[^>]*>|<meta property="og:[^>]*>|<link rel="icon"[^>]*>/gu;
+
+export function serveWorld(world: World): Response {
+    const page = readFileSync(join(process.cwd(), 'src/world/html', `${world}.html`), 'utf8');
+    const html = page.replaceAll(ownHead, '').replace('<meta charset="utf-8">', head => `${head}\n<base href="/${world}/">${worldHead}`);
+    return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}

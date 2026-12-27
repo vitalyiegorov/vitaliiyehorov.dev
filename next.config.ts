@@ -9,10 +9,16 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-    reactCompiler: true,
     cacheComponents: true,
     partialPrefetching: true,
     poweredByHeader: false,
+    rewrites: async () => [
+        {
+            source: '/both/fonts/Tanker.woff2',
+            destination:
+                'https://cdn.fontshare.com/wf/ATKS7EHYU4PKFTXRA4UFAHPY7XS75QMY/OYTCFLQCR7FVKK7FIO7TCJPY4YG22I3S/GKSURDSYOFIC3Y6F5SMWSENDSAB2YMKC.woff2'
+        }
+    ],
     headers: async () => [
         { source: '/:path*', headers: securityHeaders },
         {
@@ -25,24 +31,7 @@ const nextConfig: NextConfig = {
                 }
             ]
         }
-    ],
-    rewrites: async () => ({
-        beforeFiles: [
-            {
-                source: '/',
-                has: [
-                    {
-                        type: 'header',
-                        key: 'accept',
-                        value: '(?!.*text/markdown(?:\\s*;\\s*(?![qQ]=)[^,;]*)*\\s*;\\s*[qQ]=0(?:\\.0+)?\\s*(?:,|$)).*text/markdown.*'
-                    }
-                ],
-                destination: '/index.md'
-            }
-        ],
-        afterFiles: [],
-        fallback: []
-    })
+    ]
 };
 
 export default nextConfig;

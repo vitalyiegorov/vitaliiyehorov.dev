@@ -6,23 +6,6 @@ test.beforeEach(async ({ page }) => {
     await page.route('**/_vercel/**', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
 });
 
-test('exposes one h1, ordered headings and labelled landmarks', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page.locator('h1')).toHaveCount(1);
-    const levels = await page
-        .locator('h1, h2, h3, h4, h5, h6')
-        .evaluateAll(headings => headings.map(heading => Number(heading.tagName.slice(1))));
-    expect(levels[0]).toBe(1);
-    for (let index = 1; index < levels.length; index += 1) {
-        expect((levels[index] ?? 0) - (levels[index - 1] ?? 0), `heading ${index}`).toBeLessThanOrEqual(1);
-    }
-    await expect(page.locator('main')).toHaveCount(1);
-    await expect(page.locator('body > header')).toHaveCount(1);
-    await expect(page.locator('body > footer')).toHaveCount(1);
-    await expect(page.getByRole('navigation', { name: 'Primary' })).toHaveCount(1);
-});
-
 test('sets title, description, canonical and social metadata', async ({ page }) => {
     await page.goto('/');
     const title = await page.title();
@@ -41,7 +24,6 @@ test('sets title, description, canonical and social metadata', async ({ page }) 
     await expect(page.locator('link[rel="alternate"][href$="/llms.txt"]')).toHaveCount(1);
     await expect(page.locator('link[rel="alternate"][href$="/llms-full.txt"]')).toHaveCount(1);
     await expect(page.locator('link[rel="alternate"][type="text/markdown"][href$="/index.md"]')).toHaveCount(1);
-    await expect(page.locator('footer time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/u);
 });
 
 test('ships JSON-LD with a Person inside a ProfilePage', async ({ page }) => {
@@ -117,7 +99,16 @@ test('serves Markdown to agents that ask for it', async ({ request }) => {
     expect(negotiated.status()).toBe(200);
     expect(negotiated.headers()['content-type']).toContain('text/markdown');
 
-    for (const accept of ['text/html,text/markdown;q=0', 'text/html, text/markdown; charset=utf-8; q=0', 'text/html, text/markdown;Q=0']) {
+    for (const accept of [
+        'text/html,text/markdown;q=0',
+        'text/html, text/markdown; charset=utf-8; q=0',
+        'text/html, text/markdown;Q=0',
+        'text/html, text/markdown ; q=0',
+        'text/html, text/markdown;q=0.',
+        'text/html, text/markdown;q=0;x=1',
+        'text/html, text/markdownx',
+        `text/html, text/markdown;q=0${'; '.repeat(300)};x`
+    ]) {
         const refused = await request.get('/', { headers: { Accept: accept } });
         expect(refused.headers()['content-type'], accept).toContain('text/html');
     }

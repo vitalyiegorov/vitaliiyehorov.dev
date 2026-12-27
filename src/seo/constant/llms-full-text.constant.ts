@@ -17,7 +17,7 @@ I lead engineers and a fleet of AI agents. Both ship to production.
 
 ## Numbers: one year (12 months to 26 December 2026)
 
-- 41,327 GitHub contributions, day by day in bricks of about six each
+- 41,327 GitHub contributions
 - 2,753 pull requests
 - 23 open-source npm packages
 

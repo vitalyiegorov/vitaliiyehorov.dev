@@ -13,8 +13,8 @@ export default function manifest(): MetadataRoute.Manifest {
         lang: 'en',
         dir: 'ltr',
         display: 'browser',
-        background_color: '#c8ef3c',
-        theme_color: '#c8ef3c',
+        background_color: '#9fd8d6',
+        theme_color: '#9fd8d6',
         icons: [
             { src: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
             { src: '/apple-icon.png', type: 'image/png', sizes: '180x180' }

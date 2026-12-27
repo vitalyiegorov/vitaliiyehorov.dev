@@ -10,3 +10,4 @@ playwright-report/
 test-results/
 blob-report/
 .DS_Store
+public/both/fonts/Tanker.woff2
