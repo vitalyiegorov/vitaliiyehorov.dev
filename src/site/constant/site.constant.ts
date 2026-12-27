@@ -4,7 +4,7 @@ export const site = {
     title: 'Vitalii Yehorov · Engineering Manager, AI-native engineering',
     description:
         'Vitalii Yehorov is an Engineering Manager at ToolSense in Vienna. 15+ years in software, ex-founder, ex-CTO. He leads engineers and a fleet of AI agents.',
-    updated: '2026-12-26',
+    updated: '2026-12-27',
     jobTitle: 'Engineering Manager',
     employer: 'ToolSense',
     employerUrl: 'https://toolsense.io',

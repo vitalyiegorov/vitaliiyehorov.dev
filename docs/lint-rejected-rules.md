@@ -24,7 +24,7 @@ Turn a rule on again when its hits reach zero.
 | ---------------------------------- | -------------------------- | ---: | ------------------------------------------------------- |
 | `typescript/no-non-null-assertion` | `test/**/*.ts`             |    4 | `evaluate` callbacks query elements the page must have. |
 | `no-await-in-loop`                 | `test/**/*.ts`             |    - | Browser steps run in order.                             |
-| `nextjs/no-html-link-for-pages`    | `site-header`              |    - | Existing plain links to `/` and its sections.           |
+| `nextjs/no-html-link-for-pages`    | `not-found`                |    - | `/` is a rewritten static page, so a plain link.        |
 | `import/no-default-export`         | `src/app/**`, `*.config.*` |    - | The framework or tool requires a default export.        |
 
 ## Not adopted from the fleet standard

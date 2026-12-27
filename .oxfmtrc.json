@@ -20,6 +20,8 @@
     "ignorePatterns": [
         ".agents/**",
         ".claude/**",
+        "public/**",
+        "src/world/html/**",
         "bun.lock",
         "skills-lock.json",
         "next-env.d.ts",
