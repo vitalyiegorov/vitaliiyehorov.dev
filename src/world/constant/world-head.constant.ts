@@ -40,7 +40,7 @@ window.addEventListener('click', event => {
 });
 const askMotion = event => {
     const motion = document.querySelector(':is(#tilt, #shake, #btn-tilt):not([hidden])');
-    if (!motion?.checkVisibility?.({ visibilityProperty: true }) || !event.isTrusted || (event.target instanceof Element && event.target.closest('a:not([href^="#"]), #pause, #still-motion'))) return;
+    if (!motion?.checkVisibility?.({ visibilityProperty: true }) || !event.isTrusted || (event.target instanceof Element && event.target.closest('a:not([href^="#"]), #pause, #still-motion, #sound, #btn-sound, #btn-bell'))) return;
     document.removeEventListener('click', askMotion);
     if (!motion.contains(event.target)) motion.click();
 };

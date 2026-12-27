@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
 
+const UNDRAWN = `
+    for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) {
+        WebGL2RenderingContext.prototype[name] = () => {};
+    }
+`;
+
 const worlds = ['both', 'flight', 'globe', 'orchestra', 'railway', 'ship'];
 const links = [
     'https://www.linkedin.com/in/vitalii-iegorov',
@@ -88,10 +94,13 @@ for (const world of worlds) {
     });
 }
 
-for (const world of ['flight', 'globe', 'orchestra', 'railway', 'ship']) {
-    test(`${world} asks a phone for the motion sensors on the first tap, once, and a computer never`, async ({ isMobile, page }) => {
-        await page.addInitScript({
-            content: `
+test.describe('controls', () => {
+    test.beforeEach(async ({ page }) => page.addInitScript({ content: UNDRAWN }));
+
+    for (const world of ['flight', 'globe', 'orchestra', 'railway', 'ship']) {
+        test(`${world} asks a phone for the motion sensors on the first tap, once, and a computer never`, async ({ isMobile, page }) => {
+            await page.addInitScript({
+                content: `
                 window.asked = [];
                 window.DeviceOrientationEvent.requestPermission = async () => {
                     window.asked.push(navigator.userActivation.isActive);
@@ -99,30 +108,30 @@ for (const world of ['flight', 'globe', 'orchestra', 'railway', 'ship']) {
                     return 'granted';
                 };
             `
-        });
-        await page.goto(`/${world}`);
-        if (!isMobile) {
-            await page.waitForLoadState('networkidle');
-            await page.waitForTimeout(1000);
-            await expect(page.locator('#tilt, #shake, #btn-tilt')).toBeHidden();
+            });
+            await page.goto(`/${world}`);
+            if (!isMobile) {
+                await page.waitForLoadState('networkidle');
+                await page.waitForTimeout(1000);
+                await expect(page.locator('#tilt, #shake, #btn-tilt')).toBeHidden();
+                await page.locator('h1').click({ force: true });
+                await page.waitForTimeout(300);
+                expect(await page.evaluate<boolean[]>('window.asked.filter(Boolean)')).toEqual([]);
+                return;
+            }
+            await expect(page.locator('#tilt, #shake, #btn-tilt')).toBeVisible({ timeout: 20_000 });
+            const asked = async () => page.evaluate<boolean[]>('window.asked');
+            expect((await asked()).filter(Boolean)).toEqual([]);
+            await page.locator('h1').click({ force: true });
+            await expect.poll(asked).toContain(true);
             await page.locator('h1').click({ force: true });
             await page.waitForTimeout(300);
-            expect(await page.evaluate<boolean[]>('window.asked.filter(Boolean)')).toEqual([]);
-            return;
-        }
-        await expect(page.locator('#tilt, #shake, #btn-tilt')).toBeVisible({ timeout: 20_000 });
-        const asked = async () => page.evaluate<boolean[]>('window.asked');
-        expect((await asked()).filter(Boolean)).toEqual([]);
-        await page.locator('h1').click({ force: true });
-        await expect.poll(asked).toContain(true);
-        await page.locator('h1').click({ force: true });
-        await page.waitForTimeout(300);
-        expect((await asked()).filter(Boolean)).toEqual([true]);
-    });
+            expect((await asked()).filter(Boolean)).toEqual([true]);
+        });
 
-    test(`${world} asks for nothing when it can only show stills`, async ({ page }) => {
-        await page.addInitScript({
-            content: `
+        test(`${world} asks for nothing when it can only show stills`, async ({ page }) => {
+            await page.addInitScript({
+                content: `
                 window.asked = 0;
                 window.DeviceOrientationEvent.requestPermission = async () => {
                     window.asked += Number(navigator.userActivation.isActive);
@@ -134,12 +143,111 @@ for (const world of ['flight', 'globe', 'orchestra', 'railway', 'ship']) {
                     return kind.startsWith('webgl') ? null : getContext.call(this, kind, options);
                 };
             `
+            });
+            await page.goto(`/${world}`);
+            await page.waitForLoadState('networkidle');
+            await page.waitForTimeout(1000);
+            await page.locator('h1').click({ force: true });
+            await page.waitForTimeout(300);
+            expect(await page.evaluate('window.asked')).toBe(0);
         });
-        await page.goto(`/${world}`);
-        await page.waitForLoadState('networkidle');
-        await page.waitForTimeout(1000);
-        await page.locator('h1').click({ force: true });
-        await page.waitForTimeout(300);
-        expect(await page.evaluate('window.asked')).toBe(0);
+    }
+
+    for (const [world, button] of [
+        ['orchestra', '#sound'],
+        ['railway', '#btn-sound'],
+        ['railway', '#btn-bell'],
+        ['ship', '#sound']
+    ] as const) {
+        test(`${world} plays sound after a tap on ${button}, also on a silent phone`, async ({ page }) => {
+            await page.addInitScript({
+                content: `
+                window.contexts = [];
+                Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } });
+                window.AudioContext = class extends AudioContext {
+                    constructor(...options) {
+                        super(...options);
+                        window.contexts.push(this);
+                    }
+                };
+            `
+            });
+            await page.goto(`/${world}`);
+            const speaker = page.locator('#sound, #btn-sound');
+            await expect(page.locator(button)).toBeVisible({ timeout: 20_000 });
+            await expect(speaker).toHaveAttribute('aria-pressed', 'false');
+            const state = async () =>
+                page.evaluate<string>('[navigator.audioSession.type, ...window.contexts.map(context => context.state)].join()');
+            await page.locator(button).click();
+            await expect(speaker).toHaveAttribute('aria-pressed', 'true');
+            await expect.poll(state).toBe('playback,running');
+            if (world === 'railway') {
+                await expect(page.locator('#icon-sound-on')).toBeVisible();
+                await expect(page.locator('#icon-sound-off')).toBeHidden();
+            }
+            await speaker.click();
+            await expect(speaker).toHaveAttribute('aria-pressed', 'false');
+            await expect.poll(state).toBe('auto,suspended');
+        });
+    }
+
+    for (const [world, stops, first] of [
+        ['flight', '.leg', 1],
+        ['globe', '#work .stop', 0],
+        ['orchestra', '#solos .at', 0],
+        ['railway', '.leg', 6],
+        ['ship', '.leg', 1]
+    ] as const) {
+        test(`${world} moves one stop on after a slanted sideways swipe, and stays there`, async ({ isMobile, page }) => {
+            test.skip(!isMobile, 'needs touch');
+            test.slow();
+            await page.goto(`/${world}`);
+            const touch = await page.context().newCDPSession(page);
+            const top = (index: number) =>
+                page
+                    .locator(stops)
+                    .nth(index)
+                    .evaluate(stop => Math.round(stop.getBoundingClientRect().top));
+            await page.waitForLoadState('networkidle');
+            await page
+                .locator(stops)
+                .nth(first)
+                .evaluate(stop => scrollTo({ top: Math.round(stop.getBoundingClientRect().top + scrollY), behavior: 'instant' }));
+            await page.waitForTimeout(1500);
+            await expect.poll(async () => Math.abs(await top(first))).toBeLessThanOrEqual(2);
+            await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 320, y: 300 }] });
+            for (let step = 1; step <= 10; step += 1) {
+                await touch.send('Input.dispatchTouchEvent', {
+                    type: 'touchMove',
+                    touchPoints: [{ x: 320 - step * 22, y: 300 + step * 6 }]
+                });
+            }
+            await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+            await expect.poll(async () => Math.abs(await top(first + 1)), { timeout: 15_000 }).toBeLessThanOrEqual(2);
+            await page.waitForTimeout(1000);
+            expect(Math.abs(await top(first + 1))).toBeLessThanOrEqual(2);
+            expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType)).not.toContain('mandatory');
+        });
+    }
+
+    test('globe keeps its scene when the window changes its size after a key step', async ({ isMobile, page }) => {
+        test.skip(isMobile, 'needs a keyboard');
+        await page.goto('/globe');
+        const stop = page.locator('.stop').nth(1);
+        const gap = async () => stop.evaluate(element => Math.abs(Math.round(element.getBoundingClientRect().top)));
+        await stop.evaluate(element => {
+            scrollTo({ top: element.getBoundingClientRect().top + scrollY, behavior: 'instant' });
+        });
+        await expect(async () => {
+            await page.keyboard.press('ArrowUp');
+            await page.waitForTimeout(900);
+            await page.keyboard.press('ArrowDown');
+            await page.waitForTimeout(900);
+            await expect.poll(gap).toBeLessThanOrEqual(2);
+            await expect(page.locator('html')).toHaveClass(/hop/u);
+        }).toPass({ timeout: 25_000 });
+        await page.setViewportSize({ width: 1440, height: 640 });
+        await page.waitForTimeout(500);
+        expect(await gap()).toBeLessThanOrEqual(2);
     });
-}
+});

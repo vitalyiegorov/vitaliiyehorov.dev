@@ -159,8 +159,8 @@ p{font-size:clamp(17px,1.6vw,26px)}
 }
 .cargo-caption{visibility:visible;position:absolute;bottom:calc(68px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff4d8;font:700 16px/1.3 Label,sans-serif;text-shadow:0 1px 5px #00263a,0 0 8px #00263a;pointer-events:none}
 html.live.finger-ride{scroll-snap-type:y mandatory}
-.live.finger-ride .leg{scroll-snap-align:start;scroll-snap-stop:always}
-.live.finger-ride .ledger{scroll-snap-align:end}
+.live .leg{scroll-snap-align:start;scroll-snap-stop:always}
+.live .ledger{scroll-snap-align:end}
 .live .story.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 @supports(-webkit-touch-callout:none){
  html:not(.live) #s0{
@@ -289,13 +289,17 @@ function harbourSound(button,port,unavailable){
  }
  button.onclick=async()=>{
   try{
-   if(!ctx)create()
    enabled=!enabled;label()
+   // asked for by a tap, so it also plays while the phone is on silent
+   if(navigator.audioSession)navigator.audioSession.type=enabled?'playback':'auto'
+   if(!ctx)create()
    if(enabled)await ctx.resume()
    quiet(document.hidden)
    if(enabled)cue(port())
   }catch{enabled=false;quiet(true);label()}
  }
+ // a phone call stops the sound without a word; the next tap brings it back
+ document.addEventListener('click',()=>{if(enabled&&!suspended&&ctx.state!=='running')ctx.resume().catch(()=>{})})
  document.addEventListener('visibilitychange',()=>quiet(document.hidden))
  addEventListener('pagehide',()=>quiet(true))
  addEventListener('pageshow',()=>quiet(false))
@@ -312,6 +316,7 @@ function stationInput(line, tops, still, wake=()=>{}) {
   let aligning=false, target=0, shown=0, start=0, duration=0, from=0, pending=false
   let finger, drag, blocked=false, touching=false, wheel, lastY=window.scrollY, moved=-Infinity, way=1
   const yAt=i=>Math.round(tops()[limit(i)])
+  const zoomed=()=>window.visualViewport?.scale>1.02
   const position=()=>{
     const y=window.scrollY,a=tops()
     let i=0
@@ -330,13 +335,7 @@ function stationInput(line, tops, still, wake=()=>{}) {
   }
   const events=new AbortController()
   const passive={passive:true,signal:events.signal}
-  const snap=()=>document.documentElement?.classList.add('finger-ride')
   const coarse=window.matchMedia?.('(pointer:coarse)').matches
-  // Activate mandatory stops only for a touch ride. Initial deep links,
-  // keyboard page jumps and native directory navigation stay unrestricted.
-  line.addEventListener('pointerdown',e=>{
-    if(coarse&&e.pointerType==='touch'&&target<last()&&window.scrollY<=yAt(last())+1)snap()
-  },passive)
   function motion(){
     const y=window.scrollY
     if(Math.abs(y-lastY)>.5){
@@ -349,18 +348,21 @@ function stationInput(line, tops, still, wake=()=>{}) {
   window.addEventListener('scroll',motion,passive)
   window.addEventListener('touchstart',e=>{
     touching=true
+    // two fingers, or one that moves an enlarged page: hands off
+    if(e.touches.length>1||zoomed()){finger=null;pending=false;stopSnap();return}
     const t=e.touches[0]
-    if(e.touches.length!==1||window.scrollY>yAt(last())+2&&!pending)return
+    if(window.scrollY>yAt(last())+2&&!pending)return
     wheel=null
-    if(target<last())document.documentElement?.classList.add('finger-ride')
     finger={home:target,x:t.clientX,y:t.clientY,dy:0}
     wake()
   },passive)
   window.addEventListener('touchmove',e=>{
-    if(!finger||e.touches.length!==1||drag?.on)return
+    if(!finger||e.touches.length>1||zoomed()||drag?.on)return
     const t=e.touches[0],dy=finger.y-t.clientY
-    if(!finger.vertical&&Math.abs(dy)<=Math.max(6,Math.abs(t.clientX-finger.x)))return
+    if(!finger.vertical&&Math.abs(dy)<=Math.max(8,Math.abs(t.clientX-finger.x)))return
     if(finger.home===last()&&dy>0){finger=null;pending=false; if(!coarse||target===last())stopSnap();return}
+    // Mandatory stops only for a finger that rides up or down. Switched on for a tap or a sideways swipe,
+    // Safari 26 goes back to the stop the finger last reached.
     if(!finger.vertical)document.documentElement?.classList.add('finger-ride')
     finger.vertical=true;finger.dy=dy
     wake()
@@ -377,16 +379,28 @@ function stationInput(line, tops, still, wake=()=>{}) {
     go(f.home+(advance?dir:0))
   }
   for(const name of ['touchend','touchcancel'])window.addEventListener(name,finish,passive)
+  // One gesture, one direction: iOS takes a slightly slanted sideways swipe as a scroll and cancels it.
+  // Up and down stays the browser's own.
+  let axis
+  line.addEventListener('touchstart',e=>{const t=e.touches[0];axis=e.touches.length===1&&t.clientX>=22&&t.clientX<=window.innerWidth-22?{x:t.clientX,y:t.clientY}:null},passive)
+  line.addEventListener('touchmove',e=>{
+    if(e.touches.length>1||zoomed()){axis=drag=null;line.classList.remove('dragging')}
+    if(!axis)return
+    const t=e.touches[0],dx=Math.abs(t.clientX-axis.x),dy=Math.abs(t.clientY-axis.y)
+    if(!axis.on&&Math.max(dx,dy)<8)return
+    axis.on||=dx>dy?'x':'y'
+    if(axis.on==='x'&&e.cancelable)e.preventDefault()
+  },{passive:false,signal:events.signal})
   line.addEventListener('pointerdown',e=>{
     blocked=false
-    if(e.button||!e.isPrimary||e.clientX<22||e.clientX>window.innerWidth-22)return
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,home:target}
+    if(e.button||!e.isPrimary||zoomed()||e.clientX<22||e.clientX>window.innerWidth-22)return
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,at:e.timeStamp,home:target}
   },passive)
   line.addEventListener('pointermove',e=>{
     if(!drag||drag.id!==e.pointerId)return
     const dx=e.clientX-drag.x
     if(!drag.on){
-      if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(e.clientY-drag.y))return
+      if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-drag.y))return
       drag.on=true;blocked=true;finger=null
       line.setPointerCapture(e.pointerId);line.classList.add('dragging')
     }
@@ -397,7 +411,8 @@ function stationInput(line, tops, still, wake=()=>{}) {
     const d=drag;drag=null
     if(!d.on)return
     line.classList.remove('dragging')
-    const step=e.type!=='pointercancel'&&Math.abs(d.dx)>.27*Math.min(560,window.innerWidth)
+    const far=Math.abs(d.dx),quick=far>36&&far/Math.max(1,e.timeStamp-d.at)>.45
+    const step=e.type!=='pointercancel'&&(quick||far>.27*Math.min(560,window.innerWidth))
     go(d.home-(step?Math.sign(d.dx):0))
   }
   for(const name of ['pointerup','pointercancel'])line.addEventListener(name,release,passive)
@@ -436,9 +451,12 @@ function stationInput(line, tops, still, wake=()=>{}) {
       if(k>=1&&!touching&&gap>=210){
         pending=false; if(!coarse||target===last())stopSnap()
         const y=yAt(target)
-        if(Math.abs(window.scrollY-y)>.5){lastY=y;window.scrollTo(0,y)}
+        // Safari 26 goes back to the stop the finger last reached, unless snapping is off for a scripted move.
+        // The next swipe up or down switches it on again.
+        if(Math.abs(window.scrollY-y)>.5){stopSnap();lastY=y;window.scrollTo(0,y)}
       }
-    }else if(!touching){
+    }else if(zoomed())shown=position()
+    else if(!touching){
       const p=position()
       if(window.scrollY>yAt(last())+1){shown=target=last();stopSnap()}
       else if(Math.abs(p-Math.round(p))<.003)shown=target=Math.round(p)

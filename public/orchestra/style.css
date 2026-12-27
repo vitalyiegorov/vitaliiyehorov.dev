@@ -4,6 +4,8 @@
 :root{--g:66lvh;--page:#1f4995;--ink:#111f63;--cream:#fff6e3;--gut:max(24px,env(safe-area-inset-left));--top:env(safe-area-inset-top,0px);--low:calc(100lvh - 100svh + env(safe-area-inset-bottom,0px));--out:cubic-bezier(.23,1,.32,1);--over:0px;
   background-color:var(--page);color:var(--ink);font:450 17px/1.45 Commissioner,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:#8da3bd transparent}
 @media (pointer:fine){html{overscroll-behavior:none}}
+/* the last scene ends the page: no further pull that drags the picture away from the bottom edge */
+html.at-end{overscroll-behavior-y:none}
 *{box-sizing:border-box}body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2{font-family:Gravitas,GravitasFit,Georgia,serif;font-weight:400;letter-spacing:-.022em;text-wrap:balance}
@@ -45,8 +47,8 @@ h2{font-size:clamp(2.2rem,10.9vw,5.2rem);line-height:.96}.beat p{text-wrap:balan
 /* the sideways chapter */
 #solos{height:calc(var(--g)*5 + 100lvh);margin-bottom:-100lvh}
 .beat.full{inset:56px 0 0;max-width:none}
-#strip{--w:max(86vw,1px);--w:min(86vw,64.5lvh);--x:0px;position:absolute;inset:0;display:flex;overflow:clip;touch-action:pan-y pinch-zoom;padding:0 calc((100% - var(--w))/2)}
-.panel{flex:0 0 var(--w);height:100%;padding:calc(60svh - 56px) 6px 0;display:flex;flex-direction:column;justify-content:flex-start;transform:translateX(var(--x))}
+#strip{--w:max(86vw,1px);--w:min(86vw,64.5lvh);position:absolute;inset:0;display:flex;overflow:clip;touch-action:pan-y pinch-zoom;padding:0 calc((100% - var(--w))/2)}
+.panel{flex:0 0 var(--w);height:100%;padding:calc(60svh - 56px) 6px 0;display:flex;flex-direction:column;justify-content:flex-start;will-change:transform}
 .panel h2{font-size:clamp(1.95rem,8.8vw,2.7rem);line-height:1}.panel p{font-size:17px;line-height:1.4;margin-top:8px;font-weight:500;max-width:27em}
 .links{display:flex;flex-wrap:wrap;gap:0 18px}.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:none;background:linear-gradient(#948ec2,#948ec2) 0 calc(50% + 12px)/100% 2px no-repeat}
 .panel .links{margin-top:2px;font-size:16px;gap:0 16px}.panel h2.long{font-size:clamp(1.7rem,7.6vw,2.7rem)}
@@ -99,7 +101,7 @@ html.flat{scroll-snap-type:none}.flat .at{display:none}.flat section{margin:0;po
 .flat section:not(#hero){height:auto;margin:0;padding:0 14px 14px;display:block;color:var(--ink)}.flat .stage:not(#stage){position:static;height:auto;overflow:visible;visibility:visible}
 .flat .beat{position:static;max-width:none;opacity:1!important;visibility:visible!important;transform:none!important}
 .flat .beat:not(.full),.flat .panel,.flat #label,.flat #list{background:#fbf0da;color:var(--ink);width:auto;max-width:760px;margin:0 auto 14px;padding:30px 24px 26px;border-radius:3px;text-align:left;align-items:flex-start;text-shadow:none}
-.flat .cream :is(h2,p){text-shadow:none}.flat #strip{position:static;display:block;overflow:visible;padding:0}.flat .panel{height:auto;transform:none;opacity:1!important}.flat .panel .links{justify-content:flex-start}
+.flat .cream :is(h2,p){text-shadow:none}.flat #strip{position:static;display:block;overflow:visible;padding:0}.flat .panel{height:auto;transform:none!important;opacity:1!important}.flat .panel .links{justify-content:flex-start}
 .flat .links.big a{background:var(--ink);color:var(--cream)}
 .flat #list h2{font-size:clamp(1.9rem,8.6vw,3.4rem)}
 /* The very end on iPhone and iPad: past the last row Safari paints the page colour alone, so the scene fades into that colour first. */

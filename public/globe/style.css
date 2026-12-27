@@ -30,7 +30,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.09em}
 .hold{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--sat) + 26px) var(--side) calc(var(--sab) + 26px)}
 /* One swipe, one scene: every scene has one resting place, --way apart, and the page only comes to rest there. The words of a scene stay pinned
    from half a way before its place to half a way after it, so neighbours overlap and only the visible one takes taps. Without script it is one plain column. */
-.js{--way:min(66vh,640px);--way:min(66lvh,640px);scroll-snap-type:y mandatory}.js.deep{scroll-snap-type:y proximity}
+.js{--way:min(66vh,640px);--way:min(66lvh,640px);scroll-snap-type:y mandatory}.js.deep{scroll-snap-type:y proximity}.js.hop{scroll-snap-type:none}
 .js .beat{height:calc(var(--way) + 100vh);height:calc(var(--way) + 100svh);margin-bottom:-100vh;margin-bottom:-100svh;scroll-margin-top:calc(var(--way)/-2);pointer-events:none}
 .js .beat.open{height:calc(var(--way)/2 + 100vh);height:calc(var(--way)/2 + 100svh);scroll-margin-top:0}
 .js .beat.contact{margin-bottom:calc(var(--way)/2 - 100vh);margin-bottom:calc(var(--way)/2 - 100svh)}
