@@ -145,13 +145,13 @@ main {
   #world {
     --over: 90px;
   }
-  #stage::before {
+  #stage::after {
     content: "";
     position: absolute;
-    z-index: 2;
     inset: 0 0 auto;
-    height: 110px;
+    height: 72px;
     background: linear-gradient(#4d6b85, transparent);
+    z-index: 4;
     pointer-events: none;
   }
 }
@@ -621,9 +621,15 @@ main {
   .tilt-detail{display:none}
   .tickets:has(>a:nth-child(4)) a{padding-inline:.46rem}
 }
-/* A narrow cool sky behind the navigation, ending at the board. */
-.ride::before{
-  content:"";position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;visibility:visible;
-  height:calc(76px + env(safe-area-inset-top));
-  background:linear-gradient(to bottom,#1f354db5 calc(100% - 38px),transparent)
+
+#line{overscroll-behavior-x:none}
+html.finger-ride{scroll-snap-type:y mandatory}
+.finger-ride .leg{scroll-snap-align:start;scroll-snap-stop:always}
+#world{overflow:clip}
+#world::after{
+  content:"";position:absolute;inset:0 0 auto;z-index:3;pointer-events:none;
+  height:calc(var(--over) + 115px + env(safe-area-inset-top));
+  background:linear-gradient(to bottom,#1f354dd6,#1f354db5 calc(100% - 76px),transparent)
 }
+
+.finger-ride .directory{scroll-snap-align:end}

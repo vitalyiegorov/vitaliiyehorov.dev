@@ -8,9 +8,9 @@
 <meta name="description" content="Engineering Manager at ToolSense. I lead engineers and a fleet of AI agents. Both ship to production.">
 <link rel="icon" href="data:,">
 <link rel="preload" href="stencil.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="0.webp?v=5" as="image" media="(min-aspect-ratio: 1/2) and (max-aspect-ratio: 11/10)">
-<link rel="preload" href="t0.webp?v=5" as="image" media="(max-aspect-ratio: 1/2)">
-<link rel="preload" href="w0.webp?v=5" as="image" media="(min-aspect-ratio: 11/10)">
+<link rel="preload" href="0.webp?v=6" as="image" media="(min-aspect-ratio: 1/2) and (max-aspect-ratio: 11/10)">
+<link rel="preload" href="t0.webp?v=6" as="image" media="(max-aspect-ratio: 1/2)">
+<link rel="preload" href="w0.webp?v=6" as="image" media="(min-aspect-ratio: 11/10)">
 <script>
     // Without the class `live` the page is a plain stack of pictures and words. Every failure takes this one way back to it.
     const root = document.documentElement, motion = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -71,7 +71,7 @@ canvas{opacity:0;transition:opacity .32s ease-out}
 .story[data-ready] canvas{opacity:1}
 .story[data-ready] .still{pointer-events:none}
 .story.painted .stage .still{display:none}
-.live .leg{position:absolute;display:block}
+.live .leg{position:absolute;display:block;height:1px;width:1px}
 .live .scene{position:absolute;inset-inline:0;min-height:0;background:none;pointer-events:none;top:calc(var(--from) * 100lvh);height:calc((var(--to) - var(--from)) * 100lvh + 100svh);scroll-margin-top:calc((var(--from) - var(--start)) * 100lvh)}
 .live .copy,.live .controls{display:block;position:sticky;top:0;height:100svh;overflow:clip;visibility:hidden;pointer-events:none}
 .live .copy{padding-top:calc(max(8px,env(safe-area-inset-top)) + 53px)}
@@ -158,49 +158,68 @@ p{font-size:clamp(17px,1.6vw,26px)}
  .tools{margin-right:-7px}
 }
 .cargo-caption{visibility:visible;position:absolute;bottom:calc(68px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff4d8;font:700 16px/1.3 Label,sans-serif;text-shadow:0 1px 5px #00263a,0 0 8px #00263a;pointer-events:none}
+html.live.finger-ride{scroll-snap-type:y mandatory}
+.live.finger-ride .leg{scroll-snap-align:start;scroll-snap-stop:always}
+.live.finger-ride .ledger{scroll-snap-align:end}
+.live .story.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
+@supports(-webkit-touch-callout:none){
+ html:not(.live) #s0{
+  --bleed:max(90px,env(safe-area-inset-bottom));min-height:calc(100lvh + var(--bleed));
+  background-size:100% calc(100% - var(--bleed));background-position:center top
+ }
+ html:not(.live) #s0::before,html:not(.live) #s0::after{
+  content:"";position:absolute;inset:auto 0 100%;height:var(--bleed);
+  background:var(--still) center top/100% 1600% no-repeat;transform:scaleY(-1);pointer-events:none
+ }
+ html:not(.live) #s0::after{inset:auto 0 0;background-position:center bottom}
+ .live .story:not([data-ready])[data-now="0"] .still:first-child::before{
+  content:"";position:absolute;inset:0 0 auto;height:var(--bleed);
+  background:var(--still) center top/100% 1600% no-repeat;transform:scaleY(-1)
+ }
+}
 
-[data-scene="0"]{--still:url(0.webp?v=5)}
-[data-scene="1"]{--still:url(1.webp?v=5)}
-[data-scene="2"]{--still:url(2.webp?v=5)}
-[data-scene="3"]{--still:url(3.webp?v=5)}
-[data-scene="4"]{--still:url(4.webp?v=5)}
-[data-scene="5"]{--still:url(5.webp?v=5)}
-[data-scene="6"]{--still:url(6.webp?v=5)}
-[data-scene="7"]{--still:url(7.webp?v=5)}
-[data-scene="8"]{--still:url(8.webp?v=5)}
-@media(max-aspect-ratio:1/2){[data-scene="0"]{--still:url(t0.webp?v=5)}}
-@media(min-aspect-ratio:11/10){[data-scene="0"]{--still:url(w0.webp?v=5)}[data-scene="1"]{--still:url(w1.webp?v=5)}[data-scene="2"]{--still:url(w2.webp?v=5)}[data-scene="3"]{--still:url(w3.webp?v=5)}[data-scene="4"]{--still:url(w4.webp?v=5)}[data-scene="5"]{--still:url(w5.webp?v=5)}[data-scene="6"]{--still:url(w6.webp?v=5)}[data-scene="7"]{--still:url(w7.webp?v=5)}[data-scene="8"]{--still:url(w8.webp?v=5)}}
+[data-scene="0"]{--still:url(0.webp?v=6)}
+[data-scene="1"]{--still:url(1.webp?v=6)}
+[data-scene="2"]{--still:url(2.webp?v=6)}
+[data-scene="3"]{--still:url(3.webp?v=6)}
+[data-scene="4"]{--still:url(4.webp?v=6)}
+[data-scene="5"]{--still:url(5.webp?v=6)}
+[data-scene="6"]{--still:url(6.webp?v=6)}
+[data-scene="7"]{--still:url(7.webp?v=6)}
+[data-scene="8"]{--still:url(8.webp?v=6)}
+@media(max-aspect-ratio:1/2){[data-scene="0"]{--still:url(t0.webp?v=6)}}
+@media(min-aspect-ratio:11/10){[data-scene="0"]{--still:url(w0.webp?v=6)}[data-scene="1"]{--still:url(w1.webp?v=6)}[data-scene="2"]{--still:url(w2.webp?v=6)}[data-scene="3"]{--still:url(w3.webp?v=6)}[data-scene="4"]{--still:url(w4.webp?v=6)}[data-scene="5"]{--still:url(w5.webp?v=6)}[data-scene="6"]{--still:url(w6.webp?v=6)}[data-scene="7"]{--still:url(w7.webp?v=6)}[data-scene="8"]{--still:url(w8.webp?v=6)}}
 </style></head>
 <body><main>
 <nav class="fallback"><a href="#projects">Projects</a><a href="#s8">Contact</a></nav>
-<div class="story" id="line" data-now="0" style="--last:10.8">
+<div class="story" id="line" data-now="0" style="--last:5.44">
 <div class="stage" aria-hidden="true"><div class="still" data-scene="0"></div><div class="still" data-scene="1"></div><div class="still" data-scene="2"></div><div class="still" data-scene="3"></div><div class="still" data-scene="4"></div><div class="still" data-scene="5"></div><div class="still" data-scene="6"></div><div class="still" data-scene="7"></div><div class="still" data-scene="8"></div><canvas></canvas></div>
 <i class="leg" style="top:0lvh"></i>
-<section class="scene" id="s0" data-scene="0" data-words style="--start:0;--from:0;--to:1.37">
+<section class="scene" id="s0" data-scene="0" data-words style="--start:0;--end:0;--from:0;--to:0.7000000000000001">
 <div class="copy"><div class="words"><h1>Vitalii Yehorov</h1><p>Engineering Manager at <a href="https://toolsense.io">ToolSense</a></p></div></div></section>
-<i class="leg" style="top:135lvh"></i>
-<section class="scene" id="s1" data-scene="1"  style="--start:1.35;--from:0;--to:2.72">
+<i class="leg" style="top:68lvh"></i>
+<section class="scene" id="s1" data-scene="1"  style="--start:0.68;--end:0.68;--from:0;--to:1.3800000000000001">
 <div class="copy"><div class="words"><h2>Unyoke</h2><p>Run GitHub Actions on your own machines. A fresh VM or container for every job.</p><div class="links"><a href="https://unyoke.dev">Site</a> <a href="https://github.com/vitalyiegorov/tart-runner-fleet">Source</a></div></div></div></section>
-<i class="leg" style="top:270lvh"></i>
-<section class="scene" id="s2" data-scene="2"  style="--start:2.7;--from:1.33;--to:4.069999999999999">
+<i class="leg" style="top:136lvh"></i>
+<section class="scene" id="s2" data-scene="2"  style="--start:1.36;--end:1.36;--from:0.66;--to:2.06">
 <div class="copy"><div class="words"><h2>Budgie</h2><p>Track money offline. Your data stays on your phone. Ask AI about your spending.</p><div class="links"><a href="https://apps.apple.com/app/id6757147597">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie">Google Play</a> <a href="https://www.budgie.at">Site</a> <a href="https://github.com/budgie-at/budgie">Source</a></div></div></div></section>
-<i class="leg" style="top:405lvh"></i>
-<section class="scene" id="s3" data-scene="3"  style="--start:4.05;--from:2.68;--to:5.42">
+<i class="leg" style="top:204lvh"></i>
+<section class="scene" id="s3" data-scene="3"  style="--start:2.04;--end:2.04;--from:1.34;--to:2.74">
 <div class="copy"><div class="words"><h2>Suuudokuuu</h2><p>Free sudoku without ads. Hints teach the technique behind your next move.</p><div class="links"><a href="https://apps.apple.com/app/id6449440933">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu">Google Play</a> <a href="https://www.suuudokuuu.com">Site</a> <a href="https://github.com/vitalyiegorov/suuudokuuu">Source</a></div></div></div></section>
-<i class="leg" style="top:540lvh"></i>
-<section class="scene" id="s4" data-scene="4"  style="--start:5.4;--from:4.03;--to:6.77">
+<i class="leg" style="top:272lvh"></i>
+<section class="scene" id="s4" data-scene="4"  style="--start:2.72;--end:2.72;--from:2.02;--to:3.42">
 <div class="copy"><div class="words"><h2>Pony Garden</h2><p>Solve hedge mazes and care for a pony. For ages 4 to 7, with no ads or purchases.</p><div class="links"><a href="https://apps.apple.com/app/id6814132709">App Store</a> <a href="https://ponygarden.games">Site</a></div></div></div></section>
-<i class="leg" style="top:675lvh"></i>
-<section class="scene" id="s5" data-scene="5"  style="--start:6.75;--from:5.380000000000001;--to:8.12">
+<i class="leg" style="top:340lvh"></i>
+<section class="scene" id="s5" data-scene="5"  style="--start:3.4;--end:3.4;--from:2.7;--to:4.1">
 <div class="copy"><div class="words"><h2>15+ years</h2><p>From founding SamsonOS in 2010 to leading engineers at ToolSense today.</p><div class="links"><a href="#log">Voyage log</a></div></div></div></section>
-<i class="leg" style="top:810lvh"></i>
-<section class="scene" id="s6" data-scene="6"  style="--start:8.1;--from:6.73;--to:9.469999999999999">
+<i class="leg" style="top:408lvh"></i>
+<section class="scene" id="s6" data-scene="6"  style="--start:4.08;--end:4.08;--from:3.38;--to:4.779999999999999">
 <div class="copy"><div class="words"><h2>One year</h2><p>12 months to 26 December 2026</p><div class="links"><div class="tally"><b>41,327</b> GitHub contributions <b>2,753</b> Pull requests</div></div></div></div></section>
-<i class="leg" style="top:944.9999999999999lvh"></i>
-<section class="scene" id="s7" data-scene="7"  style="--start:9.45;--from:8.08;--to:10.8">
+<i class="leg" style="top:476lvh"></i>
+<section class="scene" id="s7" data-scene="7"  style="--start:4.76;--end:4.76;--from:4.0600000000000005;--to:5.44">
 <div class="copy"><div class="words"><h2>How I ship</h2><p>I lead engineers and a fleet of AI agents. Both ship to production.</p><div class="links"><a href="#method">How we work</a></div></div></div></section>
-<i class="leg" style="top:1080lvh"></i>
-<section class="scene" id="s8" data-scene="8"  style="--start:10.8;--from:9.43;--to:10.8">
+<i class="leg" style="top:544lvh"></i>
+<section class="scene" id="s8" data-scene="8"  style="--start:5.44;--end:5.44;--from:4.74;--to:5.44">
 <div class="copy"><div class="words"><h2>Write to me</h2><p>Building with AI agents, or leading a team that does? Based in Vienna.</p><div class="links"><a href="mailto:vitalyiegorov@gmail.com">vitalyiegorov@gmail.com</a><br><a href="https://www.linkedin.com/in/vitalii-iegorov">LinkedIn</a> <a href="https://x.com/vitalyiegorov">X</a> <a href="https://github.com/vitalyiegorov">GitHub</a></div></div></div></section>
 <div class="controls">
 <nav><a href="#projects">Projects</a><a href="#s8" data-go="8">Contact</a><div class="tools">
@@ -284,6 +303,157 @@ function harbourSound(button,port,unavailable){
  return {cue,quiet}
 }
 
+// The browser owns vertical motion, including the coast. A touch has one
+// destination, decided from finger travel, never from momentum pixels.
+function stationInput(line, tops, still, wake=()=>{}) {
+  const last=()=>tops().length-1
+  const limit=n=>Math.min(last(),Math.max(0,n))
+  const now=()=>performance.now()
+  let aligning=false, target=0, shown=0, start=0, duration=0, from=0, pending=false
+  let finger, drag, blocked=false, touching=false, wheel, lastY=window.scrollY, moved=-Infinity, way=1
+  const yAt=i=>Math.round(tops()[limit(i)])
+  const position=()=>{
+    const y=window.scrollY,a=tops()
+    let i=0
+    while(i<a.length-2&&y>a[i+1])i++
+    return limit(i+(y-a[i])/Math.max(1,a[i+1]-a[i]))
+  }
+  function go(i, instant=false){
+    aligning=false;target=limit(i)
+    from=shown; start=now()
+    const legs=Math.abs(target-from)
+    duration=instant||still()||legs<.001?0:Math.min(1380,(target===2||from===2?1060:720)*Math.max(.45,Math.sqrt(legs)))
+    pending=true;wake()
+  }
+  function stopSnap(){
+    document.documentElement?.classList.remove('finger-ride')
+  }
+  const events=new AbortController()
+  const passive={passive:true,signal:events.signal}
+  const snap=()=>document.documentElement?.classList.add('finger-ride')
+  const coarse=window.matchMedia?.('(pointer:coarse)').matches
+  // Activate mandatory stops only for a touch ride. Initial deep links,
+  // keyboard page jumps and native directory navigation stay unrestricted.
+  line.addEventListener('pointerdown',e=>{
+    if(coarse&&e.pointerType==='touch'&&target<last()&&window.scrollY<=yAt(last())+1)snap()
+  },passive)
+  function motion(){
+    const y=window.scrollY
+    if(Math.abs(y-lastY)>.5){
+      // A fresh native scroll supersedes a pending correction for the
+      // previous position, including Home/End and a deep link.
+      if(aligning)aligning=pending=false
+      way=Math.sign(y-lastY);moved=now();lastY=y}
+    wake()
+  }
+  window.addEventListener('scroll',motion,passive)
+  window.addEventListener('touchstart',e=>{
+    touching=true
+    const t=e.touches[0]
+    if(e.touches.length!==1||window.scrollY>yAt(last())+2&&!pending)return
+    wheel=null
+    if(target<last())document.documentElement?.classList.add('finger-ride')
+    finger={home:target,x:t.clientX,y:t.clientY,dy:0}
+    wake()
+  },passive)
+  window.addEventListener('touchmove',e=>{
+    if(!finger||e.touches.length!==1||drag?.on)return
+    const t=e.touches[0],dy=finger.y-t.clientY
+    if(!finger.vertical&&Math.abs(dy)<=Math.max(6,Math.abs(t.clientX-finger.x)))return
+    if(finger.home===last()&&dy>0){finger=null;pending=false; if(!coarse||target===last())stopSnap();return}
+    if(!finger.vertical)document.documentElement?.classList.add('finger-ride')
+    finger.vertical=true;finger.dy=dy
+    wake()
+  },passive)
+  function finish(e){
+    touching=e.touches.length>0
+    if(touching)return
+    const f=finger; finger=null
+    if(!f?.vertical)return
+    const dir=Math.sign(f.dy), length=Math.abs(yAt(f.home+dir)-yAt(f.home))
+    const threshold=Math.min(length*.32,window.innerHeight*.22)
+    const advance=e.type!=='touchcancel'&&Math.abs(f.dy)>=threshold
+    moved=now()
+    go(f.home+(advance?dir:0))
+  }
+  for(const name of ['touchend','touchcancel'])window.addEventListener(name,finish,passive)
+  line.addEventListener('pointerdown',e=>{
+    blocked=false
+    if(e.button||!e.isPrimary||e.clientX<22||e.clientX>window.innerWidth-22)return
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,home:target}
+  },passive)
+  line.addEventListener('pointermove',e=>{
+    if(!drag||drag.id!==e.pointerId)return
+    const dx=e.clientX-drag.x
+    if(!drag.on){
+      if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(e.clientY-drag.y))return
+      drag.on=true;blocked=true;finger=null
+      line.setPointerCapture(e.pointerId);line.classList.add('dragging')
+    }
+    drag.dx=dx;wake()
+  },passive)
+  function release(e){
+    if(!drag||drag.id!==e.pointerId)return
+    const d=drag;drag=null
+    if(!d.on)return
+    line.classList.remove('dragging')
+    const step=e.type!=='pointercancel'&&Math.abs(d.dx)>.27*Math.min(560,window.innerWidth)
+    go(d.home-(step?Math.sign(d.dx):0))
+  }
+  for(const name of ['pointerup','pointercancel'])line.addEventListener(name,release,passive)
+  line.addEventListener('click',e=>{if(blocked){e.preventDefault();e.stopPropagation();blocked=false}},{capture:true,signal:events.signal})
+  line.addEventListener('click',e=>{
+    if(e.target.closest?.('a[href^="#"]:not([data-go])')){
+      aligning=pending=false
+      stopSnap()
+    }
+  },passive)
+  line.addEventListener('dragstart',e=>e.preventDefault(),{signal:events.signal})
+  line.addEventListener('wheel',e=>{
+    if(e.ctrlKey||window.scrollY>yAt(last())+2&&!pending)return
+    stopSnap()
+    const d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1)
+    if(!d||target===last()&&d>0&&!pending)return
+    const t=now()
+    if(!wheel||t-wheel.at>175||d*wheel.total<0)wheel={total:0,sent:false}
+    wheel.at=t;wheel.total+=d;moved=t
+    if(!wheel.sent&&Math.abs(wheel.total)>=74){
+      wheel.sent=true;go(target+Math.sign(d))
+    }else if(!wheel.sent)pending=true
+    wake()
+  },passive)
+  function update(){
+    if(window.scrollY!==lastY)motion()
+    const t=now(),gap=t-moved
+    if(drag?.on||finger?.vertical){
+      const f=drag?.on?drag:finger
+      const d=drag?.on?-drag.dx/Math.min(560,window.innerWidth):f.dy/Math.min(window.innerHeight*.72,Math.abs(yAt(f.home+Math.sign(f.dy))-yAt(f.home))||window.innerHeight)
+      const amount=Math.min(.85,Math.abs(d)*.09+Math.max(0,Math.abs(d)-.32))
+      shown=limit(f.home+Math.sign(d)*amount)
+    }else if(pending){
+      const k=duration?Math.min(1,(t-start)/duration):1
+      shown=k>=1?target:from+(target-from)*k*k*(3-2*k)
+      if(k>=1&&!touching&&gap>=210){
+        pending=false; if(!coarse||target===last())stopSnap()
+        const y=yAt(target)
+        if(Math.abs(window.scrollY-y)>.5){lastY=y;window.scrollTo(0,y)}
+      }
+    }else if(!touching){
+      const p=position()
+      if(window.scrollY>yAt(last())+1){shown=target=last();stopSnap()}
+      else if(Math.abs(p-Math.round(p))<.003)shown=target=Math.round(p)
+      else if(gap<160)shown=p
+      else{
+        const f=p%1,rest=f<.15?Math.floor(p):f>.85?Math.ceil(p):way>0?Math.ceil(p):Math.floor(p)
+        if(Math.abs(yAt(rest)-window.scrollY)>.5){go(rest,true);aligning=true}
+        shown=target=rest
+      }
+    }
+    return shown
+  }
+  return {go,update,dispose(){events.abort();stopSnap()},get target(){return target},get busy(){return !!(pending||touching||drag?.on||now()-moved<230)}}
+}
+
 if(root.classList.contains('live')) start()
 function start(){
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
@@ -291,15 +461,17 @@ const story=$('.story'), stage=$('.stage'), canvas=$('canvas'),sections=all('.sc
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),last=sections.length-1,span=+sections[1].style.getPropertyValue('--start')
 const damp=(a,b,k,dt)=>b+(a-b)*Math.exp(-k*dt)
 const s={p:0,t:0,x:0,y:0,turn:0,paused:false,ripples:[],swell:-10,hour:new URLSearchParams(location.search).has('hour')?+new URLSearchParams(location.search).get('hour'):new Date().getHours()}
-let size=0,previous=0,active=-1,drag,auto,world,time=performance.now(),way=1,moved=-1,frame,blocked=false,touching=false
+let size=0,tops=[],active=-1,drag,world,time=performance.now(),frame
 let tiltX=0,tiltY=0,flipped=false,baseY,baseX,sensor=false,hintTimer
 const sounds=harbourSound($('#sound'),()=>active,()=>s.paused||s.offscreen||!root.classList.contains('live'))
 const wake=()=>{frame ||= requestAnimationFrame(guard(tick))}
+const input=stationInput(story,()=>tops,()=>s.paused,wake)
 function measure(){
  if(!root.classList.contains("live"))return
  const old=size
  size=stage.offsetHeight*span
- if(old && old!==size && scrollY<old*last+old/span) scrollTo(0,previous*size)
+ tops=sections.map((_,i)=>Math.round(i*size))
+ if(old&&old!==size&&scrollY<=old*last+1&&!input.busy)input.go(Math.round(s.p),true)
  s.w=canvas.offsetWidth;s.h=stage.offsetHeight;s.bleed=(canvas.offsetHeight-s.h)/2;s.safe=$('.controls').offsetHeight
  s.helm=$('.helm').offsetTop
  s.wide=matchMedia('(min-width:700px) and (min-aspect-ratio:11/10),(min-aspect-ratio:3/2)').matches
@@ -315,59 +487,33 @@ function activate(i){
  $('#back').disabled=!i;$('#next').disabled=i===last
  $('#hint').textContent=!i?'Swipe left or scroll':(i+1)+' / '+(last+1)+'   ·   '+(i===last?'All projects ↓':sections[i+1].querySelector('h2').textContent+' →')
 }
-function go(i,instant=false){
- const to=clamp(i,0,last)
- s.transit=true
- auto={from:s.p,to,start:performance.now(),duration:instant||s.paused||Math.abs(s.p-to)>1.65?0:(to===2||s.p===2?1500:970)*Math.max(.4,Math.abs(s.p-to))}
- wake()
-}
+const go=input.go
 function tick(now){
  frame=0;if(!root.classList.contains('live'))return
  // Let navigation catch up after a missed frame. Only physics needs a short integration step.
  const elapsed=Math.max(0,(now-time)/1000),dt=Math.min(elapsed,.05);time=now
- const pos=position()
+ const calm=root.hasAttribute('data-calm')
+ const before=s.p
+ s.p=input.update();s.transit=input.busy
+ if(!calm&&Math.abs(s.p-before)>.052&&s.t-s.swell>2.2)s.swell=s.t
  if(scrollY>last*size+s.h){root.style.setProperty('--edge','#0b3645');if(!s.offscreen)sounds.quiet(true);s.offscreen=true;return}
  if(s.offscreen){s.offscreen=false;sounds.quiet(s.paused);s.oldPort=-1}
- if(auto){
-  const u=auto.duration?clamp((now-auto.start)/auto.duration,0,1):1
-  s.p=auto.from+(auto.to-auto.from)*u*u*(3-2*u)
-  if(u===1){previous=auto.to;scrollTo(0,Math.round(size*auto.to));auto=null;moved=-1000}
- }else if(!drag?.on){
-  const diff=pos-previous
-  if(Math.abs(diff)>.0001){
-   if(Math.abs(diff)>.002)way=Math.sign(diff)
-   if(Math.abs(diff)>.052&&s.t-s.swell>2.2)s.swell=s.t
-   previous=pos;moved=now
-  }
-  const f=pos%1
-  const rest=f<.1?Math.floor(pos):f>.9?Math.ceil(pos):way>0?Math.ceil(pos):Math.floor(pos)
-  const idle=!touching&&now-moved>=155
-  // Finish the native leg once, so the next drag starts where the picture landed.
-  // Leave the ordinary page beyond the ship alone.
-  if(idle&&scrollY<=last*size&&Math.abs(scrollY-rest*size)>1){
-   scrollTo(0,Math.round(rest*size))
-   previous=position()
-  }
-  const target=idle?rest:pos
-  const ahead=way===1?Math.max(s.p,target):Math.min(s.p,target)
-  const dest=Math.abs(target-s.p)>1.08||idle?target:ahead
-  s.p=Math.abs(dest-s.p)>1.55||s.paused||Math.abs(dest-s.p)<.0008?dest:damp(s.p,dest,now-moved<155?10:4.7,elapsed)
- }
  const nextPort=Math.round(s.p),changed=active!==nextPort
  if(s.paused)s.p=nextPort
  activate(nextPort)
  if(!s.paused){
-  s.t+=dt;s.x=damp(s.x,tiltX,6,dt);s.y=damp(s.y,tiltY,6,dt)
+  if(!calm)s.t+=dt
+  s.x=damp(s.x,tiltX,6,dt);s.y=damp(s.y,tiltY,6,dt)
   s.roll=damp(s.roll??0,s.gravity??(s.x*.11),8,dt)
   s.turn=damp(s.turn,flipped?1:0,4.7,dt)
  }
- s.transit=!!(auto||touching||drag?.on||now-moved<155)
+ for(const [key,value] of [['x',tiltX],['y',tiltY],['turn',+flipped]])if(Math.abs(s[key]-value)<.00001)s[key]=value
  if(world&&(!s.paused||changed||s.dirty)){world.draw(dt);s.dirty=false}
  if(s.paused&&!s.transit)world?.tick()
- if(auto||(!s.paused&&world)||now-moved<(s.paused?200:2200)||touching)wake()
+ if(s.transit||!s.paused&&world)wake()
 }
 function ripple(e){
- if(!world||e.clientY<s.h*.43||s.paused||s.t-(s.ripples.at(-1)?.t??-1)<.08)return
+ if(root.hasAttribute('data-calm')||!world||e.clientY<s.h*.43||s.paused||s.t-(s.ripples.at(-1)?.t??-1)<.08)return
  s.ripples.push({x:e.clientX/s.w,y:1-(e.clientY+s.bleed)/(s.h+s.bleed*2),t:s.t})
  if(s.ripples.length>5)s.ripples.shift()
 }
@@ -402,9 +548,8 @@ $('#pause').onclick=()=>{
 }
 story.addEventListener('pointerdown',e=>{
  if(e.button||!e.isPrimary)return
- blocked=false;auto=null
  if(e.target.closest('button,a')||e.clientX<24||e.clientX>s.w-24)return
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,p:s.p,on:false,v:0,lx:e.clientX,lt:e.timeStamp}
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,on:false}
  ripple(e)
 },{passive:true})
 story.addEventListener('pointermove',e=>{
@@ -413,34 +558,21 @@ story.addEventListener('pointermove',e=>{
  if(!drag||drag.id!==e.pointerId)return
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
  if(!sensor&&e.pointerType!=='mouse'){tiltX=clamp(dx/100,-1,1);tiltY=clamp(dy/80,-1,1)}
- if(!drag.on){
-  if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy))return
-  drag.on=true;blocked=true;story.setPointerCapture(e.pointerId)
- }
- const span=Math.max(8,e.timeStamp-drag.lt)
- drag.v=drag.v*.6+(e.clientX-drag.lx)/span*.4;drag.lx=e.clientX;drag.lt=e.timeStamp
- s.p=clamp(drag.p-clamp(dx/Math.min(560,s.w)*1.15,-1,1),0,last)
+ if(Math.hypot(dx,dy)>9)drag.on=true
  ripple(e);wake()
 },{passive:true})
 function release(e){
  if(!drag||drag.id!==e.pointerId)return
  const d=drag;drag=null
  if(!sensor)tiltX=tiltY=0
- if(!d.on&&e.type==='pointerup'&&world&&!s.paused&&Math.hypot(d.x-e.clientX,d.y-e.clientY)<9){
+ if(!root.hasAttribute('data-calm')&&!d.on&&e.type==='pointerup'&&world&&!s.paused&&Math.hypot(d.x-e.clientX,d.y-e.clientY)<9){
   sounds.cue(active)
   s.tap={at:s.t,port:active,x:e.clientX/s.w,y:e.clientY/s.h}
   wake()
  }
- if(d.on){
-  const change=s.p-d.p
-  if(Math.abs(d.v)>.4&&s.t-s.swell>2)s.swell=s.t
-  go(Math.round(d.p)+(e.type!=='pointercancel'&&(Math.abs(change)>.2||Math.abs(d.v)>.25)?Math.sign(change):0))
- }
 }
 for(const type of ['pointerup','pointercancel'])story.addEventListener(type,release,{passive:true})
-for(const type of ['touchstart','touchend','touchcancel'])addEventListener(type,e=>{touching=e.touches.length>0;s.transit=true;wake()},{passive:true})
-story.addEventListener('click',e=>{if(blocked){e.preventDefault();e.stopPropagation();blocked=false}},true)
-$('#back').onclick=()=>go(active-1);$('#next').onclick=()=>go(active+1)
+$('#back').onclick=()=>go(input.target-1);$('#next').onclick=()=>go(input.target+1)
 $('[data-go]').onclick=e=>{if(root.classList.contains('live')){e.preventDefault();go(8,true)}}
 let heldKey
 addEventListener('keyup',e=>{if(heldKey===e.key)heldKey=null})
@@ -451,23 +583,28 @@ addEventListener('keydown',e=>{
  if(!direction||!root.classList.contains('live')||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return
  if(e.target.closest?.('input,textarea,select,[contenteditable]')||e.key===' '&&e.target.closest?.('a,button,summary'))return
  if(e.repeat&&heldKey===e.key){e.preventDefault();return}
- const to=active+direction
+ const to=input.target+direction
  if(scrollY< -5||scrollY>last*size+5||to<0||to>last)return
  e.preventDefault()
  if(!e.repeat){heldKey=e.key;go(to,true)}
 })
 story.addEventListener('focusin',e=>{const el=e.target.closest('.scene');if(el&&!el.hasAttribute('data-words')&&e.target.matches(':focus-visible'))go(+el.dataset.scene,true)})
-addEventListener('scroll',()=>{s.transit=true;if(auto)auto=null;wake()},{passive:true})
+
 const layout=new ResizeObserver(guard(measure))
 for(const el of [stage,$('.controls'),$('.helm')])layout.observe(el)
 addEventListener('resize',guard(()=>{if(stage.offsetHeight*span!==size)measure()}))
 addEventListener('cargoload',()=>{s.dirty=true;wake()})
 addEventListener('cargoerror',stop)
-new MutationObserver(()=>{if(!root.classList.contains('live'))sounds.quiet(true)}).observe(root,{attributes:true,attributeFilter:['class']})
+const fallback=new MutationObserver(()=>{
+ if(root.classList.contains('live'))return
+ fallback.disconnect();layout.disconnect()
+ input.dispose();sounds.quiet(true)
+})
+fallback.observe(root,{attributes:true,attributeFilter:['class']})
 canvas.addEventListener('webglcontextlost',stop)
-guard(measure)();s.p=previous=position();activate(Math.round(s.p))
+guard(measure)();s.p=position();activate(Math.round(s.p))
 document.fonts.ready.then(measure)
-import(new URL('./world.js?v=5',document.baseURI)).then(async m=>{
+import(new URL('./world.js?v=6',document.baseURI)).then(async m=>{
  if(!canvas.getContext("webgl2",{alpha:false,antialias:false,powerPreference:"high-performance"})){stop();return}
  const w=await m.create(canvas,s)
  if(!root.classList.contains('live'))return
