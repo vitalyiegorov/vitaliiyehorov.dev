@@ -28,10 +28,11 @@ export const worldHead = `
 <meta property="og:image:alt" content="${imageAlt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@vitalyiegorov">
+<style>@media (pointer: fine) { #tilt, #shake, #btn-tilt { display: none !important; } }</style>
 <script type="application/ld+json">${JSON.stringify(profileSchema).replaceAll('<', String.raw`\u003c`)}</script>
 <script>
 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-document.addEventListener('click', event => {
+window.addEventListener('click', event => {
     const link = event.target instanceof Element && event.target.closest('a[href^="#"]');
     if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

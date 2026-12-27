@@ -11,10 +11,11 @@
 <meta property="og:description" content="I lead engineers and a fleet of AI agents. Both ship to production.">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="f/tilt.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="f/fam.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
-<script src="globe.js?v=2" type="module"></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script src="globe.js?v=8" type="module" onerror="document.documentElement.className='flat'"></script>
 </head>
 <body>
 <a class="skip" href="#all">Skip to all projects and links</a>
@@ -22,11 +23,11 @@
 <main id="main">
 <div class="shade" aria-hidden="true"></div>
 <div id="stage" aria-hidden="true"><div class="film" id="world">
-  <picture id="still"><source media="(min-aspect-ratio:1/1)" srcset="w/first-wide.webp?v=2"><img src="w/first-tall.webp?v=2" alt="" width="1170" height="1820" fetchpriority="high" decoding="sync"></picture>
+  <picture id="still"><source media="(min-aspect-ratio:1/1)" srcset="w/first-wide.webp?v=8"><img src="w/first-tall.webp?v=8" alt="" width="1170" height="1820" fetchpriority="high" decoding="sync"></picture>
   <canvas id="gl"></canvas>
 </div></div>
 
-  <section class="beat open" id="top" data-beat="open" style="--dwell:.35">
+  <section class="beat open" id="top" data-beat="open" data-scene="open" style="--start:0;--end:0"><i class="stop" aria-hidden="true"></i>
     <div class="hold"><div class="copy">
       <h1 translate="no">Vitalii Yehorov</h1>
       <p class="lead">I lead engineers and a fleet of AI agents. Both ship to production.</p>
@@ -35,49 +36,49 @@
     </div></div>
   </section>
 
-  <section class="beat plan" id="method" data-beat="plan" style="--dwell:.45" aria-labelledby="h-plan">
+  <section class="beat plan" id="method" data-beat="plan" data-scene="plan" style="--start:0.66;--end:0.66" aria-labelledby="h-plan"><i class="stop" aria-hidden="true"></i>
     <div class="hold"><div class="copy">
       <h2 id="h-plan">Plan once</h2>
       <p>One session reads the code, writes the plan and splits it into narrow briefs.</p>
     </div></div>
   </section>
-  <section class="beat fan" data-beat="fan" style="--dwell:.55" aria-labelledby="h-fan">
+  <section class="beat fan" data-beat="fan" data-scene="fan" style="--start:1.32;--end:1.32" aria-labelledby="h-fan"><i class="stop" aria-hidden="true"></i>
     <div class="hold"><div class="copy">
       <h2 id="h-fan">Fan out</h2>
       <p>Claude, GPT, Gemini and DeepSeek agents build the parts in parallel.</p>
     </div></div>
   </section>
-  <section class="beat judge" data-beat="judge" style="--dwell:.45" aria-labelledby="h-judge">
+  <section class="beat judge" data-beat="judge" data-scene="judge" style="--start:1.98;--end:1.98" aria-labelledby="h-judge"><i class="stop" aria-hidden="true"></i>
     <div class="hold"><div class="copy">
       <h2 id="h-judge">Judge hard</h2>
       <p>One reviewer per model family reads the change. Nothing merges unreviewed, and I own the merge.</p>
     </div></div>
   </section>
 
-  <section class="beat flip" data-beat="flip" style="--dwell:.30" aria-labelledby="h-work">
+  <section class="beat flip" data-beat="flip" data-scene="flip" style="--start:2.64;--end:2.64" aria-labelledby="h-work"><i class="stop" aria-hidden="true"></i>
     <div class="hold"><div class="copy">
       <h2 id="h-work">Things I build and maintain</h2>
     </div></div>
   </section>
 
-  <section class="beat swipe" id="work" data-beat="work" style="--dwell:.25" aria-label="Three projects, side by side">
+  <section class="beat swipe" id="work" data-beat="work" aria-label="Three projects, side by side"><i class="stop" aria-hidden="true"></i><i class="stop" aria-hidden="true"></i><i class="stop" aria-hidden="true"></i>
     <div class="hold">
       <div class="strip" id="strip" tabindex="0" role="group" aria-label="Projects. Use the left and right arrow keys.">
-        <article class="panel" id="budgie">
+        <article class="panel" id="budgie" data-scene="budgie" style="--start:3.3;--end:3.3">
           <div class="copy">
             <h3 translate="no">Budgie</h3>
             <p>A money app that works offline and keeps your data on your phone. You can ask its AI about your own spending.</p>
             <p class="links"><a href="https://apps.apple.com/app/id6757147597">App Store</a><a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie">Google Play</a><a href="https://www.budgie.at">Site</a><a href="https://github.com/budgie-at/budgie">Source</a></p>
           </div>
         </article>
-        <article class="panel" id="suuudokuuu">
+        <article class="panel" id="suuudokuuu" data-scene="sudoku" style="--start:3.96;--end:3.96">
           <div class="copy">
             <h3 translate="no">Suuudokuuu</h3>
             <p>Free sudoku with no ads. Its hints explain the technique, so you learn the next move instead of copying it.</p>
             <p class="links"><a href="https://apps.apple.com/app/id6449440933">App Store</a><a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu">Google Play</a><a href="https://www.suuudokuuu.com">Site</a><a href="https://github.com/vitalyiegorov/suuudokuuu">Source</a></p>
           </div>
         </article>
-        <article class="panel" id="pony-garden">
+        <article class="panel" id="pony-garden" data-scene="pony" style="--start:4.62;--end:4.62">
           <div class="copy">
             <h3 translate="no">Pony Garden</h3>
             <p>For ages 4&nbsp;to&nbsp;7. Solve hedge mazes, then feed, brush and dress a pony. No ads, no accounts, nothing to buy.</p>
@@ -93,23 +94,23 @@
     </div>
   </section>
 
-  <section class="beat job" id="career" data-beat="job0" style="--dwell:.35" aria-labelledby="j0">
+  <section class="beat job" id="career" data-beat="job0" data-scene="job0" style="--start:5.28;--end:5.28" aria-labelledby="j0"><i class="stop" aria-hidden="true"></i>
     <div class="hold"><div class="copy"><p class="year">2010 to 2017</p><h2 id="j0">SamsonOS</h2><p class="role">Founder and CEO, Kyiv</p><p>40+ projects for startups, with 20+&nbsp;engineers.</p></div></div>
   </section>
-  <section class="beat job" data-beat="job1" style="--dwell:.30" aria-labelledby="j1">
+  <section class="beat job" data-beat="job1" data-scene="job1" style="--start:5.94;--end:5.94" aria-labelledby="j1"><i class="stop" aria-hidden="true"></i>
     <div class="hold"><div class="copy"><p class="year">2017 to 2019</p><h2 id="j1">Omnivalor</h2><p class="role">CTO, Kyiv and Stockholm</p><p>Two teams, one e-commerce SaaS.</p></div></div>
   </section>
-  <section class="beat job" data-beat="job2" style="--dwell:.30" aria-labelledby="j2">
+  <section class="beat job" data-beat="job2" data-scene="job2" style="--start:6.6;--end:6.6" aria-labelledby="j2"><i class="stop" aria-hidden="true"></i>
     <div class="hold"><div class="copy"><p class="year">2019 to 2021</p><h2 id="j2">Clearmove</h2><p class="role">VP of Engineering, Kyiv and London</p><p>Built R&amp;D from zero to 20+&nbsp;engineers.</p></div></div>
   </section>
-  <section class="beat job" data-beat="job3" style="--dwell:.30" aria-labelledby="j3">
+  <section class="beat job" data-beat="job3" data-scene="job3" style="--start:7.26;--end:7.26" aria-labelledby="j3"><i class="stop" aria-hidden="true"></i>
     <div class="hold"><div class="copy"><p class="year">2021 to 2023</p><h2 id="j3">OnTheWay</h2><p class="role">CTO, Nürnberg</p><p>A logistics marketplace from MVP to production.</p></div></div>
   </section>
-  <section class="beat job" data-beat="job4" style="--dwell:.40" aria-labelledby="j4">
+  <section class="beat job" data-beat="job4" data-scene="job4" style="--start:7.92;--end:7.92" aria-labelledby="j4"><i class="stop" aria-hidden="true"></i>
     <div class="hold"><div class="copy"><p class="year">2023 to now</p><h2 id="j4"><a href="https://toolsense.io">ToolSense</a></h2><p class="role">Engineering Manager, Vienna</p><p>Product engineering for a B2B asset operations platform.</p></div></div>
   </section>
 
-  <section class="beat contact" id="contact" data-beat="contact" style="--dwell:.45" aria-labelledby="h-contact">
+  <section class="beat contact" id="contact" data-beat="contact" data-scene="contact" style="--start:8.58;--end:8.58" aria-labelledby="h-contact"><i class="stop" aria-hidden="true"></i>
     <div class="hold"><div class="copy">
       <h2 id="h-contact">Write to me</h2>
       <p class="lead">Building with AI agents, or leading a team that does?</p>
@@ -118,7 +119,7 @@
     </div></div>
   </section>
 
-<footer class="all" id="all" data-beat="all" tabindex="-1">
+<footer class="all" id="all" data-beat="all" data-scene="all" style="--start:9.24;--end:9.24" tabindex="-1"><div class="rest">
   <h2>Everything, with links</h2>
   <ul class="list">
     <li><h3 translate="no">Budgie</h3><p>iOS and Android app, source available. Personal finance, offline.</p><p class="links"><a href="https://apps.apple.com/app/id6757147597">App Store</a><a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie">Google Play</a><a href="https://www.budgie.at">budgie.at</a><a href="https://github.com/budgie-at/budgie">Source</a></p></li>
@@ -136,8 +137,8 @@
     <p class="small">12 months to 26 December 2026.</p>
   </div>
   <p class="links end"><a href="mailto:vitalyiegorov@gmail.com">Email</a><a href="https://www.linkedin.com/in/vitalii-iegorov">LinkedIn</a><a href="https://x.com/vitalyiegorov">X</a><a href="https://github.com/vitalyiegorov">GitHub</a><a href="#top">Back to the start</a><button type="button" id="still-motion" aria-pressed="false">Pause the motion</button></p>
-</footer>
+</div></footer>
 </main>
-<button type="button" class="tilt" id="tilt" aria-label="Tilt it to look around" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.500" y="3.500" width="9" height="17" rx="2.200" transform="rotate(14 12 12)"/><path d="M2.500 9.500c-.7 2.300-.5 4.500.6 6.500M21.500 14.500c.7-2.300.5-4.500-.6-6.500"/></svg>Tilt it</button>
+<div class="hands" id="hands"><button type="button" class="tilt" id="shake" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.500" y="3.500" width="9" height="17" rx="2.200" transform="rotate(14 12 12)"/><path d="M2.500 9.500c-.7 2.300-.5 4.500.6 6.500M21.500 14.500c.7-2.300.5-4.500-.6-6.500"/></svg>Shake me</button><p class="tilt hint" id="hint" role="status"></p></div>
 </body>
 </html>

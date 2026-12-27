@@ -1,1 +1,1 @@
-export const worlds = ['both', 'flight', 'globe', 'railway', 'ship'] as const;
+export const worlds = ['both', 'flight', 'globe', 'orchestra', 'railway', 'ship'] as const;

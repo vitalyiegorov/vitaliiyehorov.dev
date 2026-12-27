@@ -26,8 +26,23 @@ p{text-wrap:pretty}
 .lead{font-size:20px;line-height:1.34;font-weight:500}
 .small{font-size:16px;line-height:1.4}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.09em}
-.beat{position:relative;z-index:2;height:calc(100vh*(1 + var(--dwell)));height:calc(100svh*(1 + var(--dwell)));touch-action:pan-y pinch-zoom}
+.beat{position:relative;z-index:2;height:135vh;height:135svh;touch-action:pan-y pinch-zoom}
 .hold{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--sat) + 26px) var(--side) calc(var(--sab) + 26px)}
+/* One swipe, one scene: every scene has one resting place, --way apart, and the page only comes to rest there. The words of a scene stay pinned
+   from half a way before its place to half a way after it, so neighbours overlap and only the visible one takes taps. Without script it is one plain column. */
+.js{--way:min(66vh,640px);--way:min(66lvh,640px);scroll-snap-type:y mandatory}.js.deep{scroll-snap-type:y proximity}
+.js .beat{height:calc(var(--way) + 100vh);height:calc(var(--way) + 100svh);margin-bottom:-100vh;margin-bottom:-100svh;scroll-margin-top:calc(var(--way)/-2);pointer-events:none}
+.js .beat.open{height:calc(var(--way)/2 + 100vh);height:calc(var(--way)/2 + 100svh);scroll-margin-top:0}
+.js .beat.contact{margin-bottom:calc(var(--way)/2 - 100vh);margin-bottom:calc(var(--way)/2 - 100svh)}
+.js .beat.swipe{height:calc(3*var(--way) + 100vh);height:calc(3*var(--way) + 100svh)}
+.js .stop+.stop{top:calc(1.5*var(--way))}.js .stop+.stop+.stop{top:calc(2.5*var(--way))}
+.stop{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none}.js .stop{top:calc(var(--way)/2)}.js .open .stop{top:0}
+.js .stop,.js .all{scroll-snap-align:start;scroll-snap-stop:always}
+.js .beat .copy,.js .strip,.js .steps,.js .all,.js .rest{pointer-events:none}.js .open .copy{pointer-events:auto}
+.js .beat:not(.open) .copy,.js .steps{opacity:0}
+/* until the first world is there the last scene stands on the bright opening picture */
+.js:not(.live) .contact,.js:not(.live) .all{color:var(--ink)}
+.beat:focus{outline:none}
 .copy{display:grid;gap:12px;max-width:34ch}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 21px;border-radius:25px;font-weight:650;text-decoration:none;background:var(--cream);color:var(--ink);touch-action:manipulation;transition:transform .16s var(--out),background-color .16s ease}
@@ -61,26 +76,39 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stro
 /* evening */
 .contact,.all{color:#fff3dc}
 .contact .hold{justify-content:flex-start}.contact .btn.main{background:#ffd88f;color:#132350}
-.all{position:relative;z-index:2;padding:18vh var(--side) calc(var(--sab) + 90px);display:grid;gap:56px}
-.all>h2,.year-in h2{font-size:clamp(34px,9.500vw,52px)}
+.all{position:relative;z-index:2;padding:18vh var(--side) calc(var(--sab) + 90px)}.rest{display:grid;gap:56px}
+.rest>h2,.year-in h2{font-size:clamp(34px,9.500vw,52px)}
 .list{list-style:none;padding:0;display:grid;gap:30px}
 .list h3{font-size:25px;line-height:1.1;font-variation-settings:normal;margin-bottom:5px}.list p{max-width:46ch}
 .year-in{display:grid;gap:20px}dl{display:grid;gap:14px}dl div{display:flex;flex-direction:column-reverse}dd{font-size:clamp(44px,13vw,68px);line-height:1;font-variant-numeric:tabular-nums}dt{font-size:18px}
-.tilt{position:absolute;z-index:3;right:var(--side);top:calc(var(--sat) + 10px);display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 15px 0 10px;border:0;border-radius:23px;background:var(--cream);color:var(--ink);font:650 16px/1 Familjen,system-ui,sans-serif;cursor:pointer;transition:transform .16s var(--out),opacity .35s var(--out)}
+.hands{position:absolute;z-index:3;right:var(--side);top:calc(var(--sat) + 10px);display:grid;justify-items:end;transition:opacity .35s var(--out)}.hands>*{grid-area:1/1}.hands[hidden]{display:none}.hands.away{opacity:0;visibility:hidden;transition:opacity .35s var(--out),visibility 0s .35s}
+.tilt{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 15px 0 10px;border:0;border-radius:23px;background:var(--cream);color:var(--ink);font:650 16px/1 Familjen,system-ui,sans-serif;cursor:pointer;transition:transform .16s var(--out),opacity .35s var(--out)}
 .tilt[hidden]{display:none}.tilt.gone{opacity:0;transform:scale(.96);pointer-events:none}
+.hint{padding:0 16px;cursor:default;pointer-events:none}.hint:empty{display:none}
 @media (hover:hover) and (pointer:fine){.btn:hover{background:#fff}.btn.main:hover{background:#244aa8}.contact .btn.main:hover{background:#ffe3ab}.steps button:not([aria-disabled=true]):hover{background:#fff8}.links a:hover{text-decoration-thickness:.16em}}
 @media (min-width:700px){body{font-size:20px}h1{font-size:92px}h2{font-size:74px}h3{font-size:64px}.lead{font-size:26px}.small,.steps p{font-size:18px}.year{font-size:26px}:root{--side:max(48px,env(safe-area-inset-left,0px))}.list{grid-template-columns:1fr 1fr;gap:40px 48px}dl{grid-template-columns:repeat(3,auto);justify-content:start;gap:48px}.hold{padding-top:56px;padding-bottom:52px}.panel{padding-bottom:128px;flex-basis:90%}.steps{bottom:44px}}
 @media (min-aspect-ratio:1/1){
  .hold,.plan .hold,.job .hold,.contact .hold,.flip .hold{justify-content:center}.panel,#suuudokuuu{justify-content:center;padding-bottom:26px}
+ #suuudokuuu .copy{max-width:min(34ch,31vw)}
  :root{--side:max(6.500vw,env(safe-area-inset-left,0px))}
  h1{font-size:clamp(64px,8.400vw,132px)}h2{font-size:clamp(54px,6.600vw,104px)}h3{font-size:clamp(50px,5.600vw,88px)}
  .copy{max-width:min(38vw,560px);gap:16px}
  .fan .copy,.judge .copy,.job .copy{margin-left:auto}.job .copy{width:36vw}
  .panel{flex-basis:91%}.steps{bottom:40px}
- .all{grid-template-columns:repeat(12,1fr);gap:72px 32px;padding-top:24vh}.all>*{grid-column:1/-1}.list{grid-template-columns:repeat(3,1fr);gap:48px 40px}
+ .all{padding-top:24vh}.rest{grid-template-columns:repeat(12,1fr);gap:72px 32px}.rest>*{grid-column:1/-1}.list{grid-template-columns:repeat(3,1fr);gap:48px 40px}
 }
 @media (max-height:480px){.copy{gap:8px}h1{font-size:52px}h2,h3{font-size:42px}body,.lead{font-size:17px}}
-@media (prefers-reduced-motion:reduce){.btn,.tilt,.steps button{transition:none}.nudge .panel{animation:none}.film canvas{transition:opacity .22s ease}}
+/* phones held sideways: nearly half the screen for the words, everything as tall as the screen allows, the steps in the free corner under the thumb */
+@media (max-height:480px) and (min-aspect-ratio:1/1){
+ :root{--side:max(20px,env(safe-area-inset-left,0px))}
+ body{font-size:16px;line-height:1.32}.lead{font-size:clamp(15px,5.400svh,18px);line-height:1.28}.small{font-size:15px;line-height:1.32}.year{font-size:19px}
+ h1{font-size:clamp(30px,13.500svh,52px)}h2{font-size:clamp(28px,12svh,46px)}h3{font-size:clamp(28px,11.500svh,42px)}
+ .hold,.swipe .panel{padding-top:calc(var(--sat) + 12px);padding-bottom:calc(var(--sab) + 12px)}.swipe .hold{padding:0}.fan .hold{justify-content:center}
+ .copy{max-width:45vw;gap:clamp(5px,2.200svh,10px)}.job .copy{width:42vw;gap:4px}.panel .copy{gap:4px}.panel .links{gap:0 14px;font-size:16px}
+ .btn{min-height:44px;padding:0 17px}.row{margin-top:2px;gap:8px}
+ .steps{left:auto;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--sab) + 12px)}.steps button{width:46px;height:46px}.steps p{min-width:52px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.btn,.tilt,.hands,.steps button{transition:none}.nudge .panel{animation:none}.film canvas{transition:opacity .22s ease}}
 /* without WebGL the opening keeps its picture and the rest is a calm printed page */
+.flat #shake,.flat .hands{display:none}
 .flat .film{position:absolute;left:0;right:0;top:0}.flat .beat:not(.open){height:auto}.flat .beat:not(.open) .hold{position:static;height:auto;padding-block:48px}.flat .contact,.flat .all{color:var(--ink)}.flat .contact .btn.main{background:var(--cobalt);color:#fff8e8}
-.flat #tilt{display:none}
