@@ -98,7 +98,7 @@ for (const world of ['flight', 'globe', 'railway', 'ship']) {
             `
         });
         await page.goto(`/${world}`);
-        await expect(page.locator(':is(#tilt, #shake, #btn-tilt):not([hidden])')).toBeAttached({ timeout: 20_000 });
+        await expect(page.locator('#tilt, #shake, #btn-tilt')).toBeVisible({ timeout: 20_000 });
         const asked = async () => page.evaluate<boolean[]>('window.asked');
         expect((await asked()).filter(Boolean)).toEqual([]);
         await page.locator('h1').click({ force: true });
@@ -106,5 +106,27 @@ for (const world of ['flight', 'globe', 'railway', 'ship']) {
         await page.locator('h1').click({ force: true });
         await page.waitForTimeout(300);
         expect((await asked()).filter(Boolean)).toEqual([true]);
+    });
+
+    test(`${world} asks for nothing when it can only show stills`, async ({ page }) => {
+        await page.addInitScript({
+            content: `
+                window.asked = 0;
+                window.DeviceOrientationEvent.requestPermission = async () => {
+                    window.asked += Number(navigator.userActivation.isActive);
+                    return 'granted';
+                };
+                const { getContext } = HTMLCanvasElement.prototype;
+                HTMLCanvasElement.prototype.getContext = function (kind, options) {
+                    return kind.startsWith('webgl') ? null : getContext.call(this, kind, options);
+                };
+            `
+        });
+        await page.goto(`/${world}`);
+        await page.waitForLoadState('networkidle');
+        await page.waitForTimeout(1000);
+        await page.locator('h1').click({ force: true });
+        await page.waitForTimeout(300);
+        expect(await page.evaluate('window.asked')).toBe(0);
     });
 }
