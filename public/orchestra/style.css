@@ -99,7 +99,7 @@ html.flat{scroll-snap-type:none}.flat .at{display:none}.flat section{margin:0;po
 .flat section:not(#hero){height:auto;margin:0;padding:0 14px 14px;display:block;color:var(--ink)}.flat .stage:not(#stage){position:static;height:auto;overflow:visible;visibility:visible}
 .flat .beat{position:static;max-width:none;opacity:1!important;visibility:visible!important;transform:none!important}
 .flat .beat:not(.full),.flat .panel,.flat #label,.flat #list{background:#fbf0da;color:var(--ink);width:auto;max-width:760px;margin:0 auto 14px;padding:30px 24px 26px;border-radius:3px;text-align:left;align-items:flex-start;text-shadow:none}
-.flat .cream :is(h2,p){text-shadow:none}.flat #strip{position:static;display:block;overflow:visible;padding:0}.flat .panel{height:auto;transform:none}.flat .panel .links{justify-content:flex-start}
+.flat .cream :is(h2,p){text-shadow:none}.flat #strip{position:static;display:block;overflow:visible;padding:0}.flat .panel{height:auto;transform:none;opacity:1!important}.flat .panel .links{justify-content:flex-start}
 .flat .links.big a{background:var(--ink);color:var(--cream)}
 .flat #list h2{font-size:clamp(1.9rem,8.6vw,3.4rem)}
 /* The very end on iPhone and iPad: past the last row Safari paints the page colour alone, so the scene fades into that colour first. */

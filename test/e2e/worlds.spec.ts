@@ -73,6 +73,8 @@ for (const world of worlds) {
         });
         await page.waitForTimeout(500);
         expect(loads).toBe(1);
+        expect(new URL(page.url()).pathname).toBe(`/${world}`);
+        expect(new URL(page.url()).hash).toBe(await link.getAttribute('href'));
     });
 
     test.describe('without JavaScript', () => {
@@ -93,6 +95,7 @@ for (const world of ['flight', 'globe', 'orchestra', 'railway', 'ship']) {
                 window.asked = [];
                 window.DeviceOrientationEvent.requestPermission = async () => {
                     window.asked.push(navigator.userActivation.isActive);
+                    if (!navigator.userActivation.isActive) throw new DOMException('Needs a tap', 'NotAllowedError');
                     return 'granted';
                 };
             `
@@ -101,7 +104,7 @@ for (const world of ['flight', 'globe', 'orchestra', 'railway', 'ship']) {
         if (!isMobile) {
             await page.waitForLoadState('networkidle');
             await page.waitForTimeout(1000);
-            await expect(page.locator('#tilt, #btn-tilt')).toBeHidden();
+            await expect(page.locator('#tilt, #shake, #btn-tilt')).toBeHidden();
             await page.locator('h1').click({ force: true });
             await page.waitForTimeout(300);
             expect(await page.evaluate<boolean[]>('window.asked.filter(Boolean)')).toEqual([]);
@@ -123,6 +126,7 @@ for (const world of ['flight', 'globe', 'orchestra', 'railway', 'ship']) {
                 window.asked = 0;
                 window.DeviceOrientationEvent.requestPermission = async () => {
                     window.asked += Number(navigator.userActivation.isActive);
+                    if (!navigator.userActivation.isActive) throw new DOMException('Needs a tap', 'NotAllowedError');
                     return 'granted';
                 };
                 const { getContext } = HTMLCanvasElement.prototype;
