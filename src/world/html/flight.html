@@ -87,8 +87,7 @@ p a:after{content:'';position:absolute;inset:-10px 0}
 #work .carousel{padding:0}
 #strip{pointer-events:auto;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;width:100%;height:100%;scrollbar-width:none;scroll-padding:0}
 #strip::-webkit-scrollbar{display:none}
-#strip:after{content:'';flex:none;width:8%}
-article{flex:none;width:92%;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(var(--safe) + clamp(3.75rem,8.25svh,7rem)) 0 0 var(--gutter)}
+article{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(var(--safe) + clamp(3.75rem,8.25svh,7rem)) 0 0 var(--gutter)}
 article>div{width:84vw}
 .links{flex-wrap:wrap;gap:0 clamp(.625rem,3.8vw,1.75rem);font-size:clamp(1rem,1.28vw,1.25rem);font-weight:760}
 .links a{justify-content:start}
@@ -120,8 +119,6 @@ header:before{content:"";position:absolute;inset:calc(-1 * var(--safe)) calc(-1 
  .caption p,article>div{max-width:38vw}
  .bottom{right:auto}
  .controls{left:var(--gutter);right:auto}
- article{width:98%}
- #strip:after{width:2%}
  article p{max-width:31ch}
  #career p{max-width:min(36vw,37ch)}
 }
@@ -206,7 +203,12 @@ picture{background-image:url(data:image/webp;base64,UklGRo4LAABXRUJQVlA4IIILAABw
 @media(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:108/100){picture{background-image:url(data:image/webp;base64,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)}}
 @media(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:19/10){picture{background-image:url(data:image/webp;base64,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)}}
 </style>
-<script defer src="./flight.js?v=7"></script>
+<noscript><style>
+#pause,.leg:before{display:none}
+#home{height:100svh}
+#journey .leg:not(#home){height:0}
+</style></noscript>
+<script defer src="./flight.js?v=8"></script>
 </head>
 <body>
 <a href="#work" class="skip">Skip to selected work</a><header><nav aria-label="Flight">
@@ -219,7 +221,7 @@ picture{background-image:url(data:image/webp;base64,UklGRo4LAABXRUJQVlA4IIILAABw
 <main>
 <div class="shade"></div>
 <div id="stage"><div id="world" aria-hidden="true">
-<picture><source media="(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:19/10)" srcset="./side-long.webp?v=7"><source media="(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:108/100)" srcset="./side.webp?v=7"><source media="(min-aspect-ratio:108/100)" srcset="./wide.webp?v=7"><source media="(min-width:620px)" srcset="./tablet.webp?v=7"><source media="(max-aspect-ratio:1/2)" srcset="./tall.webp?v=7"><img src="./cover.webp?v=7" fetchpriority="high" alt=""></picture>
+<picture><source media="(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:19/10)" srcset="./side-long.webp?v=8"><source media="(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:108/100)" srcset="./side.webp?v=8"><source media="(min-aspect-ratio:108/100)" srcset="./wide.webp?v=8"><source media="(min-width:620px)" srcset="./tablet.webp?v=8"><source media="(max-aspect-ratio:1/2)" srcset="./tall.webp?v=8"><img src="./cover.webp?v=8" fetchpriority="high" alt=""></picture>
 <canvas></canvas>
 </div></div>
 <div id="journey">
@@ -228,23 +230,25 @@ picture{background-image:url(data:image/webp;base64,UklGRo4LAABXRUJQVlA4IIILAABw
 <p>Engineering Manager at <a href="https://toolsense.io">ToolSense</a>.<br>I lead engineers and still write TypeScript.</p>
 <div class="bottom"><button hidden id="tilt">Tilt to look around</button><a class="action" href="#work">Fly over Kyiv <span aria-hidden="true">↓</span></a></div>
 </div></div></section>
-<section class="leg" id="work" data-scene="work" style="--start:3.4;--end:4.02" aria-label="Selected work"><div class="board" inert><div class="carousel">
+<section class="leg" id="work" aria-label="Selected work"><div class="board" inert><div class="carousel">
 <div id="strip" role="region" aria-label="Three projects, use left and right arrow keys to explore" tabindex="0">
-<article><div><h2>Budgie</h2><p>Track spending offline. Ask AI where your money went.</p>
+<article data-scene="budgie" style="--start:3.4;--end:4.02"><div><h2>Budgie</h2><p>Track spending offline. Ask AI where your money went.</p>
 <div class="links"><a href="https://www.budgie.at">Site</a><a href="https://apps.apple.com/app/id6757147597">App Store</a><a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie">Google Play</a><a href="https://github.com/budgie-at/budgie">Source</a></div></div></article>
-<article><div><h2>Suuudokuuu</h2><p>Stuck on a square? Each hint teaches you a move. Free, with no ads.</p>
+<article data-scene="sudoku" style="--start:7.2;--end:7.82"><div><h2>Suuudokuuu</h2><p>Stuck on a square? Each hint teaches you a move. Free, with no ads.</p>
 <div class="links"><a href="https://www.suuudokuuu.com">Play</a><a href="https://apps.apple.com/app/id6449440933">App Store</a><a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu">Google Play</a><a href="https://github.com/vitalyiegorov/suuudokuuu">Source</a></div></div></article>
-<article><div><h2>Pony Garden</h2><p>Solve a hedge maze, then brush and feed your pony. For ages 4 to 7.</p>
+<article data-scene="pony" style="--start:11;--end:11.62"><div><h2>Pony Garden</h2><p>Solve a hedge maze, then brush and feed your pony. For ages 4 to 7.</p>
 <div class="links"><a href="https://ponygarden.games">Play</a><a href="https://apps.apple.com/app/id6814132709">App Store</a></div></div></article>
 </div>
 <div class="controls"><button aria-label="Previous project">←</button><span aria-live="polite" id="count">1 / 3</span><button aria-label="Next project">→</button></div>
 </div></div></section>
-<section class="leg" id="career" data-scene="career" style="--start:7.2;--end:7.9"><div class="board" inert><div class="caption">
+<div class="leg" id="sudoku" aria-hidden="true"></div>
+<div class="leg" id="pony" aria-hidden="true"></div>
+<section class="leg" id="career" data-scene="career" style="--start:14.8;--end:15.5"><div class="board" inert><div class="caption">
 <h2>My Kyiv team</h2>
 <p>I founded SamsonOS here in 2010. We built 40+ projects for startups.</p>
 <p>Today I lead engineers at ToolSense. I also run a fleet of AI coding agents.</p>
 </div></div></section>
-<section class="leg" id="contact" data-scene="contact" style="--start:11;--end:11.22"><div class="board" inert><div class="caption">
+<section class="leg" id="contact" data-scene="contact" style="--start:18.6;--end:18.82"><div class="board" inert><div class="caption">
 <h2>Write to me</h2><div class="location">Based in Vienna</div>
 <p><a href="mailto:vitalyiegorov@gmail.com">vitalyiegorov@gmail.com</a></p>
 <div class="links"><a href="https://www.linkedin.com/in/vitalii-iegorov">LinkedIn</a><a href="https://github.com/vitalyiegorov">GitHub</a><a href="https://x.com/vitalyiegorov">X</a></div>
@@ -254,6 +258,12 @@ picture{background-image:url(data:image/webp;base64,UklGRo4LAABXRUJQVlA4IIILAABw
 <section id="log" aria-labelledby="indexTitle">
 <h2 id="indexTitle">Index</h2>
 <details open><summary>Projects</summary><div id="all">
+<div><h3>Budgie</h3><p>Track spending offline. Ask AI where your money went.</p>
+<div class="links"><a href="https://www.budgie.at">Site</a><a href="https://apps.apple.com/app/id6757147597">App Store</a><a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie">Google Play</a><a href="https://github.com/budgie-at/budgie">Source</a></div></div>
+<div><h3>Suuudokuuu</h3><p>Stuck on a square? Each hint teaches you a move. Free, with no ads.</p>
+<div class="links"><a href="https://www.suuudokuuu.com">Play</a><a href="https://apps.apple.com/app/id6449440933">App Store</a><a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu">Google Play</a><a href="https://github.com/vitalyiegorov/suuudokuuu">Source</a></div></div>
+<div><h3>Pony Garden</h3><p>Solve a hedge maze, then brush and feed your pony. For ages 4 to 7.</p>
+<div class="links"><a href="https://ponygarden.games">Play</a><a href="https://apps.apple.com/app/id6814132709">App Store</a></div></div>
 <div><h3>JointLens</h3><p>Several AI models read MRI, CT and X-ray scans of eleven joints and agree on a single report.</p><div class="links"><a href="https://jointlens.ai">JointLens</a></div></div>
 <div><h3>Trust Me</h3><p>Speak for up to a minute. AI checks the claim and measures how your voice sounds.</p><div class="links"><a href="https://dutrst.me">Trust Me</a></div></div>
 <div><h3>Unyoke</h3><p>Run GitHub Actions on your own Macs and Linux machines. Each job gets a fresh VM or container.</p><div class="links"><a href="https://unyoke.dev">Site</a><a href="https://github.com/vitalyiegorov/tart-runner-fleet">Source</a></div></div>
