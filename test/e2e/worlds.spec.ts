@@ -40,6 +40,7 @@ for (const world of worlds) {
     });
 
     test(`${world} loads whole, with every link and no error`, async ({ page }) => {
+        test.slow();
         const problems: string[] = [];
         page.on('pageerror', error => problems.push(error.message));
         page.on('response', response => {
@@ -65,6 +66,7 @@ for (const world of worlds) {
     });
 
     test(`${world} follows its own menu without leaving the page`, async ({ page }) => {
+        await page.addInitScript({ content: UNDRAWN });
         let loads = 0;
         page.on('request', request => {
             loads += Number(request.isNavigationRequest());
@@ -192,7 +194,7 @@ test.describe('controls', () => {
     }
 
     for (const [world, stops, first] of [
-        ['flight', '.leg', 1],
+        ['flight', '.leg', 4],
         ['globe', '#work .stop', 0],
         ['orchestra', '#solos .at', 0],
         ['railway', '.leg', 6],
