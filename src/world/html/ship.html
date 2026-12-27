@@ -362,6 +362,7 @@ function stationInput(line, tops, still, wake=()=>{}) {
     }else if(!wheel.sent)pending=true
     wake()
   },passive)
+  window.addEventListener('keydown',e=>{if(e.key==='Home'||e.key==='End')aligning=pending=false},passive)
   function update(){
     if(window.scrollY!==lastY)motion()
     const t=now(),gap=t-moved
