@@ -32,6 +32,7 @@ One session plans the work, agents from different model families build it in par
 - [Trust Me](https://dutrst.me): say something for up to a minute, and AI models estimate whether the claim holds up
 - [Unyoke](https://unyoke.dev): GitHub Actions on your own Macs and Linux machines, every job in a throwaway VM or container ([source](https://github.com/vitalyiegorov/tart-runner-fleet))
 - [rnw-community](https://github.com/rnw-community/rnw-community): 23 npm packages for NestJS and React Native. The most used one had 580k downloads in the past month (December 2026)
+- [react-native-linux](https://github.com/react-native-linux/react-native-linux): React Native for desktop Linux, with Fabric, Skia and Vulkan on Wayland. Open source, MIT
 - [Agent tooling](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Avitalyiegorov): 33 pull requests to t3code by December 2026, plus work on simlock, agent-device and simslim
 
 ## Contact

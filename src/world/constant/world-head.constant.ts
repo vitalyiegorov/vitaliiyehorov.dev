@@ -46,6 +46,23 @@ window.addEventListener('click', event => {
     event.preventDefault();
     location.assign(location.pathname + location.search + link.getAttribute('href'));
 });
+{
+    let tap;
+    const startTap = event => {
+        const link = event.target instanceof Element && event.target.closest('a[href]');
+        tap = link && event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : undefined;
+    };
+    const holdTap = event => {
+        if (!tap) return;
+        const { clientX, clientY } = event.touches?.[0] ?? event;
+        if (event.touches?.length > 1 || Math.hypot(clientX - tap.x, clientY - tap.y) > 14) tap = undefined;
+        else event.stopImmediatePropagation();
+    };
+    window.addEventListener('touchstart', startTap, { capture: true, passive: true });
+    window.addEventListener('touchmove', holdTap, { capture: true, passive: true });
+    window.addEventListener('pointermove', holdTap, { capture: true, passive: true });
+    for (const name of ['touchend', 'touchcancel']) window.addEventListener(name, () => { tap = undefined; }, { capture: true, passive: true });
+}
 const askMotion = event => {
     const motion = document.querySelector(':is(#tilt, #shake, #btn-tilt):not([hidden])');
     if (!motion?.checkVisibility?.({ visibilityProperty: true }) || !event.isTrusted || (event.target instanceof Element && event.target.closest('a:not([href^="#"]), #pause, #still-motion, #sound, #btn-sound, #btn-bell'))) return;

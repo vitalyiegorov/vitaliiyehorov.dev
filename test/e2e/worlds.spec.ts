@@ -9,6 +9,14 @@ const UNDRAWN = `
 `;
 
 const worlds = ['both', 'flight', 'globe', 'orchestra', 'railway', 'ship'];
+const projectScenes: Record<string, string> = {
+    both: '#budgie-title',
+    flight: '#work',
+    globe: '#budgie',
+    orchestra: '#solos',
+    railway: '#work',
+    ship: '#s6'
+};
 const links = [
     'https://www.linkedin.com/in/vitalii-iegorov',
     'https://x.com/vitalyiegorov',
@@ -19,7 +27,8 @@ const links = [
     'https://ponygarden.games',
     'https://jointlens.ai',
     'https://dutrst.me',
-    'https://unyoke.dev'
+    'https://unyoke.dev',
+    'https://github.com/react-native-linux/react-native-linux'
 ];
 
 async function scrollToEnd(page: Page): Promise<void> {
@@ -28,6 +37,29 @@ async function scrollToEnd(page: Page): Promise<void> {
     });
     await page.waitForTimeout(500);
     expect(await page.evaluate(() => scrollY)).toBeGreaterThan(1000);
+}
+
+const isOutside = (url: URL) => url.hostname !== 'localhost' && url.hostname !== '127.0.0.1';
+
+async function openProjectScene(page: Page, world: string): Promise<{ x: number; y: number }> {
+    await page.goto(`/${world}${projectScenes[world]}`);
+    await page.waitForLoadState('networkidle');
+    if (world === 'globe') {
+        await page.keyboard.press('PageDown');
+    }
+    const findLinks = async () =>
+        page.locator('a[href^="https://"]').evaluateAll(all =>
+            all
+                .map(link => {
+                    const { x, y, width, height } = link.getBoundingClientRect();
+                    return { link, x: x + width / 2, y: y + height / 2 };
+                })
+                .filter(({ link, x, y }) => link.contains(document.elementFromPoint(x, y)))
+                .map(({ x, y }) => ({ x, y }))
+        );
+    await expect.poll(async () => (await findLinks()).length, { timeout: 15_000 }).toBeGreaterThan(0);
+    await page.waitForTimeout(1000);
+    return (await findLinks())[0] ?? { x: 0, y: 0 };
 }
 
 async function openHome(page: Page): Promise<{ world: string }> {
@@ -126,9 +158,9 @@ for (const world of worlds) {
         await expect(page.locator('h1')).toContainText(/Vitalii\s*Yehorov/iu);
         await expect(page.locator('main')).toHaveCount(1);
         await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://vitaliiyehorov.dev/');
-        const hrefs = await page
-            .locator('a[href^="https:"]')
-            .evaluateAll(all => all.map(link => link.getAttribute('href')?.replace(/\/$/u, '')));
+        const hrefs = await page.evaluate(() =>
+            [...document.querySelectorAll('a[href^="https:"]')].map(link => link.getAttribute('href')?.replace(/\/$/u, ''))
+        );
         expect(links.filter(link => !hrefs.includes(link))).toEqual([]);
         await expect(page.locator('a[href="mailto:vitalyiegorov@gmail.com"]').first()).toBeAttached();
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -144,7 +176,7 @@ for (const world of worlds) {
         });
         await page.goto(`/${world}`);
         await page.waitForLoadState('networkidle');
-        const link = page.locator('a[href^="#"]:not([href="#"])').filter({ visible: true }).last();
+        const link = page.locator('a[href^="#"]:not([href="#"], [data-all-projects])').filter({ visible: true }).last();
         await link.evaluate(node => {
             if (node instanceof HTMLElement) {
                 node.click();
@@ -154,6 +186,33 @@ for (const world of worlds) {
         expect(loads).toBe(1);
         expect(new URL(page.url()).pathname).toBe(`/${world}`);
         expect(new URL(page.url()).hash).toBe(await link.getAttribute('href'));
+    });
+
+    test(`${world} opens every project from the menu and keeps its place`, async ({ page }) => {
+        await page.addInitScript({ content: UNDRAWN });
+        await openProjectScene(page, world);
+        const place = await page.evaluate(() => scrollY);
+        const sheet = page.getByRole('dialog', { name: 'All projects' });
+        await expect(sheet).toHaveCount(0);
+        const openers = page.locator('[data-all-projects]').filter({ visible: true });
+        const inView = await openers.evaluateAll(all =>
+            all.findIndex(link => link.getBoundingClientRect().top >= 0 && link.getBoundingClientRect().bottom <= innerHeight)
+        );
+        expect(inView).toBeGreaterThanOrEqual(0);
+        await openers.nth(inView).click();
+        await expect(sheet).toBeVisible();
+        await expect(sheet.getByRole('listitem')).toHaveCount(9);
+        await expect(sheet.getByRole('link', { name: 'JointLens: Site' })).toHaveAttribute('href', 'https://jointlens.ai');
+        await page.keyboard.press('PageDown');
+        await sheet.getByRole('heading', { name: 'All projects' }).hover();
+        await page.mouse.wheel(0, 300);
+        await page.mouse.move(100, 400);
+        await page.mouse.wheel(0, 300);
+        await page.waitForTimeout(500);
+        expect(Math.abs((await page.evaluate(() => scrollY)) - place)).toBeLessThan(2);
+        await sheet.getByRole('button', { name: 'Close all projects' }).click();
+        await expect(sheet).toHaveCount(0);
+        expect(Math.abs((await page.evaluate(() => scrollY)) - place)).toBeLessThan(2);
     });
 
     test.describe('without JavaScript', () => {
@@ -261,6 +320,22 @@ test.describe('controls', () => {
             await speaker.click();
             await expect(speaker).toHaveAttribute('aria-pressed', 'false');
             await expect.poll(state).toBe('auto,suspended');
+        });
+    }
+
+    for (const world of ['ship', 'railway', 'orchestra']) {
+        test(`${world} opens a project link under a thumb that slides a little`, async ({ isMobile, page }) => {
+            test.skip(!isMobile, 'needs touch');
+            await page.context().route(isOutside, route => route.fulfill({ contentType: 'text/html', body: 'Opened' }));
+            const { x, y } = await openProjectScene(page, world);
+            const opened = page.context().waitForEvent('request', request => isOutside(new URL(request.url())));
+            const touch = await page.context().newCDPSession(page);
+            await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+            for (const slide of [4, 8, 11]) {
+                await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + slide, y: y + 1 }] });
+            }
+            await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+            await opened;
         });
     }
 
