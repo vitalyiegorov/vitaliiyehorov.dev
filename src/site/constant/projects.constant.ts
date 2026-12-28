@@ -35,7 +35,7 @@ export const projects: readonly Project[] = [
     },
     {
         name: 'rnw-community',
-        about: '23 npm packages for NestJS and React Native',
+        about: 'npm packages for NestJS and React Native',
         links: { Source: 'https://github.com/rnw-community/rnw-community', npm: 'https://www.npmjs.com/org/rnw-community' }
     },
     {
