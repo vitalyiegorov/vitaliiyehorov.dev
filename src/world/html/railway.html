@@ -10,7 +10,7 @@
   <link rel="preload" href="./fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./tokens.css">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -23,11 +23,11 @@
     <div id="stage" aria-hidden="true">
       <div id="world">
         <picture>
-          <source media="(min-width: 768px)" srcset="./assets/poster-desktop.webp?v=5" type="image/webp">
+          <source media="(min-width: 768px), (min-aspect-ratio: 1/1)" srcset="./assets/poster-desktop.webp?v=6" type="image/webp">
           <img
             id="poster-img"
             class="poster-img"
-            src="./assets/poster-phone.webp?v=6"
+            src="./assets/poster-phone.webp?v=7"
             alt=""
             decoding="async"
             fetchpriority="high"
@@ -244,6 +244,6 @@
     </section>
   </main>
 
-  <script type="module" src="./app.js?v=11"></script>
+  <script type="module" src="./app.js?v=12"></script>
 </body>
 </html>
