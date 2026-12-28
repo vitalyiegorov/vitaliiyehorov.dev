@@ -102,6 +102,12 @@ Open source, TypeScript. 23 npm packages for NestJS and React Native. The most u
 - Source: https://github.com/rnw-community/rnw-community
 - npm: https://www.npmjs.com/org/rnw-community
 
+### react-native-linux
+
+Open source, MIT. React Native for desktop Linux, with Fabric, Skia and Vulkan on Wayland.
+
+- Source: https://github.com/react-native-linux/react-native-linux
+
 ### Agent tooling
 
 Upstream contributions. 33 pull requests to t3code by December 2026, plus work on simlock, agent-device and simslim.

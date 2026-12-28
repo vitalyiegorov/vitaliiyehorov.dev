@@ -136,7 +136,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .role{font-weight:760}article h2 a{text-decoration-thickness:.045em;text-underline-offset:.1em}article .role+p,#home h1+p{margin-top:.35em}#home .role{margin-top:.35em}
 #contact .invite{margin-top:.5rem;font-size:clamp(1rem,4.51vw,1.42rem);font-weight:600}#contact p{margin-top:.18em}
 .count{list-style:none;margin:.5rem 0 0;padding:0;font-size:clamp(1rem,4.51vw,1.42rem);line-height:1.2}.count b{font:400 1.62em/1.24 var(--font-display);letter-spacing:-.01em;margin-right:.18em}#year p{margin-top:.45em;max-width:31ch}
-@media(max-width:375px){.bottom{gap:.35rem}.action,#tilt{padding-inline:.65rem;gap:.22rem}}@media(max-width:340px){.bottom{align-items:flex-start;flex-direction:column}nav{gap:7px}}
+@media(max-width:480px){nav [href="#work"]{display:none}}@media(max-width:375px){.bottom{gap:.35rem}.action,#tilt{padding-inline:.65rem;gap:.22rem}}@media(max-width:340px){.bottom{align-items:flex-start;flex-direction:column}nav{gap:7px}}
 .flat :is(#pause,#tilt){display:none}
 .flat #world{cursor:auto}
 @media(min-aspect-ratio:108/100){.action{box-shadow:0 .25rem .75rem var(--color-shadow)}}
@@ -226,7 +226,7 @@ header{position:absolute}
 <a href="#home" class="mark" aria-label="Vitalii Yehorov, home">VY</a>
 <a href="#work">Work</a>
 <a href="#career">Career</a>
-<a href="#log">Index</a>
+<a href="#log" data-all-projects>All projects</a>
 <a href="#contact">Contact</a>
 <button id="pause" aria-label="Pause flight animation" aria-pressed="false"></button>
 </nav></header>
@@ -303,6 +303,7 @@ header{position:absolute}
 <div><h3>Trust Me</h3><p>Say something for up to a minute. AI models estimate whether the claim holds up, and the app measures how your voice sounds.</p><div class="links"><a href="https://dutrst.me">Trust Me</a></div></div>
 <div><h3>Unyoke</h3><p>GitHub Actions on your own Macs and Linux machines. Every job gets a throwaway VM or container. Open source, Go.</p><div class="links"><a href="https://unyoke.dev">Site</a><a href="https://github.com/vitalyiegorov/tart-runner-fleet">Source</a></div></div>
 <div><h3>rnw-community</h3><p>23 npm packages for NestJS and React Native. The most used one had 580k downloads in the past month (December 2026).</p><div class="links"><a href="https://github.com/rnw-community/rnw-community">Source</a><a href="https://www.npmjs.com/org/rnw-community">npm</a></div></div>
+<div><h3>react-native-linux</h3><p>React Native for desktop Linux. Fabric, Skia and Vulkan on Wayland. Open source, MIT.</p><div class="links"><a href="https://github.com/react-native-linux/react-native-linux">Source</a></div></div>
 <div><h3>Agent tooling</h3><p>33 pull requests to t3code by December 2026, plus work on simlock, agent-device and simslim.</p><div class="links"><a href="https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Avitalyiegorov">t3code</a><a href="https://github.com/callstackincubator/simlock">simlock</a><a href="https://github.com/callstack/agent-device">agent-device</a><a href="https://github.com/MobAI-App/simslim">simslim</a></div></div>
 </div></details>
 <details><summary>Fifteen years of building teams that ship</summary><div id="jobs">
