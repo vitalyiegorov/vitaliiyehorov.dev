@@ -341,9 +341,9 @@ function stationInput(line, tops, still, wake=()=>{}) {
   }
   for(const name of ['pointerup','pointercancel'])line.addEventListener(name,release,passive)
   line.addEventListener('click',e=>{if(blocked){e.preventDefault();e.stopPropagation();blocked=false}},{capture:true,signal:events.signal})
-  line.addEventListener('click',e=>{
+  window.addEventListener('click',e=>{
     if(e.target.closest?.('a[href^="#"]:not([data-go])')){
-      aligning=pending=false
+      aligning=pending=fromList=false
       stopSnap()
     }
   },passive)
