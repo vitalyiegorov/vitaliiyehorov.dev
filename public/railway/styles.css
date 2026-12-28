@@ -583,12 +583,30 @@ main {
 #route-dots i.on{background:#f4c25b}
 #route-train{transition:transform .35s var(--ease-out);position:absolute;left:-17px;bottom:9px;height:22px;filter:drop-shadow(0 1px 3px #0c1a12)}
 #hint{position:absolute;inset:auto 0 0;margin:0;text-align:center;font-size:.875rem;font-weight:600;text-shadow:0 1px 8px #0c1a12}
-@media(min-aspect-ratio:1/1){.ride{padding-inline:max(4vw,1.5rem)}#board{width:min(40vw,33rem);margin-top:.5rem}.caps{max-width:36rem}#route{width:min(46vw,33rem)}}
+@media(min-aspect-ratio:1/1){.ride{padding-inline:max(4vw,1.5rem,env(safe-area-inset-left)) max(4vw,1.5rem,env(safe-area-inset-right))}#board{width:min(40vw,33rem);margin-top:.5rem}.caps{max-width:36rem}#route{width:min(46vw,33rem)}}
 @media(max-height:560px){#board{width:min(100%,19rem)}.cap h2,.cap .big{font-size:1.2rem}.cap p:not(.big){font-size:1rem}}
+/* A phone held sideways: everything beside the train, in what the bars leave of the height. */
+@media(min-aspect-ratio:1/1) and (max-height:560px){
+  .ride{padding-bottom:.25rem}
+  #board{width:15rem;margin:-2.6rem 0 0 3rem}
+  .caps{max-width:48vw}
+  .cap{isolation:isolate}
+  .cap::before{content:"";position:absolute;z-index:-1;inset:-1.6rem -2.6rem -1.6rem -4rem;background:radial-gradient(closest-side,#0c1a12b8 45%,#0c1a1200)}
+  .cap h2,.cap .big{font-size:1.05rem}
+  .cap p:not(.big),.cap:first-child p{font-size:.875rem;margin-top:.2rem}
+  .tickets,.world-controls{gap:.35rem;margin-top:.45rem}
+  .cap:has(.tickets+.tickets){display:flex;flex-wrap:wrap;column-gap:.35rem}
+  .cap:has(.tickets+.tickets) h2{flex-basis:100%}
+  .world-controls button{min-width:44px;justify-content:center;padding-inline:.5rem;font-size:.8125rem}
+  #btn-tilt svg{display:none}
+  .tickets a,.tickets:has(>a:nth-child(4)) a{min-width:44px;min-height:44px;justify-content:center;padding-inline:.5rem;font-size:.8125rem}
+  #route{margin-top:.35rem;padding-bottom:1.1rem}
+  #hint{display:none}
+  .poster-img{object-position:70%}
+}
 @media(prefers-reduced-motion:reduce){.cap,.cap .w,.cap.on .w{transition:none;filter:none;transform:none}}
 #hint{transition:opacity .3s}#route.hinted #hint{opacity:0}
 .site-header a{text-shadow:0 1px 3px #101c26,0 0 14px #101c26}
-.poster-img{object-position:center}
 .ride,.caps{visibility:hidden}.ride>*:not(.caps){visibility:visible}
 
 #world{-webkit-touch-callout:none}
