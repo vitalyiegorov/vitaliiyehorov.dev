@@ -323,6 +323,31 @@ test.describe('controls', () => {
         });
     }
 
+    for (const [width, height] of [
+        [667, 300],
+        [812, 265],
+        [874, 290]
+    ] as const) {
+        test(`railway keeps its words apart from the board and the train at ${width}x${height}`, async ({ isMobile, page }) => {
+            test.skip(!isMobile, 'needs a phone');
+            await page.setViewportSize({ width, height });
+            await page.goto('/railway');
+            await expect
+                .poll(() => page.locator('#poster-img').evaluate((img: HTMLImageElement) => img.currentSrc))
+                .toContain('poster-side');
+            const gap = () =>
+                page.locator('#board, .cap').evaluateAll(([board, ...captions]) => {
+                    const tops = captions.map(caption => caption.getBoundingClientRect().top);
+                    return Math.min(...tops) - (board?.getBoundingClientRect().bottom ?? Infinity);
+                });
+            await expect.poll(gap).toBeGreaterThan(8);
+            const right = await page
+                .locator('#board, #route, .cap')
+                .evaluateAll(blocks => Math.max(...blocks.map(block => block.getBoundingClientRect().right)));
+            expect(right / width).toBeLessThan(0.54);
+        });
+    }
+
     for (const world of ['ship', 'railway', 'orchestra']) {
         test(`${world} opens a project link under a thumb that slides a little`, async ({ isMobile, page }) => {
             test.skip(!isMobile, 'needs touch');
