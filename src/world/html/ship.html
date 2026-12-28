@@ -341,16 +341,16 @@ function stationInput(line, tops, still, wake=()=>{}) {
   }
   for(const name of ['pointerup','pointercancel'])line.addEventListener(name,release,passive)
   line.addEventListener('click',e=>{if(blocked){e.preventDefault();e.stopPropagation();blocked=false}},{capture:true,signal:events.signal})
-  line.addEventListener('click',e=>{
+  window.addEventListener('click',e=>{
     if(e.target.closest?.('a[href^="#"]:not([data-go])')){
-      aligning=pending=false
+      aligning=pending=fromList=false
       stopSnap()
     }
   },passive)
   line.addEventListener('dragstart',e=>e.preventDefault(),{signal:events.signal})
   window.addEventListener('wheel',e=>{
     if(e.ctrlKey||zoomed())return
-    if(window.scrollY>yAt(last())+2&&!pending){fromList=true;moved=now();wheel={at:moved,total:e.deltaY,sent:true};return}
+    if(Math.max(window.scrollY,lastY)>yAt(last())+2&&!pending){fromList=true;moved=now();wheel={at:moved,total:e.deltaY,sent:true};return}
     stopSnap()
     const d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1)
     if(!d||target===last()&&d>0&&!pending)return
@@ -362,7 +362,7 @@ function stationInput(line, tops, still, wake=()=>{}) {
     }else if(!wheel.sent)pending=true
     wake()
   },passive)
-  window.addEventListener('keydown',e=>{if(e.key==='Home'||e.key==='End')aligning=pending=false},passive)
+  window.addEventListener('keydown',e=>{if(e.key==='Home'||e.key==='End')aligning=pending=fromList=false},passive)
   function update(){
     if(window.scrollY!==lastY)motion()
     const t=now(),gap=t-moved
