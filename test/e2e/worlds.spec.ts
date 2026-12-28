@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import type { Page } from '@playwright/test';
+
 const UNDRAWN = `
     for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) {
         WebGL2RenderingContext.prototype[name] = () => {};
@@ -20,6 +22,34 @@ const links = [
     'https://unyoke.dev'
 ];
 
+async function scrollToEnd(page: Page): Promise<void> {
+    await page.evaluate(() => {
+        scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    });
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(1000);
+}
+
+async function openHome(page: Page): Promise<{ world: string }> {
+    const shown = { world: 'flight' };
+    await page.addInitScript({ content: UNDRAWN });
+    await page.route(
+        url => url.pathname === '/',
+        async route => route.fulfill({ response: await route.fetch({ url: new URL(`/${shown.world}`, route.request().url()).href }) })
+    );
+    await page.goto('/#contact');
+    await page.waitForLoadState('networkidle');
+    await scrollToEnd(page);
+    return shown;
+}
+
+async function expectStart(page: Page, world: string): Promise<void> {
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    await expect(page.locator('base')).toHaveAttribute('href', `/${world}/`);
+    expect(await page.evaluate(() => [scrollY, location.hash])).toEqual([0, '']);
+}
+
 test.beforeEach(async ({ page }) => {
     await page.route('**/_vercel/**', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
 });
@@ -31,6 +61,47 @@ test('opens every world at the home address', async ({ request }) => {
         seen.add(/<base href="\/(?<world>\w+)\/">/u.exec(html)?.groups?.world ?? '');
     }
     expect([...seen].toSorted()).toEqual(worlds);
+});
+
+test.describe('scroll position', () => {
+    test.beforeEach(() => test.slow());
+
+    for (const world of worlds) {
+        test(`${world} starts from the top when a reload of the home address shows it`, async ({ page }) => {
+            const shown = await openHome(page);
+            shown.world = world;
+            await page.reload();
+            await expectStart(page, world);
+        });
+    }
+
+    test('a new world starts from the top after a step away and back', async ({ page }) => {
+        const shown = await openHome(page);
+        shown.world = 'both';
+        await page.goto('/licenses.txt');
+        await page.goBack();
+        await expectStart(page, 'both');
+    });
+
+    test('the home address still goes back to the last place inside a world', async ({ page }) => {
+        await openHome(page);
+        await page.evaluate(() => {
+            location.assign('/#top');
+        });
+        await expect.poll(async () => page.evaluate(() => scrollY)).toBeLessThan(5);
+        await page.goBack();
+        await expect.poll(async () => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
+    });
+
+    test('a world at its own address keeps its place after a reload', async ({ page }) => {
+        await page.addInitScript({ content: UNDRAWN });
+        await page.goto('/flight');
+        await page.waitForLoadState('networkidle');
+        await scrollToEnd(page);
+        await page.reload();
+        await page.waitForLoadState('networkidle');
+        await expect.poll(async () => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
+    });
 });
 
 for (const world of worlds) {

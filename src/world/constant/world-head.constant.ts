@@ -31,6 +31,14 @@ export const worldHead = `
 <style>@media (pointer: fine) { #tilt, #shake, #btn-tilt { display: none !important; } }</style>
 <script type="application/ld+json">${JSON.stringify(profileSchema).replaceAll('<', String.raw`\u003c`)}</script>
 <script>
+if (location.pathname === '/') {
+    history.scrollRestoration = 'manual';
+    if (location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'navigate') history.replaceState(history.state, '', location.pathname + location.search);
+    window.addEventListener('pageshow', () => setTimeout(() => { history.scrollRestoration = 'auto'; }));
+    window.addEventListener('pagehide', () => { history.scrollRestoration = 'manual'; });
+}
+</script>
+<script>
 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 window.addEventListener('click', event => {
     const link = event.target instanceof Element && event.target.closest('a[href^="#"]');
