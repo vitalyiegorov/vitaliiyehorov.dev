@@ -31,6 +31,7 @@ export const worldHead = `
 <style>@media (pointer: fine) { #tilt, #shake, #btn-tilt { display: none !important; } }</style>
 <script type="application/ld+json">${JSON.stringify(profileSchema).replaceAll('<', String.raw`\u003c`)}</script>
 <script>
+if (new URLSearchParams(location.search).has('speed')) document.write('<script src="/speed.js"><\\/script>');
 if (location.pathname === '/') {
     history.scrollRestoration = 'manual';
     if (location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'navigate') history.replaceState(history.state, '', location.pathname + location.search);
@@ -65,7 +66,7 @@ window.addEventListener('click', event => {
 }
 const askMotion = event => {
     const motion = document.querySelector(':is(#tilt, #shake, #btn-tilt):not([hidden])');
-    if (!motion?.checkVisibility?.({ visibilityProperty: true }) || !event.isTrusted || (event.target instanceof Element && event.target.closest('a:not([href^="#"]), #pause, #still-motion, #sound, #btn-sound, #btn-bell'))) return;
+    if (!motion?.checkVisibility?.({ visibilityProperty: true }) || !event.isTrusted || (event.target instanceof Element && event.target.closest('a:not([href^="#"]), #pause, #still-motion, #sound, #sound-end, #btn-sound, #btn-bell'))) return;
     document.removeEventListener('click', askMotion);
     if (!motion.contains(event.target)) motion.click();
 };

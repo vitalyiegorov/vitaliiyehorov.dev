@@ -556,16 +556,17 @@ main {
 .site-header{position:static;padding:0;flex:none}
 .brand-mark{justify-content:flex-start}
 .top-nav a:last-child{margin-right:-.75rem}
-#board{display:block;width:100%;max-width:34rem;flex:none;filter:drop-shadow(0 .5rem 1rem #10182455)}
+#board{display:block;width:100%;max-width:34rem;flex:none;border-radius:.35rem;box-shadow:0 .5rem 1rem -.15rem #10182455}
 .caps{position:relative;flex:1;pointer-events:none}
 .cap{position:absolute;inset:auto 0 0;max-width:32rem;visibility:hidden;transition:visibility 0s .2s;text-wrap:pretty;text-shadow:0 1px 14px #0c1a12b0,0 0 3px #0c1a1270}
 .cap.on{visibility:visible;transition-delay:0s;pointer-events:auto}
 .cap :is(h1,h2,p){margin:0}
 .cap h2,.cap .big{font:700 clamp(1.5rem,6.4vw,2.35rem)/1.12 var(--font-display);letter-spacing:-.025em}
 .cap p:not(.big){font-size:clamp(1.05rem,4.3vw,1.25rem);line-height:1.35;font-weight:500;margin-top:.35rem}
-.cap .w{opacity:0;filter:blur(9px);transform:translate(12px,-14px) scale(1.08);transition:opacity .17s ease-in,filter .17s ease-in,transform .17s ease-in}
+.cap .w{opacity:0;transform:translate(10px,-16px) scale(1.06);transition:opacity .17s ease-in,transform .17s ease-in}
 .cap span.w{display:inline-block}
-.cap.on .w{opacity:1;filter:none;transform:none;transition:opacity .5s var(--ease-out),filter .6s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i)*26ms + .24s)}
+.cap p.w{transform:translateY(-16px)}
+.cap.on .w{opacity:1;transform:none;transition:opacity .5s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i)*26ms + .24s)}
 .cap:not(.on) .w{--i:0}
 .tickets{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
 .tickets+.tickets{margin-top:.45rem}

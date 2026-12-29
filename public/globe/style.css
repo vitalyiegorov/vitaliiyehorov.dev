@@ -84,7 +84,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stro
 .year-in{display:grid;gap:20px}dl{display:grid;gap:14px}dl div{display:flex;flex-direction:column-reverse}dd{font-size:clamp(44px,13vw,68px);line-height:1;font-variant-numeric:tabular-nums}dt{font-size:18px}
 .hands{position:absolute;z-index:3;right:var(--side);top:calc(var(--sat) + 10px);display:grid;justify-items:end;transition:opacity .35s var(--out)}.hands>*{grid-area:1/1}.hands[hidden]{display:none}.hands.away{opacity:0;visibility:hidden;transition:opacity .35s var(--out),visibility 0s .35s}
 .tilt{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 15px 0 10px;border:0;border-radius:23px;background:var(--cream);color:var(--ink);font:650 16px/1 Familjen,system-ui,sans-serif;cursor:pointer;transition:transform .16s var(--out),opacity .35s var(--out)}
-.tilt[hidden]{display:none}.tilt.gone{opacity:0;transform:scale(.96);pointer-events:none}
+.tilt[hidden]{display:none}.voice{position:absolute;z-index:3;right:var(--side);top:calc(var(--sat) + 64px);width:46px;padding:0;justify-content:center}.voice[aria-pressed=false] .on,.voice[aria-pressed=true] .off{display:none}.tilt.gone{opacity:0;transform:scale(.96);pointer-events:none}
 .hint{padding:0 16px;cursor:default;pointer-events:none}.hint:empty{display:none}
 @media (hover:hover) and (pointer:fine){.btn:hover{background:#fff}.btn.main:hover{background:#244aa8}.contact .btn.main:hover{background:#ffe3ab}.steps button:not([aria-disabled=true]):hover{background:#fff8}.links a:hover{text-decoration-thickness:.16em}}
 @media (min-width:700px){body{font-size:20px}h1{font-size:92px}h2{font-size:74px}h3{font-size:64px}.lead{font-size:26px}.small,.steps p{font-size:18px}.year{font-size:26px}:root{--side:max(48px,env(safe-area-inset-left,0px))}.list{grid-template-columns:1fr 1fr;gap:40px 48px}dl{grid-template-columns:repeat(3,auto);justify-content:start;gap:48px}.hold{padding-top:56px;padding-bottom:52px}.panel{padding-bottom:128px;flex-basis:90%}.steps{bottom:44px}}
@@ -111,5 +111,5 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stro
 }
 @media (prefers-reduced-motion:reduce){.btn,.tilt,.hands,.steps button{transition:none}.nudge .panel{animation:none}.film canvas{transition:opacity .22s ease}}
 /* without WebGL the opening keeps its picture and the rest is a calm printed page */
-.flat #shake,.flat .hands{display:none}
+.flat #shake,.flat .hands,.flat #sound,.flat #sound-end,html:not(.js) :is(#sound,#sound-end){display:none}
 .flat .film{position:absolute;left:0;right:0;top:0}.flat .beat:not(.open){height:auto}.flat .beat:not(.open) .hold{position:static;height:auto;padding-block:48px}.flat .contact,.flat .all{color:var(--ink)}.flat .contact .btn.main{background:var(--cobalt);color:#fff8e8}
