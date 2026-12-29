@@ -50,7 +50,9 @@ button{border:none;background:none;padding:0}
 [hidden]{display:none}
 nav a,.action{text-decoration:none}
 .mark{font:400 2rem/1 var(--font-display);letter-spacing:-.03em;justify-content:start;margin-right:auto}
+#sound[aria-pressed=false] .on,#sound[aria-pressed=true] .off{display:none}
 #pause{margin-right:-.5rem}
+#sound+#pause{margin-left:calc(-1*clamp(.65rem,4vw,2rem))}
 #pause:before{content:"";width:5px;height:17px;border-inline:4px solid}
 #pause[aria-pressed=true]:before{width:0;height:0;border:9px solid transparent;border-left:15px solid;border-right:0}
 :is(a,button,summary):focus-visible,#strip:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}
@@ -93,7 +95,7 @@ article>div{width:84vw}
 .links a:after{content:"";position:absolute;inset:0 -.35rem}
 .controls{pointer-events:auto;position:absolute;bottom:var(--bottom);right:var(--gutter);padding:0 .375rem;gap:.33rem;box-shadow:0 .25rem .75rem var(--color-shadow)}
 .controls button{font-size:1.5rem}
-.controls button:disabled{opacity:.65;cursor:default}
+:is(#sound,.controls button):disabled{opacity:.65;cursor:default}
 #count{min-width:3rem;text-align:center;font-variant-numeric:tabular-nums}
 #contact p{font-size:clamp(1.24rem,6.51vw,2.1rem);font-weight:740}
 #contact .links{margin-top:.45rem}
@@ -126,6 +128,8 @@ header:before{content:"";position:absolute;inset:calc(-1 * var(--safe)) calc(-1 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}:is(button,a,summary):active{transform:none}}
 @media(max-aspect-ratio:108/100){h1{font-size:min(15.15vw,11.8svh)}}
 #strip{mask-image:linear-gradient(to right,transparent,var(--color-ink) 4%,var(--color-ink) 93%,transparent)}
+
+@media(pointer:coarse){#strip{mask-image:none}}
 #log :is(a,summary){scroll-margin-top:calc(var(--safe) + 60px)}
 .skip{position:fixed;top:-150%;left:5vw;z-index:5;padding:.75em 1em;background:var(--color-paper)}
 .skip:focus-visible{top:var(--safe)}
@@ -136,8 +140,8 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .role{font-weight:760}article h2 a{text-decoration-thickness:.045em;text-underline-offset:.1em}article .role+p,#home h1+p{margin-top:.35em}#home .role{margin-top:.35em}
 #contact .invite{margin-top:.5rem;font-size:clamp(1rem,4.51vw,1.42rem);font-weight:600}#contact p{margin-top:.18em}
 .count{list-style:none;margin:.5rem 0 0;padding:0;font-size:clamp(1rem,4.51vw,1.42rem);line-height:1.2}.count b{font:400 1.62em/1.24 var(--font-display);letter-spacing:-.01em;margin-right:.18em}#year p{margin-top:.45em;max-width:31ch}
-@media(max-width:480px){nav [href="#work"]{display:none}}@media(max-width:375px){.bottom{gap:.35rem}.action,#tilt{padding-inline:.65rem;gap:.22rem}}@media(max-width:340px){.bottom{align-items:flex-start;flex-direction:column}nav{gap:7px}}
-.flat :is(#pause,#tilt){display:none}
+@media(max-width:480px){nav [href="#work"]{display:none}nav{font-size:.94rem}nav a{flex:none}nav button{min-width:36px;width:36px}}@media(max-width:375px){.bottom{gap:.35rem}.action,#tilt{padding-inline:.65rem;gap:.22rem}}@media(max-width:340px){.bottom{align-items:flex-start;flex-direction:column}nav{gap:7px}}
+.flat :is(#pause,#sound,#tilt){display:none}
 .flat #world{cursor:auto}
 @media(min-aspect-ratio:108/100){.action{box-shadow:0 .25rem .75rem var(--color-shadow)}}
 @media(max-height:520px) and (min-aspect-ratio:108/100){
@@ -213,13 +217,13 @@ picture{background-image:url(data:image/webp;base64,UklGRsgLAABXRUJQVlA4ILwLAADQ
 @media(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:19/10){picture{background-image:url(data:image/webp;base64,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)}}
 </style>
 <noscript><style>
-#pause,.leg:before{display:none}
+#pause,#sound,.leg:before{display:none}
 #home{height:100svh}
 header{position:absolute}
 #journey .leg:not(#home){height:0}
 .skip,header a:not(.mark,[href="#log"]),.bottom{display:none}
 </style></noscript>
-<script defer src="./flight.js?v=12"></script>
+<script defer src="./flight.js?v=13"></script>
 </head>
 <body>
 <a href="#work" class="skip">Skip to selected work</a><header><nav aria-label="Flight">
@@ -228,11 +232,12 @@ header{position:absolute}
 <a href="#career">Career</a>
 <a href="#log" data-all-projects>All projects</a>
 <a href="#contact">Contact</a>
+<button id="sound" aria-label="Sound" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4Z"/><path class="off" d="m16 10 4 4m0-4-4 4"/><path class="on" d="M15.5 9.5q2.5 2.5 0 5m2.7-7.500q5 5 0 10"/></svg></button>
 <button id="pause" aria-label="Pause flight animation" aria-pressed="false"></button>
 </nav></header>
 <main>
 <div id="stage"><div id="world" aria-hidden="true">
-<picture><source media="(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:19/10)" srcset="./side-long.webp?v=12"><source media="(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:108/100)" srcset="./side.webp?v=12"><source media="(min-aspect-ratio:108/100)" srcset="./wide.webp?v=12"><source media="(min-width:620px)" srcset="./tablet.webp?v=12"><source media="(max-aspect-ratio:1/2)" srcset="./tall.webp?v=12"><img src="./cover.webp?v=12" fetchpriority="high" alt=""></picture>
+<picture><source media="(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:19/10)" srcset="./side-long.webp?v=13"><source media="(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:108/100)" srcset="./side.webp?v=13"><source media="(min-aspect-ratio:108/100)" srcset="./wide.webp?v=13"><source media="(min-width:620px)" srcset="./tablet.webp?v=13"><source media="(max-aspect-ratio:1/2)" srcset="./tall.webp?v=13"><img src="./cover.webp?v=13" fetchpriority="high" alt=""></picture>
 <canvas></canvas>
 </div></div>
 <div class="shade"></div>

@@ -14,8 +14,8 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="f/tilt.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="f/fam.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
-<script src="globe.js?v=11" type="module" onerror="document.documentElement.className='flat'"></script>
+<link rel="stylesheet" href="style.css?v=11">
+<script src="globe.js?v=12" type="module" onerror="document.documentElement.className='flat'"></script>
 </head>
 <body>
 <a class="skip" href="#all">Skip to all projects and links</a>
@@ -138,9 +138,10 @@
     <dl><div><dt>contributions</dt><dd>41,327</dd></div><div><dt>pull requests</dt><dd>2,753</dd></div><div><dt>open-source npm packages</dt><dd>23</dd></div></dl>
     <p class="small">12 months to 26 December 2026.</p>
   </div>
-  <p class="links end"><a href="mailto:vitalyiegorov@gmail.com">Email</a><a href="https://www.linkedin.com/in/vitalii-iegorov">LinkedIn</a><a href="https://x.com/vitalyiegorov">X</a><a href="https://github.com/vitalyiegorov">GitHub</a><a href="#top">Back to the start</a><button type="button" id="still-motion" aria-pressed="false">Pause the motion</button></p>
+  <p class="links end"><a href="mailto:vitalyiegorov@gmail.com">Email</a><a href="https://www.linkedin.com/in/vitalii-iegorov">LinkedIn</a><a href="https://x.com/vitalyiegorov">X</a><a href="https://github.com/vitalyiegorov">GitHub</a><a href="#top">Back to the start</a><button type="button" id="sound-end">Turn the sound on</button><button type="button" id="still-motion" aria-pressed="false">Pause the motion</button></p>
 </div></footer>
 </main>
+<button type="button" class="tilt voice" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4Z"/><path class="off" d="m16 10 4 4m0-4-4 4"/><path class="on" d="M15.500 9.500q2.500 2.500 0 5m2.700-7.500q5 5 0 10"/></svg></button>
 <div class="hands" id="hands"><button type="button" class="tilt" id="shake" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.500" y="3.500" width="9" height="17" rx="2.200" transform="rotate(14 12 12)"/><path d="M2.500 9.500c-.7 2.300-.5 4.500.6 6.500M21.500 14.500c.7-2.300.5-4.500-.6-6.500"/></svg>Shake me</button><p class="tilt hint" id="hint" role="status"></p></div>
 </body>
 </html>

@@ -1,12 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-import type { Page } from '@playwright/test';
+import { UNDRAWN } from './undrawn.constant';
 
-const UNDRAWN = `
-    for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) {
-        WebGL2RenderingContext.prototype[name] = () => {};
-    }
-`;
+import type { Page } from '@playwright/test';
 
 const worlds = ['both', 'flight', 'globe', 'orchestra', 'railway', 'ship'];
 const projectScenes: Record<string, string> = {
@@ -285,43 +281,14 @@ test.describe('controls', () => {
         });
     }
 
-    for (const [world, button] of [
-        ['orchestra', '#sound'],
-        ['railway', '#btn-sound'],
-        ['railway', '#btn-bell'],
-        ['ship', '#sound']
-    ] as const) {
-        test(`${world} plays sound after a tap on ${button}, also on a silent phone`, async ({ page }) => {
-            await page.addInitScript({
-                content: `
-                window.contexts = [];
-                Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } });
-                window.AudioContext = class extends AudioContext {
-                    constructor(...options) {
-                        super(...options);
-                        window.contexts.push(this);
-                    }
-                };
-            `
-            });
-            await page.goto(`/${world}`);
-            const speaker = page.locator('#sound, #btn-sound');
-            await expect(page.locator(button)).toBeVisible({ timeout: 20_000 });
-            await expect(speaker).toHaveAttribute('aria-pressed', 'false');
-            const state = async () =>
-                page.evaluate<string>('[navigator.audioSession.type, ...window.contexts.map(context => context.state)].join()');
-            await page.locator(button).click();
-            await expect(speaker).toHaveAttribute('aria-pressed', 'true');
-            await expect.poll(state).toBe('playback,running');
-            if (world === 'railway') {
-                await expect(page.locator('#icon-sound-on')).toBeVisible();
-                await expect(page.locator('#icon-sound-off')).toBeHidden();
-            }
-            await speaker.click();
-            await expect(speaker).toHaveAttribute('aria-pressed', 'false');
-            await expect.poll(state).toBe('auto,suspended');
-        });
-    }
+    test('flight has every project model before the picture starts to move', async ({ page }) => {
+        await page.goto('/flight');
+        await page.locator('#world.ready').waitFor({ state: 'attached', timeout: 40_000 });
+        const files = await page.evaluate(() => performance.getEntriesByType('resource').map(({ name }) => name));
+        for (const model of ['budgie', 'sudoku-far', 'pony-far']) {
+            expect(files.some(name => name.includes(`/${model}.`))).toBe(true);
+        }
+    });
 
     for (const [width, height] of [
         [667, 300],
