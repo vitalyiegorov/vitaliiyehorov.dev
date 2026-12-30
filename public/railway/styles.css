@@ -610,6 +610,8 @@ main {
 .site-header a{text-shadow:0 1px 3px #101c26,0 0 14px #101c26}
 .ride,.caps{visibility:hidden}.ride>*:not(.caps){visibility:visible}
 /* A wide visible box at the top edge, even an empty one, makes iPhone Safari paint the status bar flat: only the words themselves may be seen there. */
+/* no box of its own: the name stays for VoiceOver when the wide box inside is hidden */
+.site-header nav{display:contents}
 @supports(-webkit-touch-callout:none){.ride>.site-header,.top-nav{visibility:hidden}.brand-mark,.top-nav a{visibility:visible}}
 
 #world{-webkit-touch-callout:none}

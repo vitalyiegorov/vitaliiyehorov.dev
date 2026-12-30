@@ -9,10 +9,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="type/gravitas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="type/commissioner.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=d857f837">
-<link rel="modulepreload" href="app.js?v=d857f837">
+<link rel="stylesheet" href="style.css?v=9273c57d">
+<link rel="modulepreload" href="app.js?v=9273c57d">
 <script>document.documentElement.classList.remove("flat")</script>
-<script>{const E=window.early={};E.pictures=["pano.webp?v=d857f837","clouds.webp?v=d857f837"].map(f=>{const i=new Image();i.crossOrigin='anonymous';i.fetchPriority='low';i.src=f;return i});for(const f of ["orchestra.bin?v=d857f837","m/sudoku-far.glb.gz?v=d857f837","m/budgie-far.glb.gz?v=d857f837","m/pony-far.glb.gz?v=d857f837","m/trustme-far.glb.gz?v=d857f837","m/rnw-far.glb.gz?v=d857f837"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}</script>
+<script>{const E=window.early={};E.pictures=["pano.webp?v=9273c57d","clouds.webp?v=9273c57d"].map(f=>{const i=new Image();i.crossOrigin='anonymous';i.fetchPriority='low';i.src=f;return i});for(const f of ["orchestra.bin?v=9273c57d","m/sudoku-far.glb.gz?v=9273c57d","m/budgie-far.glb.gz?v=9273c57d","m/pony-far.glb.gz?v=9273c57d","m/trustme-far.glb.gz?v=9273c57d","m/rnw-far.glb.gz?v=9273c57d"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}</script>
 </head>
 <body>
 <a class="skip" href="#list">Go to the plain list of work</a>
@@ -21,10 +21,10 @@
   <button id="tilt" type="button" aria-label="Tilt to conduct" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M24.5 3.5 11 17"/><path class="grip" d="M11.6 16.4 6.2 21.8"/></svg>Tilt</button>
   <button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="note" d="M9 17.5V5.8l9-2v11.4"/><ellipse class="head" cx="6.6" cy="17.6" rx="2.7" ry="2.1" transform="rotate(-18 6.6 17.6)"/><ellipse class="head" cx="15.6" cy="15.3" rx="2.7" ry="2.1" transform="rotate(-18 15.6 15.3)"/><path class="mute" d="M3.5 3.5l17 17"/></svg></button>
 </header>
-<nav id="way" aria-label="Chapters"><button id="prev" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button><div><b id="where" aria-hidden="true">Swipe or scroll</b><a href="#hero" data-from="0"><span>Start</span></a><a href="#method" data-from="1" data-of="3"><span>How I work</span></a><a href="#solos" data-from="4" data-of="5"><span>Projects</span></a><a href="#inside" data-from="9"><span>Career</span></a><a href="#year" data-from="12" data-of="2"><span>One year</span></a><a href="#programme" data-from="14"><span>All projects</span></a><a href="#contact" data-from="16"><span>Contact</span></a></div><button id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button><i id="count" class="sr" aria-live="polite"></i></nav>
+<nav id="way" aria-label="Chapters"><button id="prev" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button><div><b id="where" aria-live="polite">Swipe or scroll</b><a href="#hero" data-from="0"><span>Start</span></a><a href="#method" data-from="1" data-of="3"><span>How I work</span></a><a href="#solos" data-from="4" data-of="5"><span>Projects</span></a><a href="#inside" data-from="9"><span>Career</span></a><a href="#year" data-from="12" data-of="2"><span>One year</span></a><a href="#programme" data-from="14"><span>All projects</span></a><a href="#contact" data-from="16"><span>Contact</span></a></div><button id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></nav>
 <main>
 <div class="shade" aria-hidden="true"></div>
-<div id="stage" aria-hidden="true"><div class="top"></div><div id="film"><picture><source media="(min-aspect-ratio: 1/1)" srcset="still-wide.webp?v=d857f837"><source media="(min-aspect-ratio: 5/8)" srcset="still-pad.webp?v=d857f837"><img src="still-phone.webp?v=d857f837" width="820" height="1653" alt="" fetchpriority="high" decoding="sync"></picture><canvas id="world"></canvas></div></div>
+<div id="stage" aria-hidden="true"><div class="top"></div><div id="film"><picture><source media="(min-aspect-ratio: 1/1)" srcset="still-wide.webp?v=9273c57d"><source media="(min-aspect-ratio: 5/8)" srcset="still-pad.webp?v=9273c57d"><img src="still-phone.webp?v=9273c57d" width="820" height="1653" alt="" fetchpriority="high" decoding="sync"></picture><canvas id="world"></canvas></div></div>
 <div id="lvh" aria-hidden="true"></div>
 <section id="hero" class="cream" data-scene="opening" data-at="0"><i class="at" style="top:calc(var(--g)*0)"></i><div class="stage pin">
   <h1 translate="no">Vitalii<br>Yehorov</h1>
@@ -94,6 +94,6 @@
 </section>
 </main>
 <script>addEventListener('scroll',()=>document.documentElement.classList.toggle('at-end',document.querySelector('main').getBoundingClientRect().bottom<innerHeight*1.12),{passive:true})</script>
-<script type="module" src="app.js?v=d857f837" onerror="document.documentElement.classList.add('flat')"></script>
+<script type="module" src="app.js?v=9273c57d" onerror="document.documentElement.classList.add('flat')"></script>
 </body>
 </html>

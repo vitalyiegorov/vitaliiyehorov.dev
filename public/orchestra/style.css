@@ -11,7 +11,6 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2{font-family:Gravitas,GravitasFit,Georgia,serif;font-weight:400;letter-spacing:-.022em;text-wrap:balance}
 p{text-wrap:pretty}a{color:inherit;touch-action:manipulation}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* the world runs behind both Safari bars: a sticky picture that is taller than the screen, never a fixed one */
 main{position:relative}
 /* every scene has a mark; the browser itself stops the page there, one mark at a time */
@@ -56,7 +55,7 @@ h2{font-size:clamp(2.2rem,10.9vw,5.2rem);line-height:.96}.beat p{text-wrap:balan
 #way{position:fixed;z-index:4;left:var(--gut);top:calc(100svh - 80px);display:flex;align-items:center;height:52px;border-radius:26px;background:rgb(255 246 227/.94);color:var(--ink);transition:opacity .2s,visibility 0s}#way.away{opacity:0;visibility:hidden}
 #way button{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;transition:transform .16s var(--out),opacity .2s}#way button:disabled{opacity:.3;cursor:default}#way button svg{width:22px;height:22px;stroke-width:2.4}
 #way div{position:relative;display:flex;gap:4px;width:164px;padding-top:19px}#way b{position:absolute;inset:-2px 0 auto;text-align:center;font-weight:650;font-size:15px;line-height:18px;white-space:nowrap}
-#way a{position:relative;flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.24;transition:opacity .25s}#way a::before{content:"";position:absolute;inset:-30px -2px -16px}#way a[aria-current]{opacity:1}#way a:focus-visible{outline:2px solid;outline-offset:4px}
+#way a{position:relative;flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.24;transition:opacity .25s}#way a::before{content:"";position:absolute;inset:-30px -2px -16px}#way a[aria-current]{opacity:1}#way a:focus-visible{opacity:1;outline:2px solid;outline-offset:4px}
 #way span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.flat #way{display:none}
 @media (hover:hover){#way a:hover{opacity:.6}#way a[aria-current]:hover{opacity:1}#way button:not(:disabled):hover{background:#fff}}
 @media (max-width:699px){#way{left:50%;translate:-50% 0;top:calc(100svh - 64px)}}
