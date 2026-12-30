@@ -155,3 +155,60 @@ for (const world of ['flight', 'globe', 'orchestra', 'railway', 'ship']) {
         expect(await page.evaluate('window.emptyFrames')).toBe(0);
     });
 }
+
+test('orchestra goes to the next project after a sideways swipe, and turns with the phone', async ({ isMobile, page }) => {
+    test.skip(!isMobile, 'needs a phone');
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.addInitScript({ content: UNDRAWN });
+    await page.goto('/orchestra');
+    await expect(page.locator('#world')).toHaveClass(/\bon\b/u, { timeout: 40_000 });
+    const mark = page.locator('.at').nth(5);
+    await mark.evaluate(element => element.scrollIntoView({ behavior: 'instant' }));
+    const panel = page.locator('.panel').nth(2);
+    await expect(page.locator('.panel').nth(1)).toBeInViewport({ ratio: 0.9 });
+    await page.locator('#strip').evaluate(strip => {
+        const { height, width } = strip.getBoundingClientRect();
+        for (const [type, x] of [
+            ['pointerdown', 0.8],
+            ['pointermove', 0.7],
+            ['pointermove', 0.3],
+            ['pointerup', 0.3]
+        ] as const) {
+            strip.dispatchEvent(
+                new PointerEvent(type, {
+                    bubbles: true,
+                    clientX: width * x,
+                    clientY: height / 2,
+                    isPrimary: true,
+                    pointerId: 7,
+                    pointerType: 'touch'
+                })
+            );
+        }
+    });
+    const next = page.locator('.at').nth(6);
+    const place = async () => next.evaluate(element => Math.abs(Math.round(element.getBoundingClientRect().top)));
+    await expect.poll(place, { timeout: 20_000 }).toBeLessThanOrEqual(2);
+    await expect(panel).toBeInViewport({ ratio: 0.9 });
+    const { height, width } = page.viewportSize() ?? { height: 844, width: 390 };
+    await page.setViewportSize({ height: width, width: height });
+    const left = async () => panel.evaluate(element => Math.abs(Math.round(element.getBoundingClientRect().left)));
+    await expect.poll(left, { timeout: 20_000 }).toBeLessThanOrEqual(24);
+    expect(errors).toEqual([]);
+});
+
+test('orchestra keeps the place of a phone that turns while the world is still loading', async ({ isMobile, page }) => {
+    test.skip(!isMobile, 'needs a phone');
+    await page.route('**/orchestra.bin*', () => null);
+    await page.goto('/orchestra');
+    const mark = page.locator('.at').nth(7);
+    await mark.evaluate(element => element.scrollIntoView({ behavior: 'instant' }));
+    const place = async () => mark.evaluate(element => Math.abs(Math.round(element.getBoundingClientRect().top)));
+    await expect.poll(place).toBeLessThanOrEqual(2);
+    await page.waitForTimeout(500);
+    const { height, width } = page.viewportSize() ?? { height: 844, width: 390 };
+    await page.setViewportSize({ height: width, width: height });
+    await page.waitForTimeout(500);
+    expect(await place()).toBeLessThanOrEqual(2);
+});

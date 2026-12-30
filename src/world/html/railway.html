@@ -10,8 +10,8 @@
   <link rel="preload" href="./fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./tokens.css">
-  <link rel="stylesheet" href="./styles.css?v=5a631dd8">
-  <script>{const E=window.early={};E.pictures=["./assets/valley.webp?v=5a631dd8","./assets/alpenglow.webp?v=5a631dd8"].map(f=>{const i=new Image();i.crossOrigin='anonymous';i.fetchPriority='low';i.src=f;return i});for(const f of ["./assets/train.glb?v=5a631dd8","./assets/sudoku.glb?v=5a631dd8","./assets/budgie.glb?v=5a631dd8","./assets/pony.glb?v=5a631dd8"])(E[f]=fetch(f,{priority:'low',signal:AbortSignal.timeout(45000)}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}</script>
+  <link rel="stylesheet" href="./styles.css?v=f3162181">
+  <script>{const E=window.early={};E.pictures=["./assets/valley.webp?v=f3162181","./assets/alpenglow.webp?v=f3162181"].map(f=>{const i=new Image();i.crossOrigin='anonymous';i.fetchPriority='low';i.src=f;return i});for(const f of ["./assets/train.glb?v=f3162181","./assets/sudoku.glb?v=f3162181","./assets/budgie.glb?v=f3162181","./assets/pony.glb?v=f3162181"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,12 +24,12 @@
     <div id="stage" aria-hidden="true">
       <div id="world">
         <picture>
-          <source media="(min-aspect-ratio: 1/1) and (max-height: 560px)" srcset="./assets/poster-side.webp?v=5a631dd8" type="image/webp">
-          <source media="(min-width: 768px), (min-aspect-ratio: 1/1)" srcset="./assets/poster-desktop.webp?v=5a631dd8" type="image/webp">
+          <source media="(min-aspect-ratio: 1/1) and (max-height: 560px)" srcset="./assets/poster-side.webp?v=f3162181" type="image/webp">
+          <source media="(min-width: 768px), (min-aspect-ratio: 1/1)" srcset="./assets/poster-desktop.webp?v=f3162181" type="image/webp">
           <img
             id="poster-img"
             class="poster-img"
-            src="./assets/poster-phone.webp?v=5a631dd8"
+            src="./assets/poster-phone.webp?v=f3162181"
             alt=""
             decoding="async"
             fetchpriority="high"
@@ -246,6 +246,6 @@
     </section>
   </main>
 
-  <script type="module" src="./app.js?v=5a631dd8"></script>
+  <script type="module" src="./app.js?v=f3162181"></script>
 </body>
 </html>

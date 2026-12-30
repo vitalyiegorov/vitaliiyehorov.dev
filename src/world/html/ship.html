@@ -8,10 +8,10 @@
 <meta name="description" content="Engineering Manager at ToolSense. I lead engineers and a fleet of AI agents. Both ship to production.">
 <link rel="icon" href="data:,">
 <link rel="preload" href="stencil.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="t0.webp?v=4a5785c4" as="image" media="(max-aspect-ratio:1/2)">
-<link rel="preload" href="p0.webp?v=4a5785c4" as="image" media="(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10) and (max-width:699px)">
-<link rel="preload" href="m0.webp?v=4a5785c4" as="image" media="(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10) and (min-width:700px)">
-<link rel="preload" href="w0.webp?v=4a5785c4" as="image" media="(min-aspect-ratio:11/10)">
+<link rel="preload" href="t0.webp?v=a61371bc" as="image" media="(max-aspect-ratio:1/2)">
+<link rel="preload" href="p0.webp?v=a61371bc" as="image" media="(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10) and (max-width:699px)">
+<link rel="preload" href="m0.webp?v=a61371bc" as="image" media="(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10) and (min-width:700px)">
+<link rel="preload" href="w0.webp?v=a61371bc" as="image" media="(min-aspect-ratio:11/10)">
 <script>
     const root = document.documentElement, motion = matchMedia('(prefers-reduced-motion: no-preference)');
     const stop = () => {
@@ -28,8 +28,7 @@
     addEventListener('error', ({ target }) => { if (target.closest?.('.story, [data-story]')) stop(); }, true);
     const guard = run => value => { try { run(value); } catch (error) { stop(); throw error; } };
 
- // the world's files start with the page, not after its script has arrived and run. A preload link would fetch them twice in Safari
- if(root.classList.contains('live')){const l=document.createElement('link');l.rel='modulepreload';l.href='world.js?v=4a5785c4';document.head.append(l);{const E=window.early={};for(const f of ["set.glb?v=4a5785c4","budgie.glb?v=4a5785c4","pony.glb?v=4a5785c4","jointlens.glb?v=4a5785c4","trustme.glb?v=4a5785c4","branch.glb?v=4a5785c4"])(E[f]=fetch(f,{priority:'low',signal:AbortSignal.timeout(45000)}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}}</script>
+ if(root.classList.contains('live')){const l=document.createElement('link');l.rel='modulepreload';l.href='world.js?v=a61371bc';document.head.append(l);{const E=window.early={};for(const f of ["set.glb?v=a61371bc","budgie.glb?v=a61371bc","pony.glb?v=a61371bc","jointlens.glb?v=a61371bc","trustme.glb?v=a61371bc","branch.glb?v=a61371bc"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}}</script>
 <style>@font-face{font-family:Stencil;src:url(stencil.woff2);font-display:swap;font-weight:700}
 @font-face{font-family:Barlow;src:url(body.woff2);font-display:swap}
 @font-face{font-family:Label;src:url(label.woff2);font-weight:700;font-display:swap}
@@ -126,10 +125,10 @@ p{font-size:clamp(17px,1.5vw,25px)}.when{font-size:clamp(17px,1.4vw,23px)}
 @media(max-height:500px) and (min-aspect-ratio:3/2){.words{max-width:46vw}.words p{font-size:16px;margin-top:2px}.scene{padding-top:48px}.live .helm{width:40vw;bottom:4px;height:44px}h1,h2{font-size:30px;max-width:none}.links a{min-height:38px}}
 @media(hover:hover){a:hover{text-decoration:underline;text-decoration-thickness:2.5px}button:not(:disabled):hover{opacity:.75}}
 
-@media(max-aspect-ratio:1/2){[data-scene="0"]{--still:url(t0.webp?v=4a5785c4)}[data-scene="1"]{--still:url(t1.webp?v=4a5785c4)}[data-scene="2"]{--still:url(t2.webp?v=4a5785c4)}[data-scene="3"]{--still:url(t3.webp?v=4a5785c4)}[data-scene="4"]{--still:url(t4.webp?v=4a5785c4)}[data-scene="5"]{--still:url(t5.webp?v=4a5785c4)}[data-scene="6"]{--still:url(t6.webp?v=4a5785c4)}[data-scene="7"]{--still:url(t7.webp?v=4a5785c4)}[data-scene="8"]{--still:url(t8.webp?v=4a5785c4)}[data-scene="9"]{--still:url(t9.webp?v=4a5785c4)}[data-scene="10"]{--still:url(t10.webp?v=4a5785c4)}[data-scene="11"]{--still:url(t11.webp?v=4a5785c4)}[data-scene="12"]{--still:url(t12.webp?v=4a5785c4)}[data-scene="13"]{--still:url(t13.webp?v=4a5785c4)}[data-scene="14"]{--still:url(t14.webp?v=4a5785c4)}[data-scene="15"]{--still:url(t15.webp?v=4a5785c4)}[data-scene="16"]{--still:url(t16.webp?v=4a5785c4)}}
-@media(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10){[data-scene="0"]{--still:url(p0.webp?v=4a5785c4)}[data-scene="1"]{--still:url(p1.webp?v=4a5785c4)}[data-scene="2"]{--still:url(p2.webp?v=4a5785c4)}[data-scene="3"]{--still:url(p3.webp?v=4a5785c4)}[data-scene="4"]{--still:url(p4.webp?v=4a5785c4)}[data-scene="5"]{--still:url(p5.webp?v=4a5785c4)}[data-scene="6"]{--still:url(p6.webp?v=4a5785c4)}[data-scene="7"]{--still:url(p7.webp?v=4a5785c4)}[data-scene="8"]{--still:url(p8.webp?v=4a5785c4)}[data-scene="9"]{--still:url(p9.webp?v=4a5785c4)}[data-scene="10"]{--still:url(p10.webp?v=4a5785c4)}[data-scene="11"]{--still:url(p11.webp?v=4a5785c4)}[data-scene="12"]{--still:url(p12.webp?v=4a5785c4)}[data-scene="13"]{--still:url(p13.webp?v=4a5785c4)}[data-scene="14"]{--still:url(p14.webp?v=4a5785c4)}[data-scene="15"]{--still:url(p15.webp?v=4a5785c4)}[data-scene="16"]{--still:url(p16.webp?v=4a5785c4)}}
-@media(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10) and (min-width:700px){[data-scene="0"]{--still:url(m0.webp?v=4a5785c4)}[data-scene="1"]{--still:url(m1.webp?v=4a5785c4)}[data-scene="2"]{--still:url(m2.webp?v=4a5785c4)}[data-scene="3"]{--still:url(m3.webp?v=4a5785c4)}[data-scene="4"]{--still:url(m4.webp?v=4a5785c4)}[data-scene="5"]{--still:url(m5.webp?v=4a5785c4)}[data-scene="6"]{--still:url(m6.webp?v=4a5785c4)}[data-scene="7"]{--still:url(m7.webp?v=4a5785c4)}[data-scene="8"]{--still:url(m8.webp?v=4a5785c4)}[data-scene="9"]{--still:url(m9.webp?v=4a5785c4)}[data-scene="10"]{--still:url(m10.webp?v=4a5785c4)}[data-scene="11"]{--still:url(m11.webp?v=4a5785c4)}[data-scene="12"]{--still:url(m12.webp?v=4a5785c4)}[data-scene="13"]{--still:url(m13.webp?v=4a5785c4)}[data-scene="14"]{--still:url(m14.webp?v=4a5785c4)}[data-scene="15"]{--still:url(m15.webp?v=4a5785c4)}[data-scene="16"]{--still:url(m16.webp?v=4a5785c4)}}
-@media(min-aspect-ratio:11/10){[data-scene="0"]{--still:url(w0.webp?v=4a5785c4)}[data-scene="1"]{--still:url(w1.webp?v=4a5785c4)}[data-scene="2"]{--still:url(w2.webp?v=4a5785c4)}[data-scene="3"]{--still:url(w3.webp?v=4a5785c4)}[data-scene="4"]{--still:url(w4.webp?v=4a5785c4)}[data-scene="5"]{--still:url(w5.webp?v=4a5785c4)}[data-scene="6"]{--still:url(w6.webp?v=4a5785c4)}[data-scene="7"]{--still:url(w7.webp?v=4a5785c4)}[data-scene="8"]{--still:url(w8.webp?v=4a5785c4)}[data-scene="9"]{--still:url(w9.webp?v=4a5785c4)}[data-scene="10"]{--still:url(w10.webp?v=4a5785c4)}[data-scene="11"]{--still:url(w11.webp?v=4a5785c4)}[data-scene="12"]{--still:url(w12.webp?v=4a5785c4)}[data-scene="13"]{--still:url(w13.webp?v=4a5785c4)}[data-scene="14"]{--still:url(w14.webp?v=4a5785c4)}[data-scene="15"]{--still:url(w15.webp?v=4a5785c4)}[data-scene="16"]{--still:url(w16.webp?v=4a5785c4)}}
+@media(max-aspect-ratio:1/2){[data-scene="0"]{--still:url(t0.webp?v=a61371bc)}[data-scene="1"]{--still:url(t1.webp?v=a61371bc)}[data-scene="2"]{--still:url(t2.webp?v=a61371bc)}[data-scene="3"]{--still:url(t3.webp?v=a61371bc)}[data-scene="4"]{--still:url(t4.webp?v=a61371bc)}[data-scene="5"]{--still:url(t5.webp?v=a61371bc)}[data-scene="6"]{--still:url(t6.webp?v=a61371bc)}[data-scene="7"]{--still:url(t7.webp?v=a61371bc)}[data-scene="8"]{--still:url(t8.webp?v=a61371bc)}[data-scene="9"]{--still:url(t9.webp?v=a61371bc)}[data-scene="10"]{--still:url(t10.webp?v=a61371bc)}[data-scene="11"]{--still:url(t11.webp?v=a61371bc)}[data-scene="12"]{--still:url(t12.webp?v=a61371bc)}[data-scene="13"]{--still:url(t13.webp?v=a61371bc)}[data-scene="14"]{--still:url(t14.webp?v=a61371bc)}[data-scene="15"]{--still:url(t15.webp?v=a61371bc)}[data-scene="16"]{--still:url(t16.webp?v=a61371bc)}}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10){[data-scene="0"]{--still:url(p0.webp?v=a61371bc)}[data-scene="1"]{--still:url(p1.webp?v=a61371bc)}[data-scene="2"]{--still:url(p2.webp?v=a61371bc)}[data-scene="3"]{--still:url(p3.webp?v=a61371bc)}[data-scene="4"]{--still:url(p4.webp?v=a61371bc)}[data-scene="5"]{--still:url(p5.webp?v=a61371bc)}[data-scene="6"]{--still:url(p6.webp?v=a61371bc)}[data-scene="7"]{--still:url(p7.webp?v=a61371bc)}[data-scene="8"]{--still:url(p8.webp?v=a61371bc)}[data-scene="9"]{--still:url(p9.webp?v=a61371bc)}[data-scene="10"]{--still:url(p10.webp?v=a61371bc)}[data-scene="11"]{--still:url(p11.webp?v=a61371bc)}[data-scene="12"]{--still:url(p12.webp?v=a61371bc)}[data-scene="13"]{--still:url(p13.webp?v=a61371bc)}[data-scene="14"]{--still:url(p14.webp?v=a61371bc)}[data-scene="15"]{--still:url(p15.webp?v=a61371bc)}[data-scene="16"]{--still:url(p16.webp?v=a61371bc)}}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10) and (min-width:700px){[data-scene="0"]{--still:url(m0.webp?v=a61371bc)}[data-scene="1"]{--still:url(m1.webp?v=a61371bc)}[data-scene="2"]{--still:url(m2.webp?v=a61371bc)}[data-scene="3"]{--still:url(m3.webp?v=a61371bc)}[data-scene="4"]{--still:url(m4.webp?v=a61371bc)}[data-scene="5"]{--still:url(m5.webp?v=a61371bc)}[data-scene="6"]{--still:url(m6.webp?v=a61371bc)}[data-scene="7"]{--still:url(m7.webp?v=a61371bc)}[data-scene="8"]{--still:url(m8.webp?v=a61371bc)}[data-scene="9"]{--still:url(m9.webp?v=a61371bc)}[data-scene="10"]{--still:url(m10.webp?v=a61371bc)}[data-scene="11"]{--still:url(m11.webp?v=a61371bc)}[data-scene="12"]{--still:url(m12.webp?v=a61371bc)}[data-scene="13"]{--still:url(m13.webp?v=a61371bc)}[data-scene="14"]{--still:url(m14.webp?v=a61371bc)}[data-scene="15"]{--still:url(m15.webp?v=a61371bc)}[data-scene="16"]{--still:url(m16.webp?v=a61371bc)}}
+@media(min-aspect-ratio:11/10){[data-scene="0"]{--still:url(w0.webp?v=a61371bc)}[data-scene="1"]{--still:url(w1.webp?v=a61371bc)}[data-scene="2"]{--still:url(w2.webp?v=a61371bc)}[data-scene="3"]{--still:url(w3.webp?v=a61371bc)}[data-scene="4"]{--still:url(w4.webp?v=a61371bc)}[data-scene="5"]{--still:url(w5.webp?v=a61371bc)}[data-scene="6"]{--still:url(w6.webp?v=a61371bc)}[data-scene="7"]{--still:url(w7.webp?v=a61371bc)}[data-scene="8"]{--still:url(w8.webp?v=a61371bc)}[data-scene="9"]{--still:url(w9.webp?v=a61371bc)}[data-scene="10"]{--still:url(w10.webp?v=a61371bc)}[data-scene="11"]{--still:url(w11.webp?v=a61371bc)}[data-scene="12"]{--still:url(w12.webp?v=a61371bc)}[data-scene="13"]{--still:url(w13.webp?v=a61371bc)}[data-scene="14"]{--still:url(w14.webp?v=a61371bc)}[data-scene="15"]{--still:url(w15.webp?v=a61371bc)}[data-scene="16"]{--still:url(w16.webp?v=a61371bc)}}
 </style></head>
 <body><main>
 <nav class="fallback"><a href="#projects" data-all-projects>All projects</a><a href="#s16">Contact</a></nav>
@@ -289,22 +288,38 @@ function harbourSound(button,port,unavailable){
 }
 
 
-const PAUSE = 400, BEAT = 1000 / 60, ENOUGH = 24, APART = 180, TURNING = 700;
+const PAUSE = 400, BEAT = 1000 / 60, ENOUGH = 24, APART = 180, TURNING = 700, FAR = 400, TREMBLE = 8;
 function pushes() {
-  let last = -Infinity, way = 0, before = 0, sum = 0, speed = 0, sent = false, at = 0, high = 0, low = Infinity;
+  let last = -Infinity, way = 0, before = 0, sum = 0, speed = 0, sent = false, at = 0, high = 0, low = Infinity, turn = 0, was = 0, since = 0, grown = 0, hush = false, alone = false, flat = false, across = 0, down = 0, total = 0, heard = -Infinity;
   return {
+    along(e) {
+      if (e.timeStamp - heard > PAUSE) across = down = total = 0;
+      across = across * .5 + Math.abs(e.deltaX); down = down * .5 + Math.abs(e.deltaY); total += Math.abs(e.deltaX) + Math.abs(e.deltaY);
+      const sure = total > ENOUGH ? 1.5 : 1, few = sure > 1 ? 2 : 0;
+      if (flat ? down > sure * across + few : across > sure * down + few) { flat = !flat; if (sure > 1) last = -Infinity; }
+      heard = e.timeStamp;
+      const own = flat ? e.deltaX : e.deltaY, over = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      return { flat: over, delta: sent && way && flat !== over ? way * Math.abs(own || e.deltaX + e.deltaY) : own || e.deltaX + e.deltaY };
+    },
     read(delta, time) {
       const v = Math.abs(delta), d = Math.sign(delta), gap = time - last, now = v * BEAT / Math.max(BEAT / 2, Math.min(gap, PAUSE));
-      const click = gap > 140 && v >= 40 && Math.abs(v - before) < v * .02;
-      speed = gap > PAUSE ? now : (speed + now) / 2;
-      last = time; before = v;
-      let fresh = gap > PAUSE || d !== way || click;
+      const click = gap > 140 && (alone || v >= ENOUGH && Math.abs(v - before) < v * .05);
+      alone = gap > 140;
+      const weak = Math.max(now, was);
+      const still = gap > 140 && now < speed * .25;
+      hush ||= still;
+      speed = gap > PAUSE || still ? now : weak < speed * .4 ? weak : (speed + now) / 2;
+      last = time; before = v; was = now;
+      turn = d === way ? 0 : turn + v;
+      if (turn && turn < TREMBLE && sent && gap <= PAUSE) return { fresh: false, step: 0 };
+      let fresh = gap > PAUSE || turn > 0 || click;
       if (!fresh && sent) {
         high = Math.max(high, speed);
-        if (speed < high * .6 || low < Infinity) low = Math.min(low, speed);
-        fresh = low < Infinity ? speed > low * 1.5 + 4 && time - at > APART : speed > high * .9 && time - at > TURNING;
+        if (speed < high * .6 || low < Infinity) { if (speed <= low) { low = speed; grown = 0; } else grown += v; }
+        if (speed <= low * 1.8 + (hush ? 1 : 4)) since = time;
+        fresh = low < Infinity ? time - since >= (hush ? 1 : 45) && time - at > APART : speed > high * .9 && time - at > TURNING && sum > FAR;
       }
-      if (fresh) { sum = 0; sent = false; way = d; high = 0; low = Infinity; }
+      if (fresh) { if (sent || turn || gap > 1500) sum = (turn || grown) && (turn || grown) - v; sent = false; turn = 0; way = d; high = 0; low = Infinity; hush = false; grown = 0; }
       sum += v;
       if (sent || sum < ENOUGH) return { fresh, step: 0 };
       sent = true; at = time; high = speed;
@@ -336,7 +351,8 @@ function stationInput(line, tops, still, wake=()=>{}, leg=()=>560) {
     const legs=Math.abs(target-from)
     duration=instant||still()||legs<.001?0:Math.min(1380,leg(target,from)*Math.max(.45,Math.sqrt(legs)))
     const way=target-from;carry=way?Math.min(3,Math.max(-1,speed*duration/way))*way:0
-    pending=true;wake()
+    if(!duration){shown=before=target;speed=0}
+    leaving=false;pending=true;wake()
   }
   function stopSnap(){
     document.documentElement?.classList.remove('finger-ride')
@@ -428,18 +444,25 @@ function stationInput(line, tops, still, wake=()=>{}, leg=()=>560) {
   line.addEventListener('dragstart',e=>e.preventDefault(),{signal:events.signal})
   window.addEventListener('wheel',e=>{
     if(e.ctrlKey||zoomed())return
-    const t=e.timeStamp||now(),d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1)
+    const t=e.timeStamp||now(),{flat,delta}=push.along(e),d=delta*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1)
     if(!d)return
     const {fresh,step}=push.read(d,t)
     if(Math.max(window.scrollY,lastY)>yAt(last())+2&&!pending){fromList=true;moved=now();push.spend(t);return}
+    if(fromList)moved=now()
     if(fresh)leaving=d>0&&target===last()&&!pending
     if(leaving&&d>0)return
+    if(d<0&&target===0&&!pending&&(flat||window.scrollY>yAt(0)))return
     if(e.cancelable)e.preventDefault()
     if(!step||limit(target+step)===target)return
     stopSnap();go(target+step)
     if(e.cancelable){lastY=yAt(target);window.scrollTo(0,lastY)}
   },{passive:false,signal:events.signal})
-  window.addEventListener('keydown',e=>{if(e.key==='Home'||e.key==='End')aligning=pending=fromList=false},passive)
+  window.addEventListener('keydown',e=>{
+    if(e.key==='End')aligning=pending=fromList=false
+    if(e.key!=='Home'||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input,textarea,select'))return
+    e.preventDefault();stopSnap();go(0,true)
+    lastY=yAt(0);window.scrollTo({top:lastY,behavior:'instant'})
+  },{signal:events.signal})
   function update(){
     if(window.scrollY!==lastY)motion()
     const t=now(),gap=t-moved
@@ -451,7 +474,7 @@ function stationInput(line, tops, still, wake=()=>{}, leg=()=>560) {
       shown=limit(f.home+Math.sign(d)*amount)
     }else if(pending){
       const k=duration?Math.min(1,(t-start)/duration):1
-      shown=k>=1?target:from+(target-from)*k*k*(3-2*k)+carry*k*(1-k)*(1-k)
+      shown=k>=1?target:limit(from+(target-from)*k*k*(3-2*k)+carry*k*(1-k)*(1-k))
       if(k>=1&&!touching&&gap>=210){
         pending=false; if(!coarse||target===last())stopSnap()
         const y=yAt(target)
@@ -473,6 +496,7 @@ function stationInput(line, tops, still, wake=()=>{}, leg=()=>560) {
         shown=target=rest
       }
     }
+    if(!(drag?.on||finger?.vertical||pending&&duration)){before=shown;speed=0}
     return shown
   }
   return {go,update,dispose(){events.abort();stopSnap()},get target(){return target},get busy(){return !!(pending||touching||drag?.on||now()-moved<230)}}
@@ -589,7 +613,7 @@ $('#pause').onclick=()=>{
  const b=$('#pause'),name=s.paused?'Resume motion':'Pause motion';b.setAttribute('aria-label',name);b.title=name
  b.querySelector('path').setAttribute('d',s.paused?'M8 5.5v13l10.5-6.5Z':'M8.5 6v12m7-12v12');wake()
 }
-$('#back').onclick=()=>input.go(input.target-1);$('#next').onclick=()=>{if(input.target>=last)$('.bar a').click();else input.go(input.target+1)}
+$('#back').onclick=()=>input.go(input.target-1);$('#next').onclick=()=>{if(active>=last&&input.target>=last)$('.bar a').click();else input.go(input.target+1)}
 const jump=i=>{place(tops[i]);input.go(i,true)}
 document.addEventListener('click',e=>{const to=/^#s(\d+)$/.exec(e.target.closest?.('a')?.getAttribute('href')||'');if(to&&root.classList.contains('live')){e.preventDefault();e.stopPropagation();history.replaceState(null,'',location.pathname+location.search+to[0]);jump(+to[1])}},true)
 const fromHash=()=>{const to=/^#s(\d+)$/.exec(location.hash);if(to&&+to[1]<=last)jump(+to[1])}
@@ -623,7 +647,7 @@ canvas.addEventListener('webglcontextlost',stop)
 guard(measure)();if(location.hash)fromHash()
 wake()
 document.fonts.ready.then(guard(measure))
-import(new URL('./world.js?v=4a5785c4',document.baseURI)).then(async m=>{
+import(new URL('./world.js?v=a61371bc',document.baseURI)).then(async m=>{
  if(!canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})){stop();return}
  const w=await m.create(canvas,s)
  if(!root.classList.contains('live'))return

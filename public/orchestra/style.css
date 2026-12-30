@@ -28,7 +28,7 @@ html{scroll-snap-type:y mandatory}html.text{scroll-snap-type:y proximity}html.st
 .skip{position:fixed;left:var(--gut);top:calc(var(--top) + 8px);z-index:9;background:var(--cream);color:var(--ink);padding:12px 16px;border-radius:4px;transform:translateY(-120px)}.skip:focus{transform:none}
 :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink);border-radius:4px}
 header{position:fixed;z-index:5;top:var(--top);right:max(12px,env(safe-area-inset-right));display:flex;align-items:center;color:var(--cream);transition:color .25s,opacity .2s}
-header[data-tone=dark]{color:var(--ink)}header[data-hide]:not(:focus-within){opacity:0;pointer-events:none}
+header[data-hide]:not(:focus-within){opacity:0;pointer-events:none}
 header nav{display:flex}header a{display:flex;align-items:center;min-height:48px;padding:0 10px;font-weight:600;font-size:16px;text-decoration:none}
 #sound{width:48px;height:48px;display:grid;place-items:center;transition:transform .16s var(--out)}#sound svg{width:24px;height:24px}#sound .head{fill:currentColor}#sound[aria-pressed=true] .mute{display:none}
 section{position:relative;z-index:2}.cream{color:var(--cream)}
@@ -102,12 +102,12 @@ h2{font-size:clamp(2.2rem,10.9vw,5.2rem);line-height:.96}.beat p{text-wrap:balan
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
 @supports(-webkit-touch-callout:none){:root{--over:90px}header,.stage{visibility:hidden}header a,#sound,#tilt:not(.gone,.off){visibility:visible}}
 /* no WebGL or no script: the still stays, the text comes on sheets of paper */
-html.flat{scroll-snap-type:none}.flat .at{display:none}.flat section{margin:0;pointer-events:auto}.flat #inside .read{display:block;min-height:0}.flat #hero.off .pin>*{opacity:1;visibility:visible}.flat .read.off>*{opacity:1}
+html.flat{scroll-snap-type:none}.flat #list :is(h2,li){-webkit-mask:none;mask:none}.flat #list>*{transform:none!important}.flat .at{display:none}.flat section{margin:0;pointer-events:auto}.flat #inside .read{display:block;min-height:0}.flat #hero.off .pin>*{opacity:1;visibility:visible}.flat .read.off>*{opacity:1;pointer-events:auto}
 .flat header{position:absolute}.flat #sound{display:none}.flat #hero{height:auto;min-height:100svh}
 .flat section:not(#hero){height:auto;margin:0;padding:0 14px 14px;display:block;color:var(--ink)}.flat .stage:not(#stage){position:static;height:auto;overflow:visible;visibility:visible}
 .flat .beat{position:static;max-width:none;opacity:1!important;visibility:visible!important;transform:none!important}
 .flat .beat:not(.full),.flat .panel,.flat #label,.flat #list{background:#fbf0da;color:var(--ink);width:auto;max-width:760px;margin:0 auto 14px;padding:30px 24px 26px;border-radius:3px;text-align:left;align-items:flex-start;text-shadow:none}
-.flat .cream :is(h2,p){text-shadow:none}.flat #strip{position:static;display:block;overflow:visible;padding:0}.flat .panel{height:auto;transform:none!important;opacity:1!important}.flat .panel .links{justify-content:flex-start}
+.flat .cream :is(h2,p){text-shadow:none}.flat #strip{position:static;display:block;overflow:visible;padding:0}.flat .panel{height:auto;transform:none!important;opacity:1!important;pointer-events:auto!important}.flat .panel .links{justify-content:flex-start}
 .flat .links.big a{background:var(--ink);color:var(--cream)}
 .flat #list h2{font-size:clamp(1.9rem,8.6vw,3.4rem)}
 /* The very end on iPhone and iPad: past the last row Safari paints the page colour alone, so the scene fades into that colour first. */

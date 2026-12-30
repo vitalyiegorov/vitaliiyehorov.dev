@@ -40,6 +40,51 @@ for (const [world, stops] of [
     });
 }
 
+for (const world of ['flight', 'railway', 'ship']) {
+    test(`${world} leads from the last stop to the project list in one push`, async ({ isMobile, page }) => {
+        test.skip(isMobile, 'needs a wheel');
+        await page.goto(`/${world}`);
+        await page.waitForLoadState('networkidle');
+        await page
+            .locator('.leg')
+            .last()
+            .evaluate(stop => stop.scrollIntoView({ behavior: 'instant' }));
+        await page.waitForTimeout(3000);
+        const start = await page.evaluate(() => scrollY);
+        await page.mouse.move(720, 450);
+        await Promise.all(
+            Array.from({ length: 30 }, async (_, index) => {
+                await page.waitForTimeout(index * 16);
+                await page.mouse.wheel(0, 50);
+            })
+        );
+        await expect.poll(async () => page.evaluate(() => scrollY)).toBeGreaterThan(start + 400);
+    });
+}
+
+for (const world of ['orchestra', 'railway', 'ship']) {
+    test(`${world} answers the first event of a swipe that changes its direction`, async ({ isMobile, page }) => {
+        test.skip(isMobile, 'needs a trackpad');
+        await page.goto(`/${world}`);
+        await page.waitForLoadState('networkidle');
+        const stop = page.locator('.at, .leg').nth(5);
+        await stop.evaluate(element => element.scrollIntoView({ behavior: 'instant' }));
+        await page.waitForTimeout(1500);
+        const isAnswered = await page.evaluate(() => {
+            const start = performance.now();
+            const target = document.elementFromPoint(innerWidth / 2, innerHeight / 2) ?? document.body;
+            return [...Array.from({ length: 20 }, () => [40, 0]), [0, 2]]
+                .map(([deltaX, deltaY], index) => {
+                    const event = new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaX, deltaY });
+                    Object.defineProperty(event, 'timeStamp', { value: start + (index * 1000) / 60 });
+                    return !target.dispatchEvent(event);
+                })
+                .at(-1);
+        });
+        expect(isAnswered).toBe(true);
+    });
+}
+
 test('browsers keep the versioned files of a world', async ({ page, request }) => {
     await page.goto('/ship');
     const file = await page.locator('link[rel=preload][as=image]').first().getAttribute('href');
@@ -47,6 +92,8 @@ test('browsers keep the versioned files of a world', async ({ page, request }) =
     expect(url).toContain('?v=');
     const versioned = await request.get(url);
     expect(versioned.headers()['cache-control']).toContain('immutable');
-    const plain = await request.get(url.split('?')[0] ?? '');
-    expect(plain.headers()['cache-control']).not.toContain('immutable');
+    for (const other of [url.replace(/\?.*/u, ''), url.replace(/\?v=.*/u, '?v=0')]) {
+        const loose = await request.get(other);
+        expect(loose.headers()['cache-control']).not.toContain('immutable');
+    }
 });
