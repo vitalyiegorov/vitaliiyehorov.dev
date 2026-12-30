@@ -8,10 +8,10 @@
 <meta name="description" content="Engineering Manager at ToolSense. I lead engineers and a fleet of AI agents. Both ship to production.">
 <link rel="icon" href="data:,">
 <link rel="preload" href="stencil.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="t0.webp?v=10" as="image" media="(max-aspect-ratio:1/2)">
-<link rel="preload" href="p0.webp?v=10" as="image" media="(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10) and (max-width:699px)">
-<link rel="preload" href="m0.webp?v=10" as="image" media="(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10) and (min-width:700px)">
-<link rel="preload" href="w0.webp?v=10" as="image" media="(min-aspect-ratio:11/10)">
+<link rel="preload" href="t0.webp?v=a61371bc" as="image" media="(max-aspect-ratio:1/2)">
+<link rel="preload" href="p0.webp?v=a61371bc" as="image" media="(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10) and (max-width:699px)">
+<link rel="preload" href="m0.webp?v=a61371bc" as="image" media="(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10) and (min-width:700px)">
+<link rel="preload" href="w0.webp?v=a61371bc" as="image" media="(min-aspect-ratio:11/10)">
 <script>
     const root = document.documentElement, motion = matchMedia('(prefers-reduced-motion: no-preference)');
     const stop = () => {
@@ -27,7 +27,8 @@
     motion.addEventListener('change', stop);
     addEventListener('error', ({ target }) => { if (target.closest?.('.story, [data-story]')) stop(); }, true);
     const guard = run => value => { try { run(value); } catch (error) { stop(); throw error; } };
-</script>
+
+ if(root.classList.contains('live')){const l=document.createElement('link');l.rel='modulepreload';l.href='world.js?v=a61371bc';document.head.append(l);{const E=window.early={};for(const f of ["set.glb?v=a61371bc","budgie.glb?v=a61371bc","pony.glb?v=a61371bc","jointlens.glb?v=a61371bc","trustme.glb?v=a61371bc","branch.glb?v=a61371bc"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}}</script>
 <style>@font-face{font-family:Stencil;src:url(stencil.woff2);font-display:swap;font-weight:700}
 @font-face{font-family:Barlow;src:url(body.woff2);font-display:swap}
 @font-face{font-family:Label;src:url(label.woff2);font-weight:700;font-display:swap}
@@ -40,14 +41,15 @@ button,a{font:700 18px/1 Label,sans-serif}
 :focus-visible{outline:3px solid currentColor;outline-offset:2px;border-radius:4px}
 h1,h2,h3{font:700 clamp(36px,min(11.6vw,6.2svh),76px)/1 Stencil,serif;letter-spacing:-.02em}
 h1{font-size:clamp(38px,min(12.6vw,6.8svh),92px)}
-h1 a,h2 a{font:inherit;min-height:0;text-decoration-thickness:.05em}
+h1 a,h2 a{font:inherit;min-height:0;text-decoration-thickness:.05em}h2:has(a)+.when{margin-top:18px}
 p{max-width:35ch;text-wrap:pretty;margin-top:7px}
 p a{font:inherit;min-height:0;min-width:0;display:inline;padding-block:12px}
-.when{display:flex;flex-wrap:wrap;column-gap:.9em;font:700 18px/1.25 Label,sans-serif}
+.when span{flex-basis:100%}.when{display:flex;flex-wrap:wrap;column-gap:.9em;font:700 18px/1.25 Label,sans-serif}
 .links{display:flex;align-items:center;flex-wrap:wrap;column-gap:22px}
 .links a{justify-content:flex-start;min-width:0;position:relative}
 .links a::after{content:"";position:absolute;inset:0 -11px}
-.mail{flex-basis:100%}
+#s15 h2{font-size:clamp(66px,min(19vw,10svh),150px)}
+.links .mail{flex-basis:100%;font-size:clamp(22px,min(6.4vw,2.1vw + 12px),34px);min-height:56px}
 .scene{min-height:100lvh;position:relative;background:var(--still) center/100% 100% no-repeat,#f2c9a4;padding:calc(max(10px,env(safe-area-inset-top)) + 52px) var(--side) 0}
 [data-dark]{color:#fff4dc}
 .stage,.bar,.helm,.leg{display:none}
@@ -81,16 +83,13 @@ html.live.finger-ride{scroll-snap-type:y mandatory}
 .story:not([data-ready]) .tools{visibility:hidden}
 .dark .bar{color:#fff4dc}
 .live .helm{width:min(100% - 2*var(--side),340px);margin-inline:auto}
-.helm{bottom:max(10px,env(safe-area-inset-bottom));gap:2px;padding:0 4px;color:#fff6e2;background:#042839b8;border-radius:26px;height:50px}
-#back svg{transform:rotate(180deg)}
+.helm{bottom:max(10px,env(safe-area-inset-bottom));gap:2px;padding:0 4px;color:#fff6e2;background:#042839d0;border-radius:26px;height:50px}
+#back svg{transform:rotate(180deg)}#next svg{transition:transform .25s}#next.down svg{transform:rotate(90deg)}
 button:disabled{opacity:.4;cursor:default}
 .route{flex:1;text-align:center;font:700 16px/1 Label,sans-serif;font-variant-numeric:tabular-nums}
-.track{position:relative;display:flex;align-items:center;justify-content:space-between;height:12px;max-width:260px;margin:5px auto 0}
-.track i{width:4px;height:4px;background:#fff6e2;border-radius:50%;opacity:.6}
-.track i.current{opacity:1}
-
-.bead{position:absolute;inset:0 2px;pointer-events:none}
-.bead::before{content:"";position:absolute;left:-6px;top:0;width:12px;height:12px;border-radius:50%;background:#ffce4a;box-shadow:0 1px 4px #002331aa}
+.track{display:flex;gap:5px;max-width:230px;margin:7px auto 0}
+.track i{flex:1;height:3px;border-radius:2px;overflow:hidden;background:#fff6e24d}
+.track b{display:block;height:100%;border-radius:2px;background:#ffce4a;transform:scaleX(0);transform-origin:0 50%}
 #sound[aria-pressed="false"] .listen,#sound[aria-pressed="true"] .mute{display:none}
 
 .ledger{background:#0b3645;color:#ffeed0;padding:4.5rem var(--side) max(4rem,env(safe-area-inset-bottom));position:relative}
@@ -108,7 +107,7 @@ footer{border-top:1px solid #ffeed040;padding-top:3rem;margin-top:1.5rem}
 .live .still.active{background:linear-gradient(var(--edge,#f2c9a4) var(--bleed),transparent calc(var(--bleed) + 80px)),var(--still) center/100% 100lvh no-repeat}
 .live .still.active::after{content:"";position:absolute;inset:auto 0 0;height:var(--bleed);background:var(--still) center bottom/100% 1600% no-repeat}
 }
-@media(min-width:700px) and (max-aspect-ratio:11/10){html{font-size:22px}button,a,.when{font-size:21px}.words{max-width:86vw}.links{column-gap:30px}.track{max-width:380px}}
+@media(min-width:700px) and (max-aspect-ratio:11/10){html{font-size:22px}button,a,.when{font-size:21px}.words{max-width:86vw}.links{column-gap:30px}.track{max-width:330px}}
 @media(min-width:700px) and (min-aspect-ratio:11/10),(min-aspect-ratio:3/2){
 .words{max-width:37vw}
 .scene{padding-top:max(64px,24svh)}
@@ -117,8 +116,8 @@ h2{font-size:clamp(34px,min(5vw,11svh),88px)}
 .ledger h2{font-size:clamp(34px,5vw,72px)}
 p{font-size:clamp(17px,1.5vw,25px)}.when{font-size:clamp(17px,1.4vw,23px)}
 .links{column-gap:26px}
-.live .helm{margin-inline:0;width:min(37vw,400px);bottom:max(18px,5svh)}
-.track{max-width:none}
+.scene .links{margin-top:10px}.live .helm{margin-inline:0;width:min(37vw,320px);bottom:max(18px,5svh)}
+#s15 h2{font-size:clamp(64px,min(9.6vw,20svh),170px)}
 }
 @media(max-width:680px){article{display:block}article h3{margin-bottom:8px}}
 @media(max-height:680px) and (max-aspect-ratio:11/10){html{font-size:17px;line-height:1.26}p{margin-top:4px}.scene{padding-top:calc(max(2px,env(safe-area-inset-top)) + 46px)}.bar{top:max(1px,env(safe-area-inset-top))}}
@@ -126,10 +125,10 @@ p{font-size:clamp(17px,1.5vw,25px)}.when{font-size:clamp(17px,1.4vw,23px)}
 @media(max-height:500px) and (min-aspect-ratio:3/2){.words{max-width:46vw}.words p{font-size:16px;margin-top:2px}.scene{padding-top:48px}.live .helm{width:40vw;bottom:4px;height:44px}h1,h2{font-size:30px;max-width:none}.links a{min-height:38px}}
 @media(hover:hover){a:hover{text-decoration:underline;text-decoration-thickness:2.5px}button:not(:disabled):hover{opacity:.75}}
 
-@media(max-aspect-ratio:1/2){[data-scene="0"]{--still:url(t0.webp?v=10)}[data-scene="1"]{--still:url(t1.webp?v=10)}[data-scene="2"]{--still:url(t2.webp?v=10)}[data-scene="3"]{--still:url(t3.webp?v=10)}[data-scene="4"]{--still:url(t4.webp?v=10)}[data-scene="5"]{--still:url(t5.webp?v=10)}[data-scene="6"]{--still:url(t6.webp?v=10)}[data-scene="7"]{--still:url(t7.webp?v=10)}[data-scene="8"]{--still:url(t8.webp?v=10)}[data-scene="9"]{--still:url(t9.webp?v=10)}[data-scene="10"]{--still:url(t10.webp?v=10)}[data-scene="11"]{--still:url(t11.webp?v=10)}[data-scene="12"]{--still:url(t12.webp?v=10)}[data-scene="13"]{--still:url(t13.webp?v=10)}[data-scene="14"]{--still:url(t14.webp?v=10)}[data-scene="15"]{--still:url(t15.webp?v=10)}[data-scene="16"]{--still:url(t16.webp?v=10)}}
-@media(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10){[data-scene="0"]{--still:url(p0.webp?v=10)}[data-scene="1"]{--still:url(p1.webp?v=10)}[data-scene="2"]{--still:url(p2.webp?v=10)}[data-scene="3"]{--still:url(p3.webp?v=10)}[data-scene="4"]{--still:url(p4.webp?v=10)}[data-scene="5"]{--still:url(p5.webp?v=10)}[data-scene="6"]{--still:url(p6.webp?v=10)}[data-scene="7"]{--still:url(p7.webp?v=10)}[data-scene="8"]{--still:url(p8.webp?v=10)}[data-scene="9"]{--still:url(p9.webp?v=10)}[data-scene="10"]{--still:url(p10.webp?v=10)}[data-scene="11"]{--still:url(p11.webp?v=10)}[data-scene="12"]{--still:url(p12.webp?v=10)}[data-scene="13"]{--still:url(p13.webp?v=10)}[data-scene="14"]{--still:url(p14.webp?v=10)}[data-scene="15"]{--still:url(p15.webp?v=10)}[data-scene="16"]{--still:url(p16.webp?v=10)}}
-@media(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10) and (min-width:700px){[data-scene="0"]{--still:url(m0.webp?v=10)}[data-scene="1"]{--still:url(m1.webp?v=10)}[data-scene="2"]{--still:url(m2.webp?v=10)}[data-scene="3"]{--still:url(m3.webp?v=10)}[data-scene="4"]{--still:url(m4.webp?v=10)}[data-scene="5"]{--still:url(m5.webp?v=10)}[data-scene="6"]{--still:url(m6.webp?v=10)}[data-scene="7"]{--still:url(m7.webp?v=10)}[data-scene="8"]{--still:url(m8.webp?v=10)}[data-scene="9"]{--still:url(m9.webp?v=10)}[data-scene="10"]{--still:url(m10.webp?v=10)}[data-scene="11"]{--still:url(m11.webp?v=10)}[data-scene="12"]{--still:url(m12.webp?v=10)}[data-scene="13"]{--still:url(m13.webp?v=10)}[data-scene="14"]{--still:url(m14.webp?v=10)}[data-scene="15"]{--still:url(m15.webp?v=10)}[data-scene="16"]{--still:url(m16.webp?v=10)}}
-@media(min-aspect-ratio:11/10){[data-scene="0"]{--still:url(w0.webp?v=10)}[data-scene="1"]{--still:url(w1.webp?v=10)}[data-scene="2"]{--still:url(w2.webp?v=10)}[data-scene="3"]{--still:url(w3.webp?v=10)}[data-scene="4"]{--still:url(w4.webp?v=10)}[data-scene="5"]{--still:url(w5.webp?v=10)}[data-scene="6"]{--still:url(w6.webp?v=10)}[data-scene="7"]{--still:url(w7.webp?v=10)}[data-scene="8"]{--still:url(w8.webp?v=10)}[data-scene="9"]{--still:url(w9.webp?v=10)}[data-scene="10"]{--still:url(w10.webp?v=10)}[data-scene="11"]{--still:url(w11.webp?v=10)}[data-scene="12"]{--still:url(w12.webp?v=10)}[data-scene="13"]{--still:url(w13.webp?v=10)}[data-scene="14"]{--still:url(w14.webp?v=10)}[data-scene="15"]{--still:url(w15.webp?v=10)}[data-scene="16"]{--still:url(w16.webp?v=10)}}
+@media(max-aspect-ratio:1/2){[data-scene="0"]{--still:url(t0.webp?v=a61371bc)}[data-scene="1"]{--still:url(t1.webp?v=a61371bc)}[data-scene="2"]{--still:url(t2.webp?v=a61371bc)}[data-scene="3"]{--still:url(t3.webp?v=a61371bc)}[data-scene="4"]{--still:url(t4.webp?v=a61371bc)}[data-scene="5"]{--still:url(t5.webp?v=a61371bc)}[data-scene="6"]{--still:url(t6.webp?v=a61371bc)}[data-scene="7"]{--still:url(t7.webp?v=a61371bc)}[data-scene="8"]{--still:url(t8.webp?v=a61371bc)}[data-scene="9"]{--still:url(t9.webp?v=a61371bc)}[data-scene="10"]{--still:url(t10.webp?v=a61371bc)}[data-scene="11"]{--still:url(t11.webp?v=a61371bc)}[data-scene="12"]{--still:url(t12.webp?v=a61371bc)}[data-scene="13"]{--still:url(t13.webp?v=a61371bc)}[data-scene="14"]{--still:url(t14.webp?v=a61371bc)}[data-scene="15"]{--still:url(t15.webp?v=a61371bc)}[data-scene="16"]{--still:url(t16.webp?v=a61371bc)}}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10){[data-scene="0"]{--still:url(p0.webp?v=a61371bc)}[data-scene="1"]{--still:url(p1.webp?v=a61371bc)}[data-scene="2"]{--still:url(p2.webp?v=a61371bc)}[data-scene="3"]{--still:url(p3.webp?v=a61371bc)}[data-scene="4"]{--still:url(p4.webp?v=a61371bc)}[data-scene="5"]{--still:url(p5.webp?v=a61371bc)}[data-scene="6"]{--still:url(p6.webp?v=a61371bc)}[data-scene="7"]{--still:url(p7.webp?v=a61371bc)}[data-scene="8"]{--still:url(p8.webp?v=a61371bc)}[data-scene="9"]{--still:url(p9.webp?v=a61371bc)}[data-scene="10"]{--still:url(p10.webp?v=a61371bc)}[data-scene="11"]{--still:url(p11.webp?v=a61371bc)}[data-scene="12"]{--still:url(p12.webp?v=a61371bc)}[data-scene="13"]{--still:url(p13.webp?v=a61371bc)}[data-scene="14"]{--still:url(p14.webp?v=a61371bc)}[data-scene="15"]{--still:url(p15.webp?v=a61371bc)}[data-scene="16"]{--still:url(p16.webp?v=a61371bc)}}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:11/10) and (min-width:700px){[data-scene="0"]{--still:url(m0.webp?v=a61371bc)}[data-scene="1"]{--still:url(m1.webp?v=a61371bc)}[data-scene="2"]{--still:url(m2.webp?v=a61371bc)}[data-scene="3"]{--still:url(m3.webp?v=a61371bc)}[data-scene="4"]{--still:url(m4.webp?v=a61371bc)}[data-scene="5"]{--still:url(m5.webp?v=a61371bc)}[data-scene="6"]{--still:url(m6.webp?v=a61371bc)}[data-scene="7"]{--still:url(m7.webp?v=a61371bc)}[data-scene="8"]{--still:url(m8.webp?v=a61371bc)}[data-scene="9"]{--still:url(m9.webp?v=a61371bc)}[data-scene="10"]{--still:url(m10.webp?v=a61371bc)}[data-scene="11"]{--still:url(m11.webp?v=a61371bc)}[data-scene="12"]{--still:url(m12.webp?v=a61371bc)}[data-scene="13"]{--still:url(m13.webp?v=a61371bc)}[data-scene="14"]{--still:url(m14.webp?v=a61371bc)}[data-scene="15"]{--still:url(m15.webp?v=a61371bc)}[data-scene="16"]{--still:url(m16.webp?v=a61371bc)}}
+@media(min-aspect-ratio:11/10){[data-scene="0"]{--still:url(w0.webp?v=a61371bc)}[data-scene="1"]{--still:url(w1.webp?v=a61371bc)}[data-scene="2"]{--still:url(w2.webp?v=a61371bc)}[data-scene="3"]{--still:url(w3.webp?v=a61371bc)}[data-scene="4"]{--still:url(w4.webp?v=a61371bc)}[data-scene="5"]{--still:url(w5.webp?v=a61371bc)}[data-scene="6"]{--still:url(w6.webp?v=a61371bc)}[data-scene="7"]{--still:url(w7.webp?v=a61371bc)}[data-scene="8"]{--still:url(w8.webp?v=a61371bc)}[data-scene="9"]{--still:url(w9.webp?v=a61371bc)}[data-scene="10"]{--still:url(w10.webp?v=a61371bc)}[data-scene="11"]{--still:url(w11.webp?v=a61371bc)}[data-scene="12"]{--still:url(w12.webp?v=a61371bc)}[data-scene="13"]{--still:url(w13.webp?v=a61371bc)}[data-scene="14"]{--still:url(w14.webp?v=a61371bc)}[data-scene="15"]{--still:url(w15.webp?v=a61371bc)}[data-scene="16"]{--still:url(w16.webp?v=a61371bc)}}
 </style></head>
 <body><main>
 <nav class="fallback"><a href="#projects" data-all-projects>All projects</a><a href="#s16">Contact</a></nav>
@@ -137,27 +136,27 @@ p{font-size:clamp(17px,1.5vw,25px)}.when{font-size:clamp(17px,1.4vw,23px)}
 <div class="stage" aria-hidden="true"><div class="still active" data-scene="0"></div><div class="still" data-scene="1"></div><div class="still" data-scene="2"></div><div class="still" data-scene="3"></div><div class="still" data-scene="4"></div><div class="still" data-scene="5"></div><div class="still" data-scene="6"></div><div class="still" data-scene="7"></div><div class="still" data-scene="8"></div><div class="still" data-scene="9"></div><div class="still" data-scene="10"></div><div class="still" data-scene="11"></div><div class="still" data-scene="12"></div><div class="still" data-scene="13"></div><div class="still" data-scene="14"></div><div class="still" data-scene="15"></div><div class="still" data-scene="16"></div><canvas></canvas></div>
 <i class="leg" style="top:0lvh"></i><i class="leg" style="top:68lvh"></i><i class="leg" style="top:136lvh"></i><i class="leg" style="top:204lvh"></i><i class="leg" style="top:272lvh"></i><i class="leg" style="top:340lvh"></i><i class="leg" style="top:408lvh"></i><i class="leg" style="top:476lvh"></i><i class="leg" style="top:544lvh"></i><i class="leg" style="top:612lvh"></i><i class="leg" style="top:680lvh"></i><i class="leg" style="top:748lvh"></i><i class="leg" style="top:816lvh"></i><i class="leg" style="top:884lvh"></i><i class="leg" style="top:952lvh"></i><i class="leg" style="top:1019.9999999999999lvh"></i><i class="leg" style="top:1088lvh"></i>
 <div class="pin">
-<section class="scene" id="s0" data-scene="0" data-words data-edge="#e8d4b1" style="--start:0"><div class="words"><h1>Vitalii Yehorov</h1><p>I lead engineers and a fleet of AI agents. Both ship to production.</p><p>Engineering Manager at <a href="https://toolsense.io">ToolSense</a>.<br>Based in Vienna.</p></div></section>
-<section class="scene" id="s1" data-scene="1" data-edge="#c4d9dc" style="--start:0.68"><div class="words"><h2>Plan once</h2><p>One session reads the code, writes the plan and splits it into narrow briefs.</p></div></section>
-<section class="scene" id="s2" data-scene="2" data-edge="#e1e3d4" style="--start:1.36"><div class="words"><h2>Fan out</h2><p>Claude, GPT, Gemini and DeepSeek agents build the parts in parallel.</p></div></section>
-<section class="scene" id="s3" data-scene="3" data-edge="#b6dbdc" style="--start:2.04"><div class="words"><h2>Judge hard</h2><p>One reviewer per model family reads the change. Nothing merges unreviewed, and I own the merge.</p></div></section>
-<section class="scene" id="s4" data-scene="4" data-edge="#e8b78f" style="--start:2.72"><div class="words"><h2>Unyoke</h2><p>GitHub Actions on your own Macs and Linux machines. Every job gets a throwaway VM or container.</p><div class="links"><a href="https://unyoke.dev">Site</a> <a href="https://github.com/vitalyiegorov/tart-runner-fleet">Source</a></div></div></section>
-<section class="scene" id="s5" data-scene="5" data-edge="#acd5dc" style="--start:3.4"><div class="words"><h2>Budgie</h2><p>A money app that works offline and keeps your data on your phone. Ask its AI about your spending.</p><div class="links"><a href="https://apps.apple.com/app/id6757147597">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie">Google Play</a> <a href="https://www.budgie.at">Site</a> <a href="https://github.com/budgie-at/budgie">Source</a></div></div></section>
-<section class="scene" id="s6" data-scene="6" data-edge="#e1bec6" style="--start:4.08"><div class="words"><h2>Suuudokuuu</h2><p>Free sudoku with no ads. Its hints explain the technique, so you learn the next move.</p><div class="links"><a href="https://apps.apple.com/app/id6449440933">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu">Google Play</a> <a href="https://www.suuudokuuu.com">Site</a> <a href="https://github.com/vitalyiegorov/suuudokuuu">Source</a></div></div></section>
-<section class="scene" id="s7" data-scene="7" data-edge="#c6ded9" style="--start:4.76"><div class="words"><h2>Pony Garden</h2><p>Solve hedge mazes, then feed, brush and dress a pony. For ages 4 to 7. No ads, nothing to buy.</p><div class="links"><a href="https://apps.apple.com/app/id6814132709">App Store</a> <a href="https://ponygarden.games">Site</a></div></div></section>
-<section class="scene" id="s8" data-scene="8" data-edge="#b7dbcb" style="--start:5.44"><div class="words"><h2>JointLens</h2><p>An AI second opinion on MRI, CT and X-ray scans of eleven joints.</p><div class="links"><a href="https://jointlens.ai">Site</a></div></div></section>
-<section class="scene" id="s9" data-scene="9" data-edge="#e6bbc0" style="--start:6.12"><div class="words"><h2>Trust Me</h2><p>Say something for up to a minute. AI models estimate whether the claim holds up.</p><div class="links"><a href="https://dutrst.me">Site</a></div></div></section>
-<section class="scene" id="s10" data-scene="10" data-dark data-edge="#261e56" style="--start:6.8"><div class="words"><h2>SamsonOS</h2><p class="when">Founder and CEO, Kyiv<span>2010 to 2017</span></p><p>40+ projects for startups, with 20+ engineers.</p></div></section>
-<section class="scene" id="s11" data-scene="11" data-dark data-edge="#312055" style="--start:7.48"><div class="words"><h2>Omnivalor</h2><p class="when">CTO, Kyiv and Stockholm<span>2017 to 2019</span></p><p>Two teams, one e-commerce SaaS.</p></div></section>
-<section class="scene" id="s12" data-scene="12" data-dark data-edge="#210b49" style="--start:8.16"><div class="words"><h2>Clearmove</h2><p class="when">VP of Engineering, Kyiv and London<span>2019 to 2021</span></p><p>Built R&amp;D from zero to 20+ engineers.</p></div></section>
-<section class="scene" id="s13" data-scene="13" data-dark data-edge="#090848" style="--start:8.84"><div class="words"><h2>OnTheWay</h2><p class="when">CTO, Nürnberg<span>2021 to 2023</span></p><p>A logistics marketplace from MVP to production.</p></div></section>
-<section class="scene" id="s14" data-scene="14" data-dark data-edge="#00143e" style="--start:9.52"><div class="words"><h2><a href="https://toolsense.io">ToolSense</a></h2><p class="when">Engineering Manager, Vienna<span>2023 to now</span></p><p>Product engineering for a B2B asset operations platform.</p></div></section>
-<section class="scene" id="s15" data-scene="15" data-dark data-edge="#000b20" style="--start:10.2"><div class="words"><h2>One year</h2><p>41,327 GitHub contributions. Every light in the wake is one.</p><p>The gold ones are my 2,753 pull requests. 23 open-source npm packages. 12 months to 26 December 2026.</p></div></section>
-<section class="scene" id="s16" data-scene="16" data-edge="#e9b68f" style="--start:10.88"><div class="words"><h2>Write to me</h2><p>Building with AI agents, or leading a team that does?</p><div class="links"><a class="mail" href="mailto:vitalyiegorov@gmail.com">vitalyiegorov@gmail.com</a><a href="https://www.linkedin.com/in/vitalii-iegorov">LinkedIn</a> <a href="https://x.com/vitalyiegorov">X</a> <a href="https://github.com/vitalyiegorov">GitHub</a></div></div></section>
+<section class="scene" id="s0" data-scene="0" data-words data-label="Swipe or scroll" data-edge="#e8d1ab" style="--start:0"><div class="words"><h1>Vitalii Yehorov</h1><p>I lead engineers and a fleet of AI agents. Both ship to production.</p><p>Engineering Manager at <a href="https://toolsense.io">ToolSense</a>.<br>Based in Vienna.</p></div></section>
+<section class="scene" id="s1" data-scene="1" data-label="How I work, 1 of 3" data-edge="#d5dcd3" style="--start:0.68"><div class="words"><h2>Plan once</h2><p>One session reads the code, writes the plan and splits it into narrow briefs.</p></div></section>
+<section class="scene" id="s2" data-scene="2" data-label="How I work, 2 of 3" data-edge="#cadbd4" style="--start:1.36"><div class="words"><h2>Fan out</h2><p>Claude, GPT, Gemini and DeepSeek agents build the parts in parallel.</p></div></section>
+<section class="scene" id="s3" data-scene="3" data-label="How I work, 3 of 3" data-edge="#c8dfd9" style="--start:2.04"><div class="words"><h2>Judge hard</h2><p>One reviewer per model family reads the change. Nothing merges unreviewed, and I own the merge.</p></div></section>
+<section class="scene" id="s4" data-scene="4" data-label="Projects, 1 of 6" data-edge="#e8bf95" style="--start:2.72"><div class="words"><h2>Unyoke</h2><p>GitHub Actions on your own Macs and Linux machines. Every job gets a throwaway VM or container.</p><div class="links"><a href="https://unyoke.dev">Site</a> <a href="https://github.com/vitalyiegorov/tart-runner-fleet">Source</a></div></div></section>
+<section class="scene" id="s5" data-scene="5" data-label="Projects, 2 of 6" data-edge="#c8dcd4" style="--start:3.4"><div class="words"><h2>Budgie</h2><p>A money app that works offline and keeps your data on your phone. Ask its AI about your spending.</p><div class="links"><a href="https://apps.apple.com/app/id6757147597">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie">Google Play</a> <a href="https://www.budgie.at">Site</a> <a href="https://github.com/budgie-at/budgie">Source</a></div></div></section>
+<section class="scene" id="s6" data-scene="6" data-label="Projects, 3 of 6" data-edge="#e5c6c1" style="--start:4.08"><div class="words"><h2>Suuudokuuu</h2><p>Free sudoku with no ads. Its hints explain the technique, so you learn the next move.</p><div class="links"><a href="https://apps.apple.com/app/id6449440933">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu">Google Play</a> <a href="https://www.suuudokuuu.com">Site</a> <a href="https://github.com/vitalyiegorov/suuudokuuu">Source</a></div></div></section>
+<section class="scene" id="s7" data-scene="7" data-label="Projects, 4 of 6" data-edge="#d6dfd1" style="--start:4.76"><div class="words"><h2>Pony Garden</h2><p>Solve hedge mazes, then feed, brush and dress a pony. For ages 4 to 7. No ads, nothing to buy.</p><div class="links"><a href="https://apps.apple.com/app/id6814132709">App Store</a> <a href="https://ponygarden.games">Site</a></div></div></section>
+<section class="scene" id="s8" data-scene="8" data-label="Projects, 5 of 6" data-edge="#cddec8" style="--start:5.44"><div class="words"><h2>JointLens</h2><p>An AI second opinion on MRI, CT and X-ray scans of eleven joints.</p><div class="links"><a href="https://jointlens.ai">Site</a></div></div></section>
+<section class="scene" id="s9" data-scene="9" data-label="Projects, 6 of 6" data-edge="#e7c2bd" style="--start:6.12"><div class="words"><h2>Trust Me</h2><p>Say something for up to a minute. AI models estimate whether the claim holds up.</p><div class="links"><a href="https://dutrst.me">Site</a></div></div></section>
+<section class="scene" id="s10" data-scene="10" data-dark data-label="Career, 1 of 5" data-edge="#492851" style="--start:6.8"><div class="words"><h2>SamsonOS</h2><p class="when">Founder and CEO, Kyiv<span>2010 to 2017</span></p><p>40+ projects for startups, with 20+ engineers.</p></div></section>
+<section class="scene" id="s11" data-scene="11" data-dark data-label="Career, 2 of 5" data-edge="#462651" style="--start:7.48"><div class="words"><h2>Omnivalor</h2><p class="when">CTO, Kyiv and Stockholm<span>2017 to 2019</span></p><p>Two teams, one e-commerce SaaS.</p></div></section>
+<section class="scene" id="s12" data-scene="12" data-dark data-label="Career, 3 of 5" data-edge="#150949" style="--start:8.16"><div class="words"><h2>Clearmove</h2><p class="when">VP of Engineering, Kyiv and London<span>2019 to 2021</span></p><p>Built R&amp;D from zero to 20+ engineers.</p></div></section>
+<section class="scene" id="s13" data-scene="13" data-dark data-label="Career, 4 of 5" data-edge="#31104a" style="--start:8.84"><div class="words"><h2>OnTheWay</h2><p class="when">CTO, Nürnberg<span>2021 to 2023</span></p><p>A logistics marketplace from MVP to production.</p></div></section>
+<section class="scene" id="s14" data-scene="14" data-dark data-label="Career, 5 of 5" data-edge="#001944" style="--start:9.52"><div class="words"><h2><a href="https://toolsense.io">ToolSense</a></h2><p class="when">Engineering Manager, Vienna<span>2023 to now</span></p><p>Product engineering for a B2B asset operations platform.</p></div></section>
+<section class="scene" id="s15" data-scene="15" data-dark data-label="One year" data-edge="#000b20" style="--start:10.2"><div class="words"><h2>41,327</h2><p>GitHub contributions in one year. Every light in the wake is one, and the 2,753 gold ones are pull requests.</p><p>12 months to 26 December 2026.</p></div></section>
+<section class="scene" id="s16" data-scene="16" data-label="Contact" data-edge="#e8be94" style="--start:10.88"><div class="words"><h2>Write to me</h2><p>Building with AI agents, or leading a team that does?</p><div class="links"><a class="mail" href="mailto:vitalyiegorov@gmail.com">vitalyiegorov@gmail.com</a><a href="https://www.linkedin.com/in/vitalii-iegorov">LinkedIn</a> <a href="https://x.com/vitalyiegorov">X</a> <a href="https://github.com/vitalyiegorov">GitHub</a></div></div></section>
 <nav class="bar"><a href="#projects" data-all-projects>All projects</a><a href="#s16">Contact</a><div class="tools"><button id="tilt" aria-label="Enable tilt" hidden>Tilt</button>
 <button id="sound" aria-label="Harbour sounds" aria-pressed="false" title="Harbour sounds"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4Z"/><path class="mute" d="m16 10 4 4m0-4-4 4"/><path class="listen" d="M15.5 9.5q2.5 2.5 0 5m2.700-7.500q5 5 0 10"/></svg></button>
 <button id="pause" aria-label="Pause motion" title="Pause motion"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6v12m7-12v12"/></svg></button></div></nav>
-<div class="helm"><button id="back" aria-label="Previous stop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><div class="route"><span id="hint">Swipe or scroll</span><div class="track" aria-hidden="true"><i class="current"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="bead"></b></div></div><button id="next" aria-label="Next stop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+<div class="helm"><button id="back" aria-label="Previous stop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><div class="route"><span id="hint">Swipe or scroll</span><div class="track" aria-hidden="true"><i data-from="0" data-of="1"><b></b></i><i data-from="1" data-of="3"><b></b></i><i data-from="4" data-of="6"><b></b></i><i data-from="10" data-of="5"><b></b></i><i data-from="15" data-of="1"><b></b></i><i data-from="16" data-of="1"><b></b></i></div></div><button id="next" aria-label="Next stop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
 </div></div>
 <div class="ledger"><div class="pages">
 <h2 id="projects">All projects</h2>
@@ -289,12 +288,55 @@ function harbourSound(button,port,unavailable){
 }
 
 
-function stationInput(line, tops, still, wake=()=>{}) {
+const PAUSE = 400, BEAT = 1000 / 60, ENOUGH = 24, APART = 180, TURNING = 700, FAR = 400, TREMBLE = 8;
+function pushes() {
+  let last = -Infinity, way = 0, before = 0, sum = 0, speed = 0, sent = false, at = 0, high = 0, low = Infinity, turn = 0, was = 0, since = 0, grown = 0, hush = false, alone = false, flat = false, across = 0, down = 0, total = 0, heard = -Infinity;
+  return {
+    along(e) {
+      if (e.timeStamp - heard > PAUSE) across = down = total = 0;
+      across = across * .5 + Math.abs(e.deltaX); down = down * .5 + Math.abs(e.deltaY); total += Math.abs(e.deltaX) + Math.abs(e.deltaY);
+      const sure = total > ENOUGH ? 1.5 : 1, few = sure > 1 ? 2 : 0;
+      if (flat ? down > sure * across + few : across > sure * down + few) { flat = !flat; if (sure > 1) last = -Infinity; }
+      heard = e.timeStamp;
+      const own = flat ? e.deltaX : e.deltaY, over = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      return { flat: over, delta: sent && way && flat !== over ? way * Math.abs(own || e.deltaX + e.deltaY) : own || e.deltaX + e.deltaY };
+    },
+    read(delta, time) {
+      const v = Math.abs(delta), d = Math.sign(delta), gap = time - last, now = v * BEAT / Math.max(BEAT / 2, Math.min(gap, PAUSE));
+      const click = gap > 140 && (alone || v >= ENOUGH && Math.abs(v - before) < v * .05);
+      alone = gap > 140;
+      const weak = Math.max(now, was);
+      const still = gap > 140 && now < speed * .25;
+      hush ||= still;
+      speed = gap > PAUSE || still ? now : weak < speed * .4 ? weak : (speed + now) / 2;
+      last = time; before = v; was = now;
+      turn = d === way ? 0 : turn + v;
+      if (turn && turn < TREMBLE && sent && gap <= PAUSE) return { fresh: false, step: 0 };
+      let fresh = gap > PAUSE || turn > 0 || click;
+      if (!fresh && sent) {
+        high = Math.max(high, speed);
+        if (speed < high * .6 || low < Infinity) { if (speed <= low) { low = speed; grown = 0; } else grown += v; }
+        if (speed <= low * 1.8 + (hush ? 1 : 4)) since = time;
+        fresh = low < Infinity ? time - since >= (hush ? 1 : 45) && time - at > APART : speed > high * .9 && time - at > TURNING && sum > FAR;
+      }
+      if (fresh) { if (sent || turn || gap > 1500) sum = (turn || grown) && (turn || grown) - v; sent = false; turn = 0; way = d; high = 0; low = Infinity; hush = false; grown = 0; }
+      sum += v;
+      if (sent || sum < ENOUGH) return { fresh, step: 0 };
+      sent = true; at = time; high = speed;
+      return { fresh, step: d };
+    },
+    spend(time) { sent = true; at = time; high = Math.max(high, speed); }
+  };
+}
+
+
+function stationInput(line, tops, still, wake=()=>{}, leg=()=>560) {
   const last=()=>tops().length-1
   const limit=n=>Math.min(last(),Math.max(0,n))
   const now=()=>performance.now()
-  let aligning=false, target=0, shown=0, start=0, duration=0, from=0, pending=false
-  let finger, drag, blocked=false, touching=false, wheel, lastY=window.scrollY, moved=-Infinity, way=1, fromList=false
+  let aligning=false, target=0, shown=0, start=0, duration=0, from=0, carry=0, speed=0, before=0, seen=0, pending=false
+  const push=pushes()
+  let finger, drag, blocked=false, touching=false, leaving=false, lastY=window.scrollY, moved=-Infinity, way=1, fromList=false
   const yAt=i=>Math.round(tops()[limit(i)])
   const zoomed=()=>window.visualViewport?.scale>1.02
   const position=()=>{
@@ -307,8 +349,10 @@ function stationInput(line, tops, still, wake=()=>{}) {
     aligning=fromList=false;target=limit(i)
     from=shown; start=now()
     const legs=Math.abs(target-from)
-    duration=instant||still()||legs<.001?0:Math.min(1380,(target===2||from===2?1060:720)*Math.max(.45,Math.sqrt(legs)))
-    pending=true;wake()
+    duration=instant||still()||legs<.001?0:Math.min(1380,leg(target,from)*Math.max(.45,Math.sqrt(legs)))
+    const way=target-from;carry=way?Math.min(3,Math.max(-1,speed*duration/way))*way:0
+    if(!duration){shown=before=target;speed=0}
+    leaving=false;pending=true;wake()
   }
   function stopSnap(){
     document.documentElement?.classList.remove('finger-ride')
@@ -331,7 +375,6 @@ function stationInput(line, tops, still, wake=()=>{}) {
     const t=e.touches[0]
     fromList=window.scrollY>yAt(last())+2&&!pending
     if(fromList)return
-    wheel=null
     finger={home:target,x:t.clientX,y:t.clientY,dy:0}
     wake()
   },passive)
@@ -401,22 +444,29 @@ function stationInput(line, tops, still, wake=()=>{}) {
   line.addEventListener('dragstart',e=>e.preventDefault(),{signal:events.signal})
   window.addEventListener('wheel',e=>{
     if(e.ctrlKey||zoomed())return
-    if(Math.max(window.scrollY,lastY)>yAt(last())+2&&!pending){fromList=true;moved=now();wheel={at:moved,total:e.deltaY,sent:true};return}
-    stopSnap()
-    const d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1)
-    if(!d||target===last()&&d>0&&!pending)return
-    const t=now()
-    if(!wheel||t-wheel.at>175||d*wheel.total<0)wheel={total:0,sent:false}
-    wheel.at=t;wheel.total+=d;moved=t
-    if(!wheel.sent&&Math.abs(wheel.total)>=74){
-      wheel.sent=true;go(target+Math.sign(d))
-    }else if(!wheel.sent)pending=true
-    wake()
-  },passive)
-  window.addEventListener('keydown',e=>{if(e.key==='Home'||e.key==='End')aligning=pending=fromList=false},passive)
+    const t=e.timeStamp||now(),{flat,delta}=push.along(e),d=delta*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1)
+    if(!d)return
+    const {fresh,step}=push.read(d,t)
+    if(Math.max(window.scrollY,lastY)>yAt(last())+2&&!pending){fromList=true;moved=now();push.spend(t);return}
+    if(fromList)moved=now()
+    if(fresh)leaving=d>0&&target===last()&&!pending
+    if(leaving&&d>0)return
+    if(d<0&&target===0&&!pending&&(flat||window.scrollY>yAt(0)))return
+    if(e.cancelable)e.preventDefault()
+    if(!step||limit(target+step)===target)return
+    stopSnap();go(target+step)
+    if(e.cancelable){lastY=yAt(target);window.scrollTo(0,lastY)}
+  },{passive:false,signal:events.signal})
+  window.addEventListener('keydown',e=>{
+    if(e.key==='End')aligning=pending=fromList=false
+    if(e.key!=='Home'||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input,textarea,select'))return
+    e.preventDefault();stopSnap();go(0,true)
+    lastY=yAt(0);window.scrollTo({top:lastY,behavior:'instant'})
+  },{signal:events.signal})
   function update(){
     if(window.scrollY!==lastY)motion()
     const t=now(),gap=t-moved
+    if(t>seen){speed=t-seen<120?(shown-before)/(t-seen):0;before=shown;seen=t}
     if(drag?.on||finger?.vertical){
       const f=drag?.on?drag:finger
       const d=drag?.on?-drag.dx/Math.min(560,window.innerWidth):f.dy/Math.min(window.innerHeight*.72,Math.abs(yAt(f.home+Math.sign(f.dy))-yAt(f.home))||window.innerHeight)
@@ -424,7 +474,7 @@ function stationInput(line, tops, still, wake=()=>{}) {
       shown=limit(f.home+Math.sign(d)*amount)
     }else if(pending){
       const k=duration?Math.min(1,(t-start)/duration):1
-      shown=k>=1?target:from+(target-from)*k*k*(3-2*k)
+      shown=k>=1?target:limit(from+(target-from)*k*k*(3-2*k)+carry*k*(1-k)*(1-k))
       if(k>=1&&!touching&&gap>=210){
         pending=false; if(!coarse||target===last())stopSnap()
         const y=yAt(target)
@@ -446,6 +496,7 @@ function stationInput(line, tops, still, wake=()=>{}) {
         shown=target=rest
       }
     }
+    if(!(drag?.on||finger?.vertical||pending&&duration)){before=shown;speed=0}
     return shown
   }
   return {go,update,dispose(){events.abort();stopSnap()},get target(){return target},get busy(){return !!(pending||touching||drag?.on||now()-moved<230)}}
@@ -454,7 +505,7 @@ function stationInput(line, tops, still, wake=()=>{}) {
 if(root.classList.contains('live')) start()
 function start(){
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
-const story=$('.story'),stage=$('.stage'),canvas=$('canvas'),sections=all('.scene'),words=all('.words'),stills=all('.still'),dots=all('.track i'),bead=$('.bead'),hint=$('#hint')
+const story=$('.story'),stage=$('.stage'),canvas=$('canvas'),sections=all('.scene'),words=all('.words'),stills=all('.still'),parts=all('.track i').map(e=>[e.firstChild.style,+e.dataset.from,+e.dataset.of]),hint=$('#hint')
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),last=sections.length-1,span=+sections[1].style.getPropertyValue('--start'),damp=(a,b,k,dt)=>b+(a-b)*Math.exp(-k*dt)
 const s={edges:sections.map(e=>e.dataset.edge),p:0,t:0,x:0,y:0,paused:false,tap:null}
 let tops=[],size=0,active=-1,world,time=performance.now(),frame=0,away=false
@@ -462,7 +513,7 @@ let drawn=-1,shade='',tiltX=0,tiltY=0,baseX,baseY,sensor=false
 const CUE=[0,1,3,5,4,2,1,3,5,2,0,0,0,0,0,6,7]
 const sounds=harbourSound($('#sound'),()=>CUE[active],()=>s.paused||away||!root.classList.contains('live'))
 const wake=()=>{frame||=requestAnimationFrame(guard(tick))}
-const input=stationInput(story,()=>tops,()=>s.paused,wake)
+const input=stationInput(story,()=>tops,()=>s.paused,wake,(to,from)=>to===2||from===2?1060:720)
 const place=y=>{root.classList.remove('finger-ride');scrollTo(0,y)}
 function measure(){
  if(!root.classList.contains('live'))return
@@ -481,14 +532,14 @@ function show(p){
  if(active!==now){
   const first=active<0;if(!first)words[active].style.opacity=0;active=now;story.dataset.now=now
   story.classList.toggle('dark',sections[now].hasAttribute('data-dark'))
-  sections.forEach((e,i)=>{e.toggleAttribute('data-words',i===now);e.inert=i!==now;dots[i].classList.toggle('current',i===now);if(!world)stills[i].classList.toggle('active',i===now)})
-  $('#back').disabled=!now;$('#next').disabled=now===last
-  hint.textContent=now?(now+1)+' / '+(last+1):'Swipe or scroll'
+  sections.forEach((e,i)=>{e.toggleAttribute('data-words',i===now);e.inert=i!==now;if(!world)stills[i].classList.toggle('active',i===now)})
+  $('#back').disabled=!now;$('#next').classList.toggle('down',now===last);$('#next').setAttribute('aria-label',now===last?'All projects':'Next stop')
+  hint.textContent=sections[now].dataset.label
   if(!first)sounds.cue(CUE[now])
  }
- const d=p-now,e=words[now].style,o=clamp((.5-Math.abs(d))/.24,0,1)
+ const d=p-now,e=words[now].style,o=clamp((.27-Math.abs(d))/.15,0,1)
  e.opacity=o;e.transform=d&&o?'translate3d('+(-d*64).toFixed(1)+'px,0,0)':''
- bead.style.transform='translate3d('+(p/last*100).toFixed(2)+'%,0,0)'
+ for(const [bar,from,of] of parts)bar.transform='scaleX('+clamp((p-from+1)/of,0,1).toFixed(3)+')'
 }
 function tick(now){
  frame=0;if(!root.classList.contains('live'))return
@@ -562,7 +613,7 @@ $('#pause').onclick=()=>{
  const b=$('#pause'),name=s.paused?'Resume motion':'Pause motion';b.setAttribute('aria-label',name);b.title=name
  b.querySelector('path').setAttribute('d',s.paused?'M8 5.5v13l10.5-6.5Z':'M8.5 6v12m7-12v12');wake()
 }
-$('#back').onclick=()=>input.go(input.target-1);$('#next').onclick=()=>input.go(input.target+1)
+$('#back').onclick=()=>input.go(input.target-1);$('#next').onclick=()=>{if(active>=last&&input.target>=last)$('.bar a').click();else input.go(input.target+1)}
 const jump=i=>{place(tops[i]);input.go(i,true)}
 document.addEventListener('click',e=>{const to=/^#s(\d+)$/.exec(e.target.closest?.('a')?.getAttribute('href')||'');if(to&&root.classList.contains('live')){e.preventDefault();e.stopPropagation();history.replaceState(null,'',location.pathname+location.search+to[0]);jump(+to[1])}},true)
 const fromHash=()=>{const to=/^#s(\d+)$/.exec(location.hash);if(to&&+to[1]<=last)jump(+to[1])}
@@ -596,7 +647,7 @@ canvas.addEventListener('webglcontextlost',stop)
 guard(measure)();if(location.hash)fromHash()
 wake()
 document.fonts.ready.then(guard(measure))
-import(new URL('./world.js?v=10',document.baseURI)).then(async m=>{
+import(new URL('./world.js?v=a61371bc',document.baseURI)).then(async m=>{
  if(!canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})){stop();return}
  const w=await m.create(canvas,s)
  if(!root.classList.contains('live'))return

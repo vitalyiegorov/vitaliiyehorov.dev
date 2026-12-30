@@ -349,6 +349,9 @@ test.describe('controls', () => {
                     .nth(index)
                     .evaluate(stop => Math.round(stop.getBoundingClientRect().top));
             await page.waitForLoadState('networkidle');
+            if (world === 'orchestra') {
+                await expect(page.locator('#world')).toHaveClass(/\bon\b/u, { timeout: 40_000 });
+            }
             await page
                 .locator(stops)
                 .nth(first)
