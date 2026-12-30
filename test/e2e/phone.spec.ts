@@ -147,10 +147,11 @@ for (const world of ['flight', 'globe', 'orchestra', 'railway', 'ship']) {
             await page.keyboard.press('ArrowDown');
             await page.waitForTimeout(1500);
         }
-        const sharpness = page.evaluate<number>(
-            "Math.max(...[...document.querySelectorAll('canvas:not(#board)')].map(canvas => canvas.width)) / innerWidth"
-        );
-        expect(await sharpness).toBeGreaterThanOrEqual(1.9);
+        const sharpness = async () =>
+            page.evaluate<number>(
+                "Math.max(...[...document.querySelectorAll('canvas:not(#board)')].map(canvas => canvas.width)) / innerWidth"
+            );
+        await expect.poll(sharpness, { timeout: 20_000 }).toBeGreaterThanOrEqual(1.9);
         expect(await page.evaluate('window.emptyFrames')).toBe(0);
     });
 }

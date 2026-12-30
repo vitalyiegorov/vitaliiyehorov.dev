@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
     headers: async () => [
         { source: '/:path*', headers: securityHeaders },
         {
+            source: '/:world(flight|globe|orchestra|railway|ship)/:file+',
+            has: [{ type: 'query', key: 'v' }],
+            headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
+        },
+        {
             source: '/',
             headers: [
                 { key: 'Vary', value: 'Accept' },

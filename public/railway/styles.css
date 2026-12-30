@@ -609,6 +609,8 @@ main {
 #hint{transition:opacity .3s}#route.hinted #hint{opacity:0}
 .site-header a{text-shadow:0 1px 3px #101c26,0 0 14px #101c26}
 .ride,.caps{visibility:hidden}.ride>*:not(.caps){visibility:visible}
+/* A wide visible box at the top edge, even an empty one, makes iPhone Safari paint the status bar flat: only the words themselves may be seen there. */
+@supports(-webkit-touch-callout:none){.ride>.site-header,.top-nav{visibility:hidden}.brand-mark,.top-nav a{visibility:visible}}
 
 #world{-webkit-touch-callout:none}
 /* A 100px wheel step must clear the controller's 15% threshold even
@@ -644,11 +646,6 @@ main {
 html.finger-ride{scroll-snap-type:y mandatory}
 .leg{scroll-snap-align:start;scroll-snap-stop:always}
 #world{overflow:clip}
-#world::after{
-  content:"";position:absolute;inset:0 0 auto;z-index:3;pointer-events:none;
-  height:calc(var(--over) + 115px + env(safe-area-inset-top));
-  background:linear-gradient(to bottom,#1f354dd6,#1f354db5 calc(100% - 76px),transparent)
-}
 
 .directory{scroll-snap-align:end}
 @media (max-width: 480px) {
@@ -661,7 +658,7 @@ html.finger-ride{scroll-snap-type:y mandatory}
 /* The phone picture carries no shading of its own: this is the scene's veil, on the frame it is really shown in.
    Both fade as one, so the words never stand on a lighter picture. The desktop picture, chosen by the same query in the html, has its own. */
 #world picture::after{content:"";position:absolute;inset:calc(var(--over) * -1) 0;
-  background:linear-gradient(#0d1c1400 50.6%,#0d1c1420 59%,#0d1c1467 67.4%,#0d1c14ae 75.8%,#0d1c14cf 84.1%)}
+  background:linear-gradient(#1b3047a8,#1b3047a8 calc((var(--over) + 150px)*.3),#1b30478d calc((var(--over) + 150px)*.47),#1b304754 calc((var(--over) + 150px)*.65),#1b30471b calc((var(--over) + 150px)*.82),#1b304700 calc(var(--over) + 150px)),linear-gradient(#0d1c1400 50.6%,#0d1c1420 59%,#0d1c1467 67.4%,#0d1c14ae 75.8%,#0d1c14cf 84.1%)}
 @media (min-width: 768px), (min-aspect-ratio: 1/1){
   #world picture::after{content:none}
 }
