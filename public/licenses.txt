@@ -36,6 +36,7 @@ Fonts, each under the SIL Open Font License 1.1 below:
 - @fontsource/tilt-warp: Copyright 2019 The Tilt Project Authors (https://github.com/googlefonts/Tilt-Fonts)
 - @fontsource-variable/familjen-grotesk: Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
 - @fontsource-variable/hanken-grotesk: Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+- Fixel: Copyright MacPaw Inc. (https://github.com/MacPaw/Fixel), as outlines in the picture /ukraine/banner.svg
 - @fontsource/anton: Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 - Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 - Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk), with Reserved Font Names "Stardos" and "Stardos Stencil". 
