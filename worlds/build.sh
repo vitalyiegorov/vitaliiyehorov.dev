@@ -25,7 +25,7 @@ stamp() {
   local end='(["'"'"'`)])' version
   version=$(cd "$1" && find . -type f | LC_ALL=C sort | while read -r file; do
     echo "$file"
-    case $file in *.js) sed -E "s/\?v=[0-9a-z]+$end/?v=\1/g" "$file";; *) cat "$file";; esac
+    case $file in (*.js) sed -E "s/\?v=[0-9a-z]+$end/?v=\1/g" "$file";; (*) cat "$file";; esac
   done | cat - <(sed -E "s/\?v=[0-9a-z]+$end/?v=\1/g" "$2") | shasum -a 256 | cut -c1-8)
   find "$1" -name '*.js' -exec perl -pi -e "s/\?v=[0-9a-z]+$end/?v=$version\$1/g" {} +
   perl -pi -e "s/\?v=[0-9a-z]+$end/?v=$version\$1/g" "$2"

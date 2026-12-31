@@ -1,4 +1,4 @@
-// The one table of the journey. `light` names a palette in light.js. Facts come from ../FACTS.md and ../CONTENT.md.
+// The one table of the journey. `light` names a palette in light.js. The facts are in projects.md.
 export const stops=[
  {id:'name',light:'gold',title:'Vitalii Yehorov',text:'I lead engineers and a fleet of AI agents. Both ship to production.',more:'Engineering Manager at <a href="https://toolsense.io">ToolSense</a>.<br>Based in Vienna.'},
  {id:'plan',light:'dawn',title:'Plan once',text:'One session reads the code, writes the plan and splits it into narrow briefs.'},

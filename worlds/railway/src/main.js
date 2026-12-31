@@ -74,7 +74,7 @@ if ('IntersectionObserver' in window && worldControls) {
 }
 
 // ============================================================================
-// 2. QUATERNION TILT-WINDOW SENSOR (ATLAS.md SPEC) + MOUSE / IDLE FALLBACK
+// 2. QUATERNION TILT-WINDOW SENSOR + MOUSE / IDLE FALLBACK
 // ============================================================================
 const tilt = {
   // Raw sensor quaternion targets (W3C deviceorientation)
@@ -190,7 +190,7 @@ function updateTilt(dt, elapsed, calm) {
   }
 
   if (tilt.hasSensor) {
-    // Exact ATLAS.md dual-exponential quaternion delta (fast target, slow resting pose -> zero drift!)
+    // Dual-exponential quaternion delta (fast target, slow resting pose -> zero drift!)
     const kFast = 1 - Math.exp(-10 * dt);
     const kSlow = 1 - Math.exp(-0.9 * dt);
     tilt.qTarget.slerp(tilt.qSensor, kFast);
@@ -292,7 +292,7 @@ ride = createRide({ still: () => REDUCED_MOTION, onStop: i => {
 // against the real legs because taller screens cap their height at 640px.
 const legs = [...document.querySelectorAll('.leg')];
 const captions = [...document.querySelectorAll('.cap')];
-// Capture centres and zoom (checks/six.mjs, 402 × 714 and 1440 × 900)
+// Capture centres and zoom (402 × 714 and 1440 × 900)
 // alongside the live phone and desktop outlines measured below.
 const projects = [
   {name:'unyoke',    phone:[201,297.81,.60336],   desk:[941.61,436.43,1.4148],   vertical:[117,660],wide:[-15,519,98,679]},
@@ -312,7 +312,7 @@ const phoneBounds = [
   [210,582], [249,499],
 ];
 // Occupied rectangle at 714px and 44 degrees, all nine combinations of
-// vertical and lateral tilt (checks/sweep.mjs desk). Leave the left column
+// vertical and lateral tilt. Leave the left column
 // to the departure board, live text and controls, even on a short screen.
 const wideBounds = [
   [-40,491,230,495],[72,460,335,537],[53,488,326,507],
