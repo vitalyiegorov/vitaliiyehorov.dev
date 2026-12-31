@@ -281,13 +281,17 @@ test.describe('controls', () => {
         });
     }
 
-    test('flight has every project model before the picture starts to move', async ({ page }) => {
+    test('flight fetches every project model without waiting for a swipe', async ({ page }) => {
         await page.goto('/flight');
         await page.locator('#world.ready').waitFor({ state: 'attached', timeout: 40_000 });
-        const files = await page.evaluate(() => performance.getEntriesByType('resource').map(({ name }) => name));
-        for (const model of ['budgie', 'sudoku-far', 'pony-far']) {
-            expect(files.some(name => name.includes(`/${model}.`))).toBe(true);
-        }
+        const missing = async () =>
+            page.evaluate(() => {
+                const files = performance.getEntriesByType('resource').map(({ name }) => name);
+                return ['unyoke', 'budgie', 'sudoku-far', 'pony-far', 'jointlens-far', 'trustme-far'].filter(
+                    model => !files.some(name => name.includes(`/${model}.`))
+                );
+            });
+        await expect.poll(missing).toEqual([]);
     });
 
     for (const [width, height] of [

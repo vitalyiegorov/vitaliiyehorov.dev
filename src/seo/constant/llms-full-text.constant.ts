@@ -51,6 +51,13 @@ Two teams, one e-commerce SaaS.
 
 ## Selected work: things I build and maintain
 
+### Unyoke
+
+Open source, Go. GitHub Actions on your own Macs and Linux machines. Every job gets a throwaway VM or container.
+
+- Site: https://unyoke.dev
+- Source: https://github.com/vitalyiegorov/tart-runner-fleet
+
 ### Budgie
 
 iOS and Android app, source available. A money app that works offline and keeps your data on your phone. You can ask its AI about your own spending.
@@ -87,13 +94,6 @@ Web product, medical imaging and LLMs. An AI second opinion on MRI, CT and X-ray
 Web app, voice and AI. Say something for up to a minute. AI models estimate whether the claim holds up, and the app measures how your voice sounds.
 
 - Site: https://dutrst.me
-
-### Unyoke
-
-Open source, Go. GitHub Actions on your own Macs and Linux machines. Every job gets a throwaway VM or container.
-
-- Site: https://unyoke.dev
-- Source: https://github.com/vitalyiegorov/tart-runner-fleet
 
 ### rnw-community
 

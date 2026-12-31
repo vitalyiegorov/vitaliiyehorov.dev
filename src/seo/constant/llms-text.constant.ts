@@ -25,12 +25,12 @@ One session plans the work, agents from different model families build it in par
 
 ## Selected work
 
+- [Unyoke](https://unyoke.dev): GitHub Actions on your own Macs and Linux machines, every job in a throwaway VM or container ([source](https://github.com/vitalyiegorov/tart-runner-fleet))
 - [Budgie](https://www.budgie.at): a money app that works offline and keeps your data on your phone, with an AI you can ask about your own spending ([App Store](https://apps.apple.com/app/id6757147597), [Google Play](https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie), [source](https://github.com/budgie-at/budgie))
 - [Suuudokuuu](https://www.suuudokuuu.com): free sudoku for web, iOS and Android with no ads and hints that explain the technique ([App Store](https://apps.apple.com/app/id6449440933), [Google Play](https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu), [source](https://github.com/vitalyiegorov/suuudokuuu))
 - [Pony Garden](https://ponygarden.games): solve hedge mazes and care for a pony on iPad, Mac and the web. Ages 4 to 7, no ads, no accounts, nothing to buy ([App Store](https://apps.apple.com/app/id6814132709))
 - [JointLens](https://jointlens.ai): an AI second opinion on MRI, CT and X-ray scans of eleven joints
 - [Trust Me](https://dutrst.me): say something for up to a minute, and AI models estimate whether the claim holds up
-- [Unyoke](https://unyoke.dev): GitHub Actions on your own Macs and Linux machines, every job in a throwaway VM or container ([source](https://github.com/vitalyiegorov/tart-runner-fleet))
 - [rnw-community](https://github.com/rnw-community/rnw-community): 23 npm packages for NestJS and React Native. The most used one had 580k downloads in the past month (December 2026)
 - [react-native-linux](https://github.com/react-native-linux/react-native-linux): React Native for desktop Linux, with Fabric, Skia and Vulkan on Wayland. Open source, MIT
 - [Agent tooling](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Avitalyiegorov): 33 pull requests to t3code by December 2026, plus work on simlock, agent-device and simslim
