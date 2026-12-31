@@ -159,6 +159,7 @@
     },
     "ignorePatterns": [
         "public/**",
+        "worlds/**",
         ".next/**",
         ".agents/**",
         ".claude/**",
