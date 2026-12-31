@@ -7,6 +7,7 @@ worlds=${*:-flight globe orchestra railway ship}
 bundle() { bun build "$1" --outfile "$2" --minify --target browser "${@:3}" >/dev/null; }
 
 build() {
+  [[ $1 =~ ^(flight|globe|orchestra|railway|ship)$ ]] || { echo "No world $1" >&2; return 1; }
   local public=$site/public/$1 page=$site/src/world/html/$1.html
   cd "$1"
   case $1 in
