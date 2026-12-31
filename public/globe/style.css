@@ -17,7 +17,7 @@ main{position:relative;--over:0px}
  .hold{visibility:hidden}.hold>*{visibility:visible}}
 .film canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .film img{position:absolute;left:0;width:100%;top:calc(50% - 65vh);height:130vh;top:calc(50% - 65lvh);height:130lvh;object-fit:cover;object-position:50% 50%;display:block}
-.film canvas{opacity:0}.live .film canvas{opacity:1}
+.film canvas{opacity:0}.live .film canvas{opacity:1}.live #still{visibility:hidden;transition:visibility 0s .6s}
 h1,h2,h3,.year,dd{font-family:"Tilt Warp",system-ui,sans-serif;font-weight:400;letter-spacing:-.012em;text-wrap:balance}
 h1{font-size:clamp(46px,13.400vw,60px);line-height:.94;font-variation-settings:"XROT" -10,"YROT" 14}
 h2{font-size:clamp(42px,12vw,56px);line-height:.96;font-variation-settings:"XROT" 8,"YROT" -16}
@@ -34,8 +34,9 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.09em}
 .js .beat{height:calc(var(--way) + 100vh);height:calc(var(--way) + 100svh);margin-bottom:-100vh;margin-bottom:-100svh;scroll-margin-top:calc(var(--way)/-2);pointer-events:none}
 .js .beat.open{height:calc(var(--way)/2 + 100vh);height:calc(var(--way)/2 + 100svh);scroll-margin-top:0}
 .js .beat.contact{margin-bottom:calc(var(--way)/2 - 100vh);margin-bottom:calc(var(--way)/2 - 100svh)}
-.js .beat.swipe{height:calc(3*var(--way) + 100vh);height:calc(3*var(--way) + 100svh)}
+.js .beat.swipe{height:calc(6*var(--way) + 100vh);height:calc(6*var(--way) + 100svh)}
 .js .stop+.stop{top:calc(1.5*var(--way))}.js .stop+.stop+.stop{top:calc(2.5*var(--way))}
+.js .stop+.stop+.stop+.stop{top:calc(3.5*var(--way))}.js .stop+.stop+.stop+.stop+.stop{top:calc(4.5*var(--way))}.js .stop+.stop+.stop+.stop+.stop+.stop{top:calc(5.5*var(--way))}
 .stop{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none}.js .stop{top:calc(var(--way)/2)}.js .open .stop{top:0}
 .js .stop,.js .all{scroll-snap-align:start;scroll-snap-stop:always}
 .js .beat .copy,.js .strip,.js .steps,.js .all,.js .rest{pointer-events:none}.js .open .copy{pointer-events:auto}
@@ -60,7 +61,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.09em}
 .flip .hold{justify-content:flex-end}
 .year{font-size:20px;letter-spacing:0;color:var(--soft)}
 .role{font-weight:650}
-.job .copy{gap:5px}.job h2 a{text-decoration-thickness:.05em;text-underline-offset:.14em}.job .copy p:last-child{margin-top:3px}
+.job .copy{gap:5px}.job h2 a{text-decoration-thickness:.05em;text-underline-offset:.14em}.job h2:has(a){margin-bottom:8px}.job .copy p:last-child{margin-top:3px}
 /* the one sideways chapter: real panels in a native strip, the globe behind them follows it */
 .swipe .hold{padding:0;touch-action:auto}.beat.swipe{touch-action:auto}
 .strip{flex:1;display:flex;overflow-x:auto;overflow-y:clip;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-8px}.strip::-webkit-scrollbar{display:none}
@@ -73,7 +74,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.09em}
 .steps a{display:flex;align-items:center;min-height:52px;padding:0 20px 0 14px;font-weight:650;color:var(--ink);text-underline-offset:.25em;white-space:nowrap}
 .steps p{min-width:62px;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
-.nudge .panel{animation:nudge 1.100s cubic-bezier(.77,0,.175,1)}@keyframes nudge{45%{transform:translateX(-34px)}}
+.nudge .panel{animation:nudge 1.100s cubic-bezier(.77,0,.175,1)}@keyframes nudge{45%{transform:translateX(max(-34px,calc(6px - var(--side))))}}
 /* evening */
 .contact,.all{color:#fff3dc}
 .contact .hold{justify-content:flex-start}.contact .btn.main{background:#ffd88f;color:#132350}
@@ -112,4 +113,12 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stro
 @media (prefers-reduced-motion:reduce){.btn,.tilt,.hands,.steps button{transition:none}.nudge .panel{animation:none}.film canvas{transition:opacity .22s ease}}
 /* without WebGL the opening keeps its picture and the rest is a calm printed page */
 .flat #shake,.flat .hands,.flat #sound,.flat #sound-end,html:not(.js) :is(#sound,#sound-end){display:none}
-.flat .film{position:absolute;left:0;right:0;top:0}.flat .beat:not(.open){height:auto}.flat .beat:not(.open) .hold{position:static;height:auto;padding-block:48px}.flat .contact,.flat .all{color:var(--ink)}.flat .contact .btn.main{background:var(--cobalt);color:#fff8e8}
+.flat .film{position:absolute;left:0;right:0;top:0}:is(.flat,html:not(.js)) .beat:not(.open){height:auto}:is(.flat,html:not(.js)) .beat:not(.open) .hold{position:static;height:auto;padding-block:48px}.flat .contact,.flat .all{color:var(--ink)}.flat .contact .btn.main{background:var(--cobalt);color:#fff8e8}
+/* one picture per project, only for visitors without 3D (a hidden picture is never fetched) */
+.pic{display:none}.flat .pic,html:not(.js) .pic{display:block;width:min(100%,402px);height:auto;border-radius:24px;margin:0 0 20px}
+.nb{white-space:nowrap}.wide{display:none}@media (min-width:700px){.wide{display:inline}}
+/* The 3D is still on its way after half a second: the button that leads there fills from left to right. Swipes count all along. It ends by itself, and with the first live picture. */
+[href="#work"].btn{position:relative;isolation:isolate;overflow:hidden}
+.js [href="#work"].btn::before{content:"";position:absolute;top:0;bottom:0;right:0;width:calc(200% + 28px);z-index:-1;background:linear-gradient(90deg,#4468cc calc(50% - 14px),#0d1a42 calc(50% + 14px));animation:sign 12s .5s cubic-bezier(.1,.7,.2,1),gone .5s 12s forwards;transition:opacity .3s ease}
+.live [href="#work"].btn::before{opacity:0}
+@keyframes sign{96%,100%{transform:translateX(calc(50% + 14px))}}@keyframes gone{to{opacity:0}}

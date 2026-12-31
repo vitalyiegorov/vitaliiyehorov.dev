@@ -30,7 +30,7 @@
 }
 
 html {
-  background-color: #4d6b85; /* Matches alpine zenith behind iOS Safari status bar at scroll 0 */
+  background-color: #89788b; /* The evening zenith of the first scene, behind iOS Safari status bar at scroll 0 */
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: 16px;
@@ -103,7 +103,7 @@ main {
   margin-block: calc(-1 * var(--over));
   width: 100%;
   pointer-events: none;
-  background: linear-gradient(180deg, #4d6b85 0%, #869eb2 44%, #e5be9e 76%, #506c38 100%);
+  background: linear-gradient(180deg, #89788b 0%, #869eb2 44%, #e5be9e 76%, #506c38 100%);
 }
 
 #world picture {
@@ -149,7 +149,7 @@ main {
     position: absolute;
     inset: 0 0 auto;
     height: 72px;
-    background: linear-gradient(#4d6b85, transparent);
+    background: linear-gradient(#89788b, transparent);
     z-index: 4;
     pointer-events: none;
   }
@@ -385,6 +385,19 @@ main {
   color: var(--color-ink-muted);
 }
 
+.credit {
+  margin-top: var(--space-6);
+  max-width: 68ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.credit a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
 .dir-item p {
   margin: var(--space-2) 0 0;
   font-size: 0.9375rem;
@@ -402,10 +415,8 @@ main {
 .dir-links a {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  padding-inline: 0.2rem;
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--color-ink);
@@ -537,7 +548,7 @@ main {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 150ms !important;
+    transition-duration: 0s !important;
   }
   .world-btn:active,
   .chip-link:active,
@@ -566,7 +577,9 @@ main {
 .cap .w{opacity:0;transform:translate(10px,-16px) scale(1.06);transition:opacity .17s ease-in,transform .17s ease-in}
 .cap span.w{display:inline-block}
 .cap p.w{transform:translateY(-16px)}
-.cap.on .w{opacity:1;transform:none;transition:opacity .5s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i)*26ms + .24s)}
+.cap.on:not(.approaching) .w{opacity:1;transform:none;transition:opacity .5s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i)*26ms + .24s)}
+.cap.on.approaching{visibility:hidden;pointer-events:none;transition:none}
+.cap.on.approaching .w{opacity:0;transition:none}
 .cap:not(.on) .w{--i:0}
 .tickets{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
 .tickets+.tickets{margin-top:.45rem}
@@ -605,9 +618,9 @@ main {
   #hint{display:none}
   .poster-img{object-position:70%}
 }
-@media(prefers-reduced-motion:reduce){.cap,.cap .w,.cap.on .w{transition:none;filter:none;transform:none}}
-#hint{transition:opacity .3s}#route.hinted #hint{opacity:0}
-.site-header a{text-shadow:0 1px 3px #101c26,0 0 14px #101c26}
+@media(prefers-reduced-motion:reduce){.cap,.cap .w,.cap.on:not(.approaching) .w{transition:none;filter:none;transform:none}}
+#hint{transition:opacity .3s}#route.hinted #hint{opacity:0;visibility:hidden}
+.site-header a{text-shadow:0 0 2px #101c26,0 1px 4px #101c26,0 0 14px #101c26}
 .ride,.caps{visibility:hidden}.ride>*:not(.caps){visibility:visible}
 /* A wide visible box at the top edge, even an empty one, makes iPhone Safari paint the status bar flat: only the words themselves may be seen there. */
 /* no box of its own: the name stays for VoiceOver when the wide box inside is hidden */
@@ -660,7 +673,60 @@ html.finger-ride{scroll-snap-type:y mandatory}
 /* The phone picture carries no shading of its own: this is the scene's veil, on the frame it is really shown in.
    Both fade as one, so the words never stand on a lighter picture. The desktop picture, chosen by the same query in the html, has its own. */
 #world picture::after{content:"";position:absolute;inset:calc(var(--over) * -1) 0;
-  background:linear-gradient(#1b3047a8,#1b3047a8 calc((var(--over) + 150px)*.3),#1b30478d calc((var(--over) + 150px)*.47),#1b304754 calc((var(--over) + 150px)*.65),#1b30471b calc((var(--over) + 150px)*.82),#1b304700 calc(var(--over) + 150px)),linear-gradient(#0d1c1400 50.6%,#0d1c1420 59%,#0d1c1467 67.4%,#0d1c14ae 75.8%,#0d1c14cf 84.1%)}
+  background:linear-gradient(#1b304754,#1b30474f calc((var(--over) + 252px)*.15),#1b304747 calc((var(--over) + 252px)*.25),#1b30472a calc((var(--over) + 252px)*.5),#1b30470d calc((var(--over) + 252px)*.75),#1b304702 calc((var(--over) + 252px)*.91),#1b304700 calc(var(--over) + 252px)),linear-gradient(#0d1c1400 50.6%,#0d1c1420 59%,#0d1c1467 67.4%,#0d1c14ae 75.8%,#0d1c14cf 84.1%)}
 @media (min-width: 768px), (min-aspect-ratio: 1/1){
   #world picture::after{content:none}
+}
+#project-count{position:absolute;inset:auto 0 0;text-align:center;font-size:.875rem;font-weight:600;text-shadow:0 1px 8px #0c1a12}
+#world:has(#project-still:not([hidden])){background:linear-gradient(#535966,#485049 38%,#19200f 74%)}
+#world:has(#project-still:not([hidden])) picture{opacity:0;transition:none}
+#project-still{position:absolute;z-index:3;left:50%;transform:translateX(-50%);height:auto;mask-image:linear-gradient(transparent,#000 17%,#000 77%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+@media(min-aspect-ratio:1/1){
+  #project-still{top:50%;left:auto;right:0;width:min(100%,160svh);transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 9%,#000 92%,transparent),linear-gradient(90deg,transparent,#000 39%,#000 94%,transparent)}
+}
+.dir-item-top h4 a{color:inherit;text-underline-offset:.2em}
+@media(max-width:350px){#route-dots i{width:5px;height:5px}}
+@media(min-aspect-ratio:1/1){
+  .cap{max-width:min(32rem,43vw)}
+}
+@media(min-aspect-ratio:1/1) and (max-height:560px){
+  .cap{max-width:48vw}
+  .tickets a,.tickets:has(>a:nth-child(4)) a{padding-inline:.42rem}
+}
+
+@media(max-width:540px) and (orientation:portrait){
+  .cap[aria-label="Unyoke"] .big,.cap[aria-label="Trust Me"] .big{font-size:clamp(1.17rem,5.25vw,1.4rem)}
+}
+/* The 3D is still on its way after half a second: the cue says so in its own place. Swipes count all along. It ends by itself, and with the first live picture. */
+:root:not(.flat):has(#world picture:not(.is-hidden)) #hint{animation:hush 12s .5s}
+:root:not(.flat):has(#world picture:not(.is-hidden)) #hint::after{content:"Raising steam";position:absolute;inset:0;color:#fff6e8;text-shadow:0 1px 8px #0c1a12;opacity:0;animation:sign 12s .5s}
+@media(scripting:none){#hint,#hint::after,.rail::after{animation:none!important}}
+@keyframes hush{4%,96%{color:#0000;text-shadow:none}}
+@keyframes sign{4%,96%{opacity:1}}
+
+/* Gold sleepers mark loading on the track. The bell remains a control. */
+:root:not(.flat):has(#world picture:not(.is-hidden)) .rail::after{
+  content:"";position:absolute;inset:auto -.6rem 2px;height:8px;
+  pointer-events:none;border-top:2px solid #ffc049;
+  background:repeating-linear-gradient(90deg,#ffbf48 0 2px,transparent 2px 9px);
+  filter:drop-shadow(0 0 3px #f1920c);
+  mask-image:linear-gradient(90deg,#000 calc(50% - 12px),transparent calc(50% + 12px));
+  mask-size:220% 100%;mask-position:100% 0;
+  animation:lay-track 12s linear .5s;
+}
+@keyframes lay-track{to{mask-position:0 0}}
+@media(prefers-reduced-motion:reduce){
+  :root:not(.flat):has(#world picture:not(.is-hidden)) .rail::after{
+    animation-duration:12s!important;
+    animation-timing-function:steps(12);
+  }
+}
+@media(min-aspect-ratio:1/1){
+  .cap:nth-child(n+7):nth-child(-n+15){isolation:isolate}
+  .cap:nth-child(n+7):nth-child(-n+15)::before{
+    content:"";position:absolute;z-index:-1;pointer-events:none;
+    inset:-4rem -5rem -4rem -7rem;
+    background:linear-gradient(90deg,#06150fba calc(100% - 5rem),transparent);
+    mask-image:linear-gradient(transparent,#000 3.8rem,#000 calc(100% - 3.8rem),transparent);
+  }
 }

@@ -1,6 +1,6 @@
 Third-party software and fonts used on vitaliiyehorov.dev
 
-Knee bones in the ship world's jointlens.glb: BodyParts3D (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), © The Database Center for Life Science, licensed under CC Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/); bent, cut, thinned and repainted. The joint is an illustration.
+Knee bones in the JointLens models of all five worlds: BodyParts3D (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), © The Database Center for Life Science, licensed under CC Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/); bent, cut, thinned and repainted. The joint is an illustration.
 
 three.js: Copyright 2010-2026 three.js authors (MIT)
 meshoptimizer: Copyright (c) 2016-2026 Arseny Kapoulkine (MIT)

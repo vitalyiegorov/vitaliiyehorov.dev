@@ -2,6 +2,11 @@ import type { Project } from '@/site/type/project.type';
 
 export const projects: readonly Project[] = [
     {
+        name: 'Unyoke',
+        about: 'GitHub Actions on your own machines',
+        links: { Site: 'https://unyoke.dev', Source: 'https://github.com/vitalyiegorov/tart-runner-fleet' }
+    },
+    {
         name: 'Budgie',
         about: 'Money app that works offline',
         links: {
@@ -28,11 +33,6 @@ export const projects: readonly Project[] = [
     },
     { name: 'JointLens', about: 'AI second opinion on joint scans', links: { Site: 'https://jointlens.ai' } },
     { name: 'Trust Me', about: 'AI checks a claim you say aloud', links: { Site: 'https://dutrst.me' } },
-    {
-        name: 'Unyoke',
-        about: 'GitHub Actions on your own machines',
-        links: { Site: 'https://unyoke.dev', Source: 'https://github.com/vitalyiegorov/tart-runner-fleet' }
-    },
     {
         name: 'rnw-community',
         about: 'npm packages for NestJS and React Native',

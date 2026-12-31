@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#4d6b85">
+  <meta name="theme-color" content="#89788b">
   <title>Vitalii Yehorov | Engineering Manager and Product Builder</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C82B20'/%3E%3Cpath d='M8 20h16l-2-8H10z' fill='%23FAF6F0'/%3E%3Ccircle cx='12' cy='23' r='2.5' fill='%23CEA047'/%3E%3Ccircle cx='20' cy='23' r='2.5' fill='%23CEA047'/%3E%3C/svg%3E">
   <meta name="description" content="Vitalii Yehorov: Engineering Manager at ToolSense, ex-founder, ex-CTO, leading engineers and a fleet of AI coding agents that ship to production.">
   <link rel="preload" href="./fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./tokens.css">
-  <link rel="stylesheet" href="./styles.css?v=283eb627">
-  <script>{const E=window.early={};E.pictures=["./assets/valley.webp?v=283eb627","./assets/alpenglow.webp?v=283eb627"].map(f=>{const i=new Image();i.crossOrigin='anonymous';i.fetchPriority='low';i.src=f;return i});for(const f of ["./assets/train.glb?v=283eb627","./assets/sudoku.glb?v=283eb627","./assets/budgie.glb?v=283eb627","./assets/pony.glb?v=283eb627"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}</script>
+  <link rel="stylesheet" href="./styles.css?v=7dddcdcf">
+  <script>{const E=window.early={};E.pictures=["./assets/valley.webp?v=7dddcdcf","./assets/alpenglow.webp?v=7dddcdcf"].map(f=>{const i=new Image();i.crossOrigin='anonymous';i.fetchPriority='low';i.src=f;return i});for(const f of ["./assets/train.glb?v=7dddcdcf","./assets/sudoku.glb?v=7dddcdcf","./assets/budgie.glb?v=7dddcdcf","./assets/pony.glb?v=7dddcdcf"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,17 +24,18 @@
     <div id="stage" aria-hidden="true">
       <div id="world">
         <picture>
-          <source media="(min-aspect-ratio: 1/1) and (max-height: 560px)" srcset="./assets/poster-side.webp?v=283eb627" type="image/webp">
-          <source media="(min-width: 768px), (min-aspect-ratio: 1/1)" srcset="./assets/poster-desktop.webp?v=283eb627" type="image/webp">
+          <source media="(min-aspect-ratio: 1/1) and (max-height: 560px)" srcset="./assets/poster-side.webp?v=7dddcdcf" type="image/webp">
+          <source media="(min-width: 768px), (min-aspect-ratio: 1/1)" srcset="./assets/poster-desktop.webp?v=7dddcdcf" type="image/webp">
           <img
             id="poster-img"
             class="poster-img"
-            src="./assets/poster-phone.webp?v=283eb627"
+            src="./assets/poster-phone.webp?v=7dddcdcf"
             alt=""
             decoding="async"
             fetchpriority="high"
           >
         </picture>
+        <img id="project-still" hidden alt="">
         <canvas id="scene-canvas"></canvas>
       </div>
     </div>
@@ -43,7 +44,7 @@
       <div class="ride">
         <header class="site-header">
           <a class="brand-mark" href="#top" data-go="0" aria-label="Vitalii Yehorov, back to the start">VY</a>
-          <nav aria-label="Primary navigation"><div class="top-nav"><a href="#career" data-go="1">Career</a><a href="#work" data-go="6">Work</a><a href="#directory" data-all-projects>All projects</a><a href="#contact" data-go="13">Contact</a></div></nav>
+          <nav aria-label="Primary navigation"><div class="top-nav"><a href="#career" data-go="1">Career</a><a href="#work" data-go="6">Work</a><a href="#directory" data-all-projects>All projects</a><a href="#contact" data-go="16">Contact</a></div></nav>
         </header>
         <canvas id="board" aria-hidden="true"></canvas>
         <div class="caps">
@@ -62,13 +63,16 @@
     </button>
   </div></article>
 <article class="cap" aria-label="SamsonOS, 2010 to 2017"><h2>Founder and CEO</h2><p>Kyiv. 20+ engineers and 40+ projects for startups.</p></article>
-<article class="cap" aria-label="Omnivalor, 2017 to 2019"><h2>CTO</h2><p>Kyiv and Stockholm. Two teams, one e-commerce platform.</p></article>
+<article class="cap" aria-label="Omnivalor, 2017 to 2019"><h2>CTO</h2><p>Kyiv and Stockholm. Two teams, one <span style="white-space:nowrap">e-commerce</span> platform.</p></article>
 <article class="cap" aria-label="Clearmove, 2019 to 2021"><h2>VP of Engineering</h2><p>Kyiv and London. R&amp;D from zero to 20+ engineers.</p></article>
 <article class="cap" aria-label="OnTheWay, 2021 to 2023"><h2>CTO</h2><p>Nürnberg. A logistics marketplace, from first version to production.</p></article>
 <article class="cap" aria-label="ToolSense, 2023 to now"><h2>Engineering Manager</h2><p>Vienna. Product engineering for a B2B asset operations platform.</p></article>
+<article class="cap" aria-label="Unyoke"><p class="big">GitHub Actions on your own Macs and Linux machines. Every job gets a throwaway VM or container.</p><div class="tickets"><a target="_blank" rel="noopener noreferrer" href="https://unyoke.dev">Site</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/vitalyiegorov/tart-runner-fleet">Source</a></div></article>
 <article class="cap" aria-label="Budgie"><p class="big">Track your money offline. Ask its AI where it went.</p><div class="tickets"><a href="https://apps.apple.com/app/id6757147597" target="_blank" rel="noopener noreferrer">App Store</a><a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie" target="_blank" rel="noopener noreferrer">Google Play</a><a href="https://www.budgie.at" target="_blank" rel="noopener noreferrer">budgie.at</a><a href="https://github.com/budgie-at/budgie" target="_blank" rel="noopener noreferrer">GitHub</a></div></article>
 <article class="cap" aria-label="Suuudokuuu"><p class="big">Free sudoku without ads. Every hint teaches you the next move.</p><div class="tickets"><a href="https://www.suuudokuuu.com" target="_blank" rel="noopener noreferrer">Play</a><a href="https://apps.apple.com/app/id6449440933" target="_blank" rel="noopener noreferrer">App Store</a><a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu" target="_blank" rel="noopener noreferrer">Google Play</a><a href="https://github.com/vitalyiegorov/suuudokuuu" target="_blank" rel="noopener noreferrer">GitHub</a></div></article>
 <article class="cap" aria-label="Pony Garden"><p class="big">Solve hedge mazes, then feed, brush and dress your pony.</p><div class="tickets"><a href="https://ponygarden.games" target="_blank" rel="noopener noreferrer">Play</a><a href="https://apps.apple.com/app/id6814132709" target="_blank" rel="noopener noreferrer">App Store</a></div></article>
+<article class="cap" aria-label="JointLens"><p class="big">An AI second opinion on MRI, CT and <span style="white-space:nowrap">X-ray</span> scans of eleven joints.</p><div class="tickets"><a target="_blank" rel="noopener noreferrer" href="https://jointlens.ai">Site</a></div></article>
+<article class="cap" aria-label="Trust Me"><p class="big">Say something for up to a minute. AI models estimate whether the claim holds up.</p><div class="tickets"><a target="_blank" rel="noopener noreferrer" href="https://dutrst.me">Site</a></div></article>
 <article class="cap" aria-label="Plan once"><p class="big">One session reads the code and splits the plan into narrow briefs.</p></article>
 <article class="cap" aria-label="Fan out"><p class="big">Claude, GPT, Gemini and DeepSeek agents build the parts in parallel.</p></article>
 <article class="cap" aria-label="Judge hard"><p class="big">One reviewer per model family reads the change. I own the merge.</p></article>
@@ -80,10 +84,10 @@
           <div class="rail"><div id="route-dots"></div><div id="route-train"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path fill="#c82b20" d="M2 7h11v9H2zM13 9h15a4 4 0 0 1 4 4v3H13z"/><path fill="#f4c25b" d="M1 4h13v3H1zM24 3h5l-1 6h-3z"/><g fill="#fff6e8"><circle cx="7" cy="18" r="3"/><circle cx="17" cy="18" r="3"/><circle cx="26" cy="18" r="3"/></g></svg></div></div>
           <button id="route-next" type="button" aria-label="Next stop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <span id="route-count" class="sr" aria-live="polite"></span>
-          <p id="hint">Swipe or scroll to drive the train</p>
+          <span id="project-count"></span><p id="hint">Swipe or scroll to drive the train</p>
         </div>
       </div>
-      <div class="leg" id=top style="height:95lvh"></div><div class="leg" id=career style="height:70lvh"></div><div class="leg" style="height:70lvh"></div><div class="leg" style="height:70lvh"></div><div class="leg" style="height:70lvh"></div><div class="leg" style="height:95lvh"></div><div class="leg" id=work style="height:100lvh"></div><div class="leg" style="height:100lvh"></div><div class="leg" style="height:100lvh"></div><div class="leg" id=method style="height:70lvh"></div><div class="leg" style="height:70lvh"></div><div class="leg" style="height:70lvh"></div><div class="leg" style="height:80lvh"></div><div class="leg" id=contact style="height:calc(200lvh - 100svh + 60px)"></div>
+      <div class="leg" id=top style="height:95lvh"></div><div class="leg" id=career style="height:70lvh"></div><div class="leg" style="height:70lvh"></div><div class="leg" style="height:70lvh"></div><div class="leg" style="height:70lvh"></div><div class="leg" style="height:95lvh"></div><div class="leg" id=work style="height:100lvh"></div><div class="leg" id=project-2 style="height:100lvh"></div><div class="leg" id=project-3 style="height:100lvh"></div><div class="leg" id=project-4 style="height:100lvh"></div><div class="leg" id=project-5 style="height:100lvh"></div><div class="leg" id=project-6 style="height:100lvh"></div><div class="leg" id=method style="height:70lvh"></div><div class="leg" style="height:70lvh"></div><div class="leg" style="height:70lvh"></div><div class="leg" style="height:80lvh"></div><div class="leg" id=contact style="height:calc(200lvh - 100svh + 60px)"></div>
     </div>
 
     <!-- CHAPTER 5: Quiet Complete Index (Every Remaining Project, Fact & Link) -->
@@ -96,42 +100,66 @@
 
         <div class="dir-grid">
           <div class="dir-group">
-            <h3>More products and open source</h3>
+            <h3>Stops along the line</h3>
             <div class="dir-cards">
               <article class="dir-item">
                 <div class="dir-item-top">
-                  <h4>JointLens</h4>
-                  <span class="dir-tag">Medical imaging and LLMs</span>
+                  <h4><a href="#work" data-go="6">Unyoke</a></h4>
+                  <span class="dir-tag">1 of 6</span>
                 </div>
-                <p>Web product. An AI second opinion on MRI, CT and X-ray scans of eleven joints. Several models read the scan and agree on one report.</p>
-                <div class="dir-links">
-                  <a href="https://jointlens.ai" target="_blank" rel="noopener noreferrer">jointlens.ai</a>
-                </div>
+                <p>Open source, Go. GitHub Actions on your own Macs and Linux machines. Every job gets a throwaway VM or container.</p>
+                <div class="dir-links"><a target="_blank" rel="noopener noreferrer" href="https://unyoke.dev">Site</a> <a target="_blank" rel="noopener noreferrer" href="https://github.com/vitalyiegorov/tart-runner-fleet">Source</a></div>
               </article>
 
               <article class="dir-item">
                 <div class="dir-item-top">
-                  <h4>Trust Me</h4>
-                  <span class="dir-tag">Voice and AI</span>
+                  <h4><a href="#project-2" data-go="7">Budgie</a></h4>
+                  <span class="dir-tag">2 of 6</span>
                 </div>
-                <p>Web app. Say something for up to a minute. AI models estimate whether the claim holds up, and the app measures how your voice sounds.</p>
-                <div class="dir-links">
-                  <a href="https://dutrst.me" target="_blank" rel="noopener noreferrer">dutrst.me</a>
-                </div>
+                <p>iOS and Android app, source available. A money app that works offline and keeps your data on your phone. You can ask its AI about your own spending.</p>
+                <div class="dir-links"><a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/id6757147597">App Store</a> <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie">Google Play</a> <a target="_blank" rel="noopener noreferrer" href="https://www.budgie.at">Site</a> <a target="_blank" rel="noopener noreferrer" href="https://github.com/budgie-at/budgie">Source</a></div>
               </article>
 
               <article class="dir-item">
                 <div class="dir-item-top">
-                  <h4>Unyoke</h4>
-                  <span class="dir-tag">Open source, Go</span>
+                  <h4><a href="#project-3" data-go="8">Suuudokuuu</a></h4>
+                  <span class="dir-tag">3 of 6</span>
                 </div>
-                <p>GitHub Actions on your own Macs and Linux machines. Every job gets a throwaway VM or container.</p>
-                <div class="dir-links">
-                  <a href="https://unyoke.dev" target="_blank" rel="noopener noreferrer">unyoke.dev</a>
-                  <a href="https://github.com/vitalyiegorov/tart-runner-fleet" target="_blank" rel="noopener noreferrer">GitHub source</a>
-                </div>
+                <p>Web, iOS and Android game, source available. Free sudoku with no ads. Its hints explain the technique, so you learn the next move instead of copying it.</p>
+                <div class="dir-links"><a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/id6449440933">App Store</a> <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu">Google Play</a> <a target="_blank" rel="noopener noreferrer" href="https://www.suuudokuuu.com">Site</a> <a target="_blank" rel="noopener noreferrer" href="https://github.com/vitalyiegorov/suuudokuuu">Source</a></div>
               </article>
 
+              <article class="dir-item">
+                <div class="dir-item-top">
+                  <h4><a href="#project-4" data-go="9">Pony Garden</a></h4>
+                  <span class="dir-tag">4 of 6</span>
+                </div>
+                <p>iPad, Mac and web game for ages 4 to 7. Solve hedge mazes, then feed, brush and dress a pony. No ads, no accounts, nothing to buy.</p>
+                <div class="dir-links"><a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/id6814132709">App Store</a> <a target="_blank" rel="noopener noreferrer" href="https://ponygarden.games">Site</a></div>
+              </article>
+
+              <article class="dir-item">
+                <div class="dir-item-top">
+                  <h4><a href="#project-5" data-go="10">JointLens</a></h4>
+                  <span class="dir-tag">5 of 6</span>
+                </div>
+                <p>Web product, medical imaging and LLMs. An AI second opinion on MRI, CT and <span style="white-space:nowrap">X-ray</span> scans of eleven joints. Several models read the scan and agree on one report.</p>
+                <div class="dir-links"><a target="_blank" rel="noopener noreferrer" href="https://jointlens.ai">Site</a></div>
+              </article>
+
+              <article class="dir-item">
+                <div class="dir-item-top">
+                  <h4><a href="#project-6" data-go="11">Trust Me</a></h4>
+                  <span class="dir-tag">6 of 6</span>
+                </div>
+                <p>Web app, voice and AI. Say something for up to a minute. AI models estimate whether the claim holds up, and the app measures how your voice sounds.</p>
+                <div class="dir-links"><a target="_blank" rel="noopener noreferrer" href="https://dutrst.me">Site</a></div>
+              </article>
+            </div>
+          </div>
+          <div class="dir-group">
+            <h3>More products and open source</h3>
+            <div class="dir-cards">
               <article class="dir-item">
                 <div class="dir-item-top">
                   <h4>rnw-community</h4>
@@ -172,51 +200,7 @@
           </div>
 
           <!-- Featured strip stops repeated plainly so vertical-only readers never miss a link -->
-          <div class="dir-group"><h3>Career</h3><div class="dir-cards"><article class="dir-item"><div class="dir-item-top"><h4>Engineering Manager, ToolSense</h4><span class="dir-tag">2023 to now</span></div><p>Vienna. Product engineering for a B2B asset operations platform.</p></article><article class="dir-item"><div class="dir-item-top"><h4>CTO, OnTheWay</h4><span class="dir-tag">2021 to 2023</span></div><p>Nürnberg. A logistics marketplace from MVP to production.</p></article><article class="dir-item"><div class="dir-item-top"><h4>VP of Engineering, Clearmove</h4><span class="dir-tag">2019 to 2021</span></div><p>Kyiv and London. Built R&amp;D from zero to 20+ engineers.</p></article><article class="dir-item"><div class="dir-item-top"><h4>CTO, Omnivalor</h4><span class="dir-tag">2017 to 2019</span></div><p>Kyiv and Stockholm. Two teams, one e-commerce SaaS.</p></article><article class="dir-item"><div class="dir-item-top"><h4>Founder and CEO, SamsonOS</h4><span class="dir-tag">2010 to 2017</span></div><p>Kyiv. 40+ projects for startups, with 20+ engineers.</p></article></div></div>
-<div class="dir-group">
-            <h3>Featured stops along the line</h3>
-            <div class="dir-cards">
-              <article class="dir-item">
-                <div class="dir-item-top">
-                  <h4>Budgie</h4>
-                  <span class="dir-tag">iOS and Android, source available</span>
-                </div>
-                <p>A money app that works offline and keeps your data on your phone. You can ask its AI about your own spending.</p>
-                <div class="dir-links">
-                  <a href="https://apps.apple.com/app/id6757147597" target="_blank" rel="noopener noreferrer">App Store</a>
-                  <a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.budgie" target="_blank" rel="noopener noreferrer">Google Play</a>
-                  <a href="https://www.budgie.at" target="_blank" rel="noopener noreferrer">budgie.at</a>
-                  <a href="https://github.com/budgie-at/budgie" target="_blank" rel="noopener noreferrer">GitHub</a>
-                </div>
-              </article>
-
-              <article class="dir-item">
-                <div class="dir-item-top">
-                  <h4>Suuudokuuu</h4>
-                  <span class="dir-tag">Web, iOS and Android, source available</span>
-                </div>
-                <p>Free sudoku with no ads. Its hints explain the technique, so you learn the next move instead of copying it.</p>
-                <div class="dir-links">
-                  <a href="https://apps.apple.com/app/id6449440933" target="_blank" rel="noopener noreferrer">App Store</a>
-                  <a href="https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu" target="_blank" rel="noopener noreferrer">Google Play</a>
-                  <a href="https://www.suuudokuuu.com" target="_blank" rel="noopener noreferrer">suuudokuuu.com</a>
-                  <a href="https://github.com/vitalyiegorov/suuudokuuu" target="_blank" rel="noopener noreferrer">GitHub</a>
-                </div>
-              </article>
-
-              <article class="dir-item">
-                <div class="dir-item-top">
-                  <h4>Pony Garden</h4>
-                  <span class="dir-tag">iPad, Mac and web, ages 4 to 7</span>
-                </div>
-                <p>Solve hedge mazes, then feed, brush and dress a pony. No ads, no accounts, nothing to buy.</p>
-                <div class="dir-links">
-                  <a href="https://apps.apple.com/app/id6814132709" target="_blank" rel="noopener noreferrer">App Store</a>
-                  <a href="https://ponygarden.games" target="_blank" rel="noopener noreferrer">ponygarden.games</a>
-                </div>
-              </article>
-            </div>
-          </div>
+          <div class="dir-group"><h3>Career</h3><div class="dir-cards"><article class="dir-item"><div class="dir-item-top"><h4>Engineering Manager, ToolSense</h4><span class="dir-tag">2023 to now</span></div><p>Vienna. Product engineering for a B2B asset operations platform.</p></article><article class="dir-item"><div class="dir-item-top"><h4>CTO, OnTheWay</h4><span class="dir-tag">2021 to 2023</span></div><p>Nürnberg. A logistics marketplace from MVP to production.</p></article><article class="dir-item"><div class="dir-item-top"><h4>VP of Engineering, Clearmove</h4><span class="dir-tag">2019 to 2021</span></div><p>Kyiv and London. Built R&amp;D from zero to 20+ engineers.</p></article><article class="dir-item"><div class="dir-item-top"><h4>CTO, Omnivalor</h4><span class="dir-tag">2017 to 2019</span></div><p>Kyiv and Stockholm. Two teams, one <span style="white-space:nowrap">e-commerce</span> SaaS.</p></article><article class="dir-item"><div class="dir-item-top"><h4>Founder and CEO, SamsonOS</h4><span class="dir-tag">2010 to 2017</span></div><p>Kyiv. 40+ projects for startups, with 20+ engineers.</p></article></div></div>
         </div>
 
         <div class="dir-facts">
@@ -238,6 +222,7 @@
           </div>
         </div>
 
+        <p class="credit">Knee bones: <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>; bent, cut, smoothed and repainted. The joint is an illustration.</p>
         <footer class="site-footer">
           <span>Vitalii Yehorov. Based in Vienna. Languages: English, Ukrainian.</span>
           <a href="#top">Back to start of line</a>
@@ -246,6 +231,6 @@
     </section>
   </main>
 
-  <script type="module" src="./app.js?v=283eb627"></script>
+  <script type="module" src="./app.js?v=7dddcdcf"></script>
 </body>
 </html>
