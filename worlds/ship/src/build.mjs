@@ -11,7 +11,7 @@ const links=s=>[...s.matchAll(/^- (.+?): (https:.+)$/gm)].map(([,label,url])=>`<
 const projects=facts.split('## Selected work')[1].split('## Contact')[0].split('### ').slice(1).map(s=>{const [title,desc]=s.split('\n\n');return {title:title.trim(),desc,links:links(s)}})
 const contacts=links(facts.split('## Contact')[1]),mail='<a class="mail" href="mailto:vitalyiegorov@gmail.com">vitalyiegorov@gmail.com</a>'
 const own=name=>{const p=projects.find(p=>p.title.startsWith(name));if(!p)throw Error('No project '+name);return p.links}
-const last=stops.length-1,career=stops.findIndex(s=>s.when),leg=i=>Math.round(i*68)/100,guard=read('src/template.html').split('<script>')[1].split('</script>')[0]
+const last=stops.length-1,career=stops.findIndex(s=>s.when),leg=i=>Math.round(i*68)/100,guard=read('src/start.js')
 const words=(s,i)=>{const h=i?'h2':'h1';return `<${h}>${s.title}</${h}>`+(s.when?`<p class="when">${s.role}<span>${s.when}</span></p>`:'')+`<p>${s.text}</p>`+(s.more?`<p>${s.more}</p>`:'')+(i?'':'<!-- ukraine badge -->')+(s.project?`<div class="links">${own(s.project)}</div>`:'')+(s.contact?`<div class="links">${mail}${contacts}</div>`:'')}
 const icon=(d,w=2)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`
 const arrow=icon('<path d="M4 12h16m-6-6 6 6-6 6"/>',2.2),still=(k)=>stops.map((_,i)=>`[data-scene="${i}"]{--still:url(${k}${i}.webp?v=${V})}`).join('')

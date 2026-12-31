@@ -10,7 +10,7 @@ const about=(p,q,s=1,off=[0,0,0])=>M.mul(M.trs(V.add(p,off),q,s),M.trs(V.mul(p,-
 // the road of the career world, the same spiral the model was built on (web axes: y up)
 export const road=(t,off=0)=>{const r=.705+(.120-.705)*t+off,a=-Math.PI/2+Math.PI*3.5*t;return[r*Math.cos(a),-.375+.60*Math.pow(Math.max(t,0),.95),-r*Math.sin(a)]};
 export const STOPS=[.045,.285,.525,.765,1];
-// at a stop the road is wider (bay in model/road.py) and the lorry pulls over to its outer lane, clear of everything that stands there
+// at a stop the road is wider and the lorry pulls over to its outer lane, clear of everything that stands there
 export const lane=t=>.0365*Math.max(...STOPS.slice(0,4).map(s=>1/(1+(Math.abs(t-s)*(.705-.585*t)*11/.17)**4)));
 export const drive=t=>road(t,lane(t));
 // metres driven, so the wheels turn exactly as far as the road went by

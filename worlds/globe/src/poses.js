@@ -1,5 +1,5 @@
 import{pose,road,STOPS}from'./story.js';
-// where the snowman turns up at each stop: x y z in the little world and his height. Free, visible places, found with work/place.mjs: clear of the lane and of both rings of boats.
+// where the snowman turns up at each stop: x y z in the little world and his height. Free, visible places: clear of the lane and of both rings of boats.
 // flip: in the room, because the globe stands on its head
 export const GUEST={open:[.056,-.401,.826,.16],plan:[-.0605,.2835,-.0475,.054],fan:[.112,-.399,.28,.16],judge:[.644,-.400,.476,.10],flip:[.20,-.72,.10,.26],unyoke:[-.308,-.404,.728,.13],jointlens:[.406,-.007,-.609,.11],trustme:[-.518,-.434,.63,.14],budgie:[-.308,-.273,.028,.17],sudoku:[.021,-.374,-.742,.15],pony:[-.042,-.398,-.42,.16],job0:[.546,-.381,.616,.10],job1:[-.005,-.0785,-.495,.10],job2:[-.266,-.06,.238,.10],job3:[-.21,.212,-.042,.10],job4:[-.21,.205,-.07,.10],contact:[.056,-.401,.826,.16]};
 const pi=Math.PI;

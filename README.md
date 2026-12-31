@@ -27,7 +27,7 @@ bun run dev
 After a change in `worlds/`:
 
 ```bash
-cd worlds && bun install && (cd globe && bun install)
+cd worlds && bun install
 bash build.sh ship   # or flight, globe, orchestra, railway; no name builds all five
 ```
 

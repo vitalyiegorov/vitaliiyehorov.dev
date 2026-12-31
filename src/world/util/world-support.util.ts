@@ -9,9 +9,9 @@ const style = `<style>
 .ua-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 a.ua-badge { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 0.5em; width: max-content; min-width: 0; min-height: 0; margin: 0.6rem 0 0; padding: 0.45em 0.8em; border: 1px solid color-mix(in srgb, currentColor 32%, transparent); border-radius: 2em; background: color-mix(in srgb, currentColor 9%, transparent); color: inherit; font-size: 0.9375rem; font-weight: 600; line-height: 1.2; letter-spacing: normal; text-decoration: none; text-shadow: inherit; white-space: nowrap; }
 a.ua-badge::after { content: ""; position: absolute; inset: -0.5rem 0; }
-.ua-support { position: relative; padding: 2.5rem 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.ua-support { pointer-events: inherit; container-type: inline-size; position: relative; padding: 2.5rem 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .ua-support .ua-flag { display: block; font-size: 1.75rem; }
-#ukraine h2 { margin: 1rem 0 0.5rem; font-size: clamp(1.6rem, 6.6vw, 2.75rem); font-weight: 700; line-height: 1.1; text-transform: none; text-wrap: balance; }
+#ukraine h2 { margin: 1rem 0 0.5rem; font-size: clamp(1.2rem, 7.2cqi, 2.75rem); font-weight: 700; line-height: 1.1; text-transform: none; text-wrap: balance; }
 .ua-support p { max-width: 34rem; margin: 0; }
 .ua-support a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .ua-support a.ua-donate { min-height: 3rem; margin: 1.25rem 0 1.5rem; padding: 0 1.25rem; border: 2px solid currentColor; border-radius: 1.5rem; color: inherit; font-weight: 700; text-decoration: none; }

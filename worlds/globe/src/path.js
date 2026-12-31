@@ -1,5 +1,5 @@
 // The whole ride as one pure function: where on the way (0 = first stop, 1 = second ...) -> camera, world, weather, lorry.
-// Kept apart from the page, so work/touch.mjs can walk it and look for things that run into each other.
+// Kept apart from the page, so a check can walk it and look for things that run into each other.
 import{blend,ss,sat,mix,road,STOPS}from'./story.js';
 // every project: one place on the way down, one panel of the strip
 export const PRO=['unyoke','budgie','sudoku','pony','jointlens','trustme'],LASTP=PRO.length-1,WAY=['open','plan','fan','judge','flip',...PRO,'job0','job1','job2','job3','job4','contact','all'];

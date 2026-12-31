@@ -1,5 +1,5 @@
 // The short motions of three little worlds: what the product does, told once in under three seconds, then rest.
-// Pure functions of the seconds since it began, so the page, the still pictures and work/touch.mjs all see the same thing.
+// Pure functions of the seconds since it began, so the page and the still pictures all see the same thing.
 import{M,Q,V}from'./gl.js';
 const sat=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=t=>{t=sat(t);return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t,back=t=>{t=sat(t)-1;return 1+2.2*t*t*t+1.2*t*t};
 export const LONG={unyoke:2.9,jointlens:2.5,trustme:2.4};
@@ -41,6 +41,6 @@ export function jointlens(s,A,H,time){const{k}=A,t=A.t*1.2,L=LAYERS,o=(ss(t/.90)
 export function trustme(s,A,H,time){const{t}=A,lift=ss(t/.45)-ss((t-.95)/.50),wob=t>1.30?.050*Math.exp(-3.0*(t-1.30))*Math.sin(7.6*(t-1.30)):0,sh=Math.min(1,H.rk);
  s.parts=(set,pv,ab)=>{const g=pv.geo,d=g.dir,l=Math.hypot(d[0],d[2]),bow=[d[2]/l,0,-d[0]/l];
   const nod=.045*(ss((t-.05)/.5)-ss((t-.95)/.8))+.012*Math.sin(t*9)*ss((t-.10)/.2)*(1-ss((t-.90)/.2))+.022*sh*Math.sin(H.sp*.55);set(1,ab(pv[1],Q.mul(Q.axis(bow,nod),Q.axis([0,0,1],-.018*H.s[0]))));
-  // where it may go: well inside the way that is free (work/touch.mjs measures it)
+  // where it may go: well inside the way that is free
   const P=ab(pv[2],Q.axis([0,0,-1],sat(-g.rest*.50*lift+wob+.045*sh*Math.sin(H.sp*.62)+.0035*Math.sin(time*.8)*(t>2?1:0),-g.rest*.62,.075)));set(2,P);set(3,P);set(4,P)};return s}
 export const ACTS={unyoke,jointlens,trustme};
