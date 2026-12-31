@@ -689,6 +689,10 @@ html.finger-ride{scroll-snap-type:y mandatory}
 @media(min-aspect-ratio:1/1){
   .cap{max-width:min(32rem,43vw)}
 }
+@media(min-aspect-ratio:1/1) and (max-height:560px){
+  .cap{max-width:48vw}
+  .tickets a,.tickets:has(>a:nth-child(4)) a{padding-inline:.42rem}
+}
 
 @media(max-width:540px) and (orientation:portrait){
   .cap[aria-label="Unyoke"] .big,.cap[aria-label="Trust Me"] .big{font-size:clamp(1.17rem,5.25vw,1.4rem)}

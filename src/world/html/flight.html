@@ -195,7 +195,7 @@ details[open]>summary::before{transform:translateY(-.1em) rotate(135deg)}
  .action,#tilt{font-size:1rem;padding-inline:.83rem;gap:.45rem}
  #pause{margin-right:0}
  #world:before{height:calc(var(--over) + 5.25rem)}
- #world:after{width:111%}
+ #world:after{background-size:111% 100%;background-repeat:no-repeat}
  main:has(#home.here) #world:after{opacity:.68}
  #home p{max-width:min(42.5vw,var(--column));text-wrap:balance}
 }
@@ -239,8 +239,8 @@ header{position:absolute}
 #journey .leg:not(#home){height:0}
 .skip,header a:not(.mark,[href="#log"]),.bottom{display:none}
 </style></noscript>
-<script defer src="./flight.js?v=4a30e429"></script>
-<script>{const E=window.early={};E.pictures=["./paint.webp?v=4a30e429","./clouds.webp?v=4a30e429","./crown.webp?v=4a30e429"].map(f=>{const i=new Image();i.crossOrigin='anonymous';i.fetchPriority='low';i.src=f;return i});for(const f of ["./budgie.glb.gz?v=4a30e429","./sudoku-far.glb.gz?v=4a30e429","./pony-far.glb.gz?v=4a30e429","./post.webp?v=4a30e429"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}</script>
+<script defer src="./flight.js?v=400c94f0"></script>
+<script>{const E=window.early={};E.pictures=["./paint.webp?v=400c94f0","./clouds.webp?v=400c94f0","./crown.webp?v=400c94f0"].map(f=>{const i=new Image();i.crossOrigin='anonymous';i.fetchPriority='low';i.src=f;return i});for(const f of ["./budgie.glb.gz?v=400c94f0","./sudoku-far.glb.gz?v=400c94f0","./pony-far.glb.gz?v=400c94f0","./post.webp?v=400c94f0"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}</script>
 </head>
 <body>
 <a href="#work" class="skip">Skip to selected work</a><header><nav aria-label="Flight">
@@ -254,7 +254,7 @@ header{position:absolute}
 </nav></header>
 <main>
 <div id="stage"><div id="world" aria-hidden="true">
-<picture><source media="(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:19/10)" srcset="./side-long.webp?v=4a30e429"><source media="(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:108/100)" srcset="./side.webp?v=4a30e429"><source media="(min-aspect-ratio:108/100)" srcset="./wide.webp?v=4a30e429"><source media="(min-width:620px)" srcset="./tablet.webp?v=4a30e429"><source media="(max-aspect-ratio:1/2)" srcset="./tall.webp?v=4a30e429"><img src="./cover.webp?v=4a30e429" fetchpriority="high" alt=""></picture>
+<picture><source media="(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:19/10)" srcset="./side-long.webp?v=400c94f0"><source media="(max-width:1000px) and (max-height:520px) and (min-aspect-ratio:108/100)" srcset="./side.webp?v=400c94f0"><source media="(min-aspect-ratio:108/100)" srcset="./wide.webp?v=400c94f0"><source media="(min-width:620px)" srcset="./tablet.webp?v=400c94f0"><source media="(max-aspect-ratio:1/2)" srcset="./tall.webp?v=400c94f0"><img src="./cover.webp?v=400c94f0" fetchpriority="high" alt=""></picture>
 <canvas></canvas>
 </div></div>
 <div class="shade"></div>
