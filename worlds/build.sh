@@ -23,7 +23,7 @@ build() {
 # One version for all files of a world, made from what is in them: browsers may keep the files for good.
 stamp() {
   local end='(["'"'"'`)])' version
-  version=$(cd "$1" && find . -type f | LC_ALL=C sort | while read -r file; do
+  version=$(cd "$1" && find . -type f ! -name .DS_Store | LC_ALL=C sort | while read -r file; do
     echo "$file"
     case $file in (*.js) sed -E "s/\?v=[0-9a-z]+$end/?v=\1/g" "$file";; (*) cat "$file";; esac
   done | cat - <(sed -E "s/\?v=[0-9a-z]+$end/?v=\1/g" "$2") | shasum -a 256 | cut -c1-8)

@@ -2,9 +2,6 @@
     "name": "worlds",
     "private": true,
     "type": "module",
-    "scripts": {
-        "build": "bash build.sh"
-    },
     "dependencies": {
         "meshoptimizer": "1.3.0",
         "sharp": "0.35.6",
