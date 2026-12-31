@@ -24,6 +24,8 @@ Personal landing page of Vitalii Yehorov. One Next.js 16 app at the repo root, d
 
 ## Content rules
 
+Always write "russia" and "russian" in lowercase, at the start of a sentence too (owner's rule).
+
 The repo is public. Never publish: phone numbers, private email addresses, "open to work", private repository links or contents, machine hostnames, account names, ToolSense customers, issue numbers or internal metrics. Numbers on the page carry an "as of" date.
 
 ## Commands
