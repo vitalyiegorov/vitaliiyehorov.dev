@@ -9,10 +9,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="type/gravitas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="type/commissioner.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=34d775ed">
-<link rel="modulepreload" href="app.js?v=34d775ed">
+<link rel="stylesheet" href="style.css?v=02d7543d">
+<link rel="modulepreload" href="app.js?v=02d7543d">
 <script>document.documentElement.classList.remove("flat")</script>
-<script>{const E=window.early={};E.pictures=["pano.webp?v=34d775ed","clouds.webp?v=34d775ed"].map(f=>{const i=new Image();i.crossOrigin='anonymous';i.fetchPriority='low';i.src=f;return i});for(const f of ["orchestra.bin?v=34d775ed","m/sudoku-far.glb.gz?v=34d775ed","m/budgie-far.glb.gz?v=34d775ed","m/pony-far.glb.gz?v=34d775ed","m/trustme-far.glb.gz?v=34d775ed","m/rnw-far.glb.gz?v=34d775ed","m/unyoke-far.glb.gz?v=34d775ed","m/jointlens-far.glb.gz?v=34d775ed"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}</script>
+<script>{const E=window.early={};E.pictures=["pano.webp?v=02d7543d","clouds.webp?v=02d7543d"].map(f=>{const i=new Image();i.crossOrigin='anonymous';i.fetchPriority='low';i.src=f;return i});for(const f of ["orchestra.bin?v=02d7543d","m/sudoku-far.glb.gz?v=02d7543d","m/budgie-far.glb.gz?v=02d7543d","m/pony-far.glb.gz?v=02d7543d","m/trustme-far.glb.gz?v=02d7543d","m/rnw-far.glb.gz?v=02d7543d","m/unyoke-far.glb.gz?v=02d7543d","m/jointlens-far.glb.gz?v=02d7543d"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}</script>
 </head>
 <body>
 <a class="skip" href="#list">Go to the plain list of work</a>
@@ -24,12 +24,12 @@
 <nav id="way" aria-label="Chapters"><button id="prev" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button><div><b id="where" aria-live="polite">Swipe or scroll</b><a href="#hero" data-from="0" aria-current="step"><span>Start</span></a><a href="#method" data-from="1" data-of="3"><span>How I work</span></a><a href="#solos" data-from="4" data-of="6"><span>Projects</span></a><a href="#inside" data-from="10"><span>Career</span></a><a href="#year" data-from="13" data-of="2"><span>One year</span></a><a href="#programme" data-from="15"><span>All projects</span></a><a href="#contact" data-from="17"><span>Contact</span></a></div><button id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></nav>
 <main>
 <div class="shade" aria-hidden="true"></div>
-<div id="stage" aria-hidden="true"><div class="top"></div><div id="film"><picture><source media="(min-aspect-ratio: 1/1)" srcset="still-wide.webp?v=34d775ed"><source media="(min-aspect-ratio: 5/8)" srcset="still-pad.webp?v=34d775ed"><img src="still-phone.webp?v=34d775ed" width="820" height="1653" alt="" fetchpriority="high" decoding="sync"></picture><canvas id="world"></canvas></div></div>
+<div id="stage" aria-hidden="true"><div class="top"></div><div id="film"><picture><source media="(min-aspect-ratio: 1/1)" srcset="still-wide.webp?v=02d7543d"><source media="(min-aspect-ratio: 5/8)" srcset="still-pad.webp?v=02d7543d"><img src="still-phone.webp?v=02d7543d" width="820" height="1653" alt="" fetchpriority="high" decoding="sync"></picture><canvas id="world"></canvas></div></div>
 <div id="lvh" aria-hidden="true"></div>
 <section id="hero" class="cream" data-scene="opening" data-at="0"><i class="at" style="top:calc(var(--g)*0)"></i><div class="stage pin">
   <h1 translate="no">Vitalii<br>Yehorov</h1>
   <p class="lede">I lead engineers and a fleet of AI agents. Both ship to production.</p>
-  <p class="fact">Engineering Manager at ToolSense. Based in Vienna.</p></div>
+  <p class="fact">Engineering Manager at ToolSense. Based in Vienna.</p><!-- ukraine badge --></div>
 </section>
 <section id="method" class="cream" aria-label="How I work with agents"><i class="at" style="top:calc(var(--g)*0.5)"></i><i class="at" style="top:calc(var(--g)*1.5)"></i><i class="at" style="top:calc(var(--g)*2.5)"></i>
   <div class="stage">
@@ -84,6 +84,7 @@
       <li><h3>rnw-community</h3><p>23 npm packages for NestJS and React Native. The most used one had 580k downloads in the past month (December 2026). Open source, TypeScript.</p><p class="links"><a href="https://github.com/rnw-community/rnw-community">Source</a><a href="https://www.npmjs.com/org/rnw-community">npm</a></p></li>
       <li><h3>react-native-linux</h3><p>React Native for desktop Linux. Fabric, Skia and Vulkan on Wayland. Open source, MIT.</p><p class="links"><a href="https://github.com/react-native-linux/react-native-linux">Source</a></p></li>
       <li><h3>Agent tooling</h3><p>33 pull requests to t3code by December 2026, plus work on simlock, agent-device and simslim.</p><p class="links"><a href="https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Avitalyiegorov">t3code</a><a href="https://github.com/callstackincubator/simlock">simlock</a><a href="https://github.com/callstack/agent-device">agent-device</a><a href="https://github.com/MobAI-App/simslim">simslim</a></p></li>
+      <li><!-- ukraine section --></li>
       <li class="credit"><p>Knee bones: <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>; bent, cut, smoothed and repainted. The joint is an illustration.</p></li>
     </ul>
   </div>
@@ -96,6 +97,6 @@
 </section>
 </main>
 <script>addEventListener('scroll',()=>document.documentElement.classList.toggle('at-end',document.querySelector('main').getBoundingClientRect().bottom<innerHeight*1.12),{passive:true})</script>
-<script type="module" src="app.js?v=34d775ed" onerror="document.documentElement.classList.add('flat')"></script>
+<script type="module" src="app.js?v=02d7543d" onerror="document.documentElement.classList.add('flat')"></script>
 </body>
 </html>

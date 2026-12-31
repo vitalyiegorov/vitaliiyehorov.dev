@@ -21,6 +21,7 @@
         ".agents/**",
         ".claude/**",
         "public/**",
+        "worlds/**",
         "src/world/html/**",
         "bun.lock",
         "skills-lock.json",

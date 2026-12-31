@@ -1,0 +1,103 @@
+@font-face{font-family:Stencil;src:url(stencil.woff2);font-display:swap;font-weight:700}
+@font-face{font-family:Barlow;src:url(body.woff2);font-display:swap}
+@font-face{font-family:Label;src:url(label.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{--ink:#0d3440;--side:max(24px,5vw,env(safe-area-inset-left),env(safe-area-inset-right));color:var(--ink);background:var(--edge,#f2c9a4);font:18px/1.32 Barlow,sans-serif;-webkit-text-size-adjust:100%}
+a,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit;text-underline-offset:.22em;text-decoration-thickness:1.4px}
+button{border:none;background:none;cursor:pointer;padding:0}
+button,a{font:700 18px/1 Label,sans-serif}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px;border-radius:4px}
+h1,h2,h3{font:700 clamp(36px,min(11.6vw,6.2svh),76px)/1 Stencil,serif;letter-spacing:-.02em}
+h1{font-size:clamp(38px,min(12.6vw,6.8svh),92px)}
+h1 a,h2 a{font:inherit;min-height:0;text-decoration-thickness:.05em}h2:has(a)+.when{margin-top:18px}
+p{max-width:35ch;text-wrap:pretty;margin-top:7px}
+p a{font:inherit;min-height:0;min-width:0;display:inline;padding-block:12px}
+.when span{flex-basis:100%}.when{display:flex;flex-wrap:wrap;column-gap:.9em;font:700 18px/1.25 Label,sans-serif}
+.links{display:flex;align-items:center;flex-wrap:wrap;column-gap:22px}
+.links a{justify-content:flex-start;min-width:0;position:relative}
+.links a::after{content:"";position:absolute;inset:0 -11px}
+#s15 h2{font-size:clamp(66px,min(19vw,10svh),150px)}
+.links .mail{flex-basis:100%;font-size:clamp(22px,min(6.4vw,2.1vw + 12px),34px);min-height:56px}
+.scene{min-height:100lvh;position:relative;background:var(--still) center/100% 100% no-repeat,#f2c9a4;padding:calc(max(10px,env(safe-area-inset-top)) + 52px) var(--side) 0}
+[data-dark]{color:#fff4dc}
+.stage,.bar,.helm,.leg{display:none}
+.fallback{position:absolute;z-index:2;left:var(--side);top:max(6px,env(safe-area-inset-top));display:flex;gap:20px}
+
+.live .fallback{display:none}
+.live .story{--bleed:0px;position:relative;height:calc((var(--last) + 1) * 100lvh);touch-action:pan-y pinch-zoom}
+.live .stage{display:block;position:sticky;top:0;height:100lvh;overflow:clip;visibility:hidden;pointer-events:none;margin-bottom:-100lvh}
+.stage>*{position:absolute;left:0;width:100%;top:calc(-1 * var(--bleed));height:calc(100% + 2 * var(--bleed));visibility:visible}
+.still{opacity:0}
+.still.active{opacity:1;background:var(--still) center/100% 100% no-repeat}
+canvas{opacity:0;transition:opacity .5s ease-out}
+.story[data-ready] canvas{opacity:1}
+.story.painted .still{display:none}
+.live .leg{position:absolute;display:block;height:1px;width:1px;scroll-snap-align:start;scroll-snap-stop:always}
+.live .ledger{scroll-snap-align:end}
+html.live.finger-ride{scroll-snap-type:y mandatory}
+.live .story.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
+
+/* One pinned layer for the whole journey: every stop's words lie in it, and only the nearest stop's are lit. */
+.live .pin{position:sticky;top:0;height:100svh;overflow:clip;visibility:hidden;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.live .scene{position:absolute;inset:0 0 auto;min-height:0;height:auto;background:none;visibility:hidden;scroll-margin:0}
+.live .words{position:relative;opacity:0;width:fit-content;will-change:opacity,transform}
+.live .scene[data-words]{visibility:visible}
+.live .scene[data-words] .words{opacity:1}
+.live .scene[data-words] a,.bar a,.bar button,.helm button{pointer-events:auto}
+.live .bar,.live .helm{visibility:visible;display:flex;align-items:center;position:absolute;inset-inline:var(--side);transition:color .3s}
+.bar{gap:20px;top:max(6px,env(safe-area-inset-top))}
+.bar a,.fallback a{text-decoration:none}
+.tools{display:flex;align-items:center;margin-left:auto;margin-right:-11px}
+.tools{transition:opacity .5s}.story:not([data-ready]) .tools{visibility:hidden;opacity:0}
+@media(max-width:359px){.bar,.fallback{gap:12px}.bar a[href]:first-child{display:none}}
+.dark .bar{color:#fff4dc}
+.live .helm{width:min(100% - 2*var(--side),340px);margin-inline:auto}
+.helm{bottom:max(10px,env(safe-area-inset-bottom));gap:2px;padding:0 4px;color:#fff6e2;background:#042839d0;border-radius:26px;height:50px}
+#back svg{transform:rotate(180deg)}#next svg{transition:transform .25s}#next.down svg{transform:rotate(90deg)}
+button:disabled{opacity:.4;cursor:default}
+.route{flex:1;text-align:center;font:700 16px/1 Label,sans-serif;font-variant-numeric:tabular-nums}
+.track{display:flex;gap:5px;max-width:230px;margin:7px auto 0}
+.track i{flex:1;height:3px;border-radius:2px;overflow:hidden;background:#fff6e24d}
+.track b{display:block;height:100%;border-radius:2px;background:#ffce4a;transform:scaleX(0);transform-origin:0 50%}
+#sound[aria-pressed="false"] .listen,#sound[aria-pressed="true"] .mute{display:none}
+
+.ledger{background:#0b3645;color:#ffeed0;padding:4.5rem var(--side) max(4rem,env(safe-area-inset-bottom));position:relative}
+.pages{max-width:980px;margin:auto}
+.ledger h2{padding-bottom:.5em;scroll-margin-top:4.5rem}
+article{border-top:1px solid #ffeed040;padding:1.3rem 0;display:grid;grid-template-columns:34% auto;gap:14px}
+article p,footer p{max-width:58ch;margin-top:0}
+article h3{font-size:clamp(25px,3vw,34px)}
+footer{border-top:1px solid #ffeed040;padding-top:3rem;margin-top:1.5rem}
+.credit{font-size:14px;line-height:1.45;margin:2rem 0 0;opacity:.8}.credit a{display:inline;font-size:inherit;padding:0;min-height:0}
+
+@supports(-webkit-touch-callout:none){
+.live .story{--bleed:90px;will-change:opacity;height:calc((var(--last) + 1) * 100lvh + (100lvh - 100svh) + 60px)}
+.live .stage{overflow:clip visible;-webkit-touch-callout:none}
+.live .stage>*,.live .pin{will-change:transform}
+.live .still.active{background:linear-gradient(var(--edge,#f2c9a4) var(--bleed),transparent calc(var(--bleed) + 80px)),var(--still) center/100% 100lvh no-repeat}
+.live .still.active::after{content:"";position:absolute;inset:auto 0 0;height:var(--bleed);background:var(--still) center bottom/100% 1600% no-repeat}
+}
+@media(min-width:700px) and (max-aspect-ratio:11/10){html{font-size:22px}button,a,.when{font-size:21px}.words{max-width:86vw}.links{column-gap:30px}.track{max-width:330px}}
+@media(min-width:700px) and (min-aspect-ratio:11/10),(min-aspect-ratio:3/2){
+.words{max-width:37vw}
+.scene{padding-top:max(64px,24svh)}
+h1{font-size:clamp(38px,min(6.4vw,13svh),118px);max-width:7ch}
+h2{font-size:clamp(34px,min(5vw,11svh),88px)}
+.ledger h2{font-size:clamp(34px,5vw,72px)}
+p{font-size:clamp(17px,1.5vw,25px)}.when{font-size:clamp(17px,1.4vw,23px)}
+.links{column-gap:26px}
+.scene .links{margin-top:10px}.live .helm{margin-inline:0;width:min(37vw,320px);bottom:max(18px,5svh)}
+#s15 h2{font-size:clamp(64px,min(9.6vw,20svh),170px)}
+}
+@media(max-width:680px){article{display:block}article h3{margin-bottom:8px}}
+@media(max-height:680px) and (max-aspect-ratio:11/10){html{font-size:17px;line-height:1.26}p{margin-top:4px}.scene{padding-top:calc(max(2px,env(safe-area-inset-top)) + 46px)}.bar{top:max(1px,env(safe-area-inset-top))}}
+@media(max-height:570px),(max-width:360px){html{font-size:16px;--side:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}button,a,.when{font-size:16px}.links{column-gap:16px}h1,h2{font-size:33px}}
+@media(max-height:500px) and (min-aspect-ratio:3/2){.words{max-width:46vw}.words p{font-size:16px;margin-top:2px}.scene{padding-top:48px}.live .helm{width:40vw;bottom:4px;height:44px}h1,h2{font-size:30px;max-width:none}.links a{min-height:38px}}
+@media(hover:hover){a:hover{text-decoration:underline;text-decoration-thickness:2.5px}button:not(:disabled):hover{opacity:.75}}
+/* The 3D is still on its way after half a second: the cue says so in its own place. Swipes count all along. It ends by itself, and with the first live picture. */
+#hint{display:block;position:relative}
+.live:has(.story:not([data-ready])[data-now="0"]) #hint{animation:hush 12s .5s}
+.live:has(.story:not([data-ready])[data-now="0"]) #hint::after{content:"Casting off";position:absolute;inset:0;color:#fff8e8;opacity:0;animation:sign 12s .5s}
+@keyframes hush{4%,96%{color:#0000}}
+@keyframes sign{4%,96%{opacity:1}}

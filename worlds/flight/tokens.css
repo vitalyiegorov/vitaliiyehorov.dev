@@ -1,0 +1,12 @@
+@font-face{font-family:Anton;src:url(./anton.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Hanken;src:url(./hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{
+ --color-ink:oklch(25% .055 247);--color-accent:oklch(43% .165 31);
+ --color-paper:oklch(96% .044 84);--color-sky:oklch(84% .089 204);--color-rule:oklch(64% .05 248);
+ --font-display:Anton,Impact,sans-serif;--font-body:Hanken,sans-serif;
+ --color-shadow:oklch(26% .057 245 / .16);
+ --gutter:max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right));
+ --safe:max(env(safe-area-inset-top),1.8svh);
+ --bottom:max(env(safe-area-inset-bottom),4.6svh);
+ --ease-out:cubic-bezier(.23,1,.32,1);--dur:150ms
+}

@@ -10,8 +10,8 @@
   <link rel="preload" href="./fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./tokens.css">
-  <link rel="stylesheet" href="./styles.css?v=7dddcdcf">
-  <script>{const E=window.early={};E.pictures=["./assets/valley.webp?v=7dddcdcf","./assets/alpenglow.webp?v=7dddcdcf"].map(f=>{const i=new Image();i.crossOrigin='anonymous';i.fetchPriority='low';i.src=f;return i});for(const f of ["./assets/train.glb?v=7dddcdcf","./assets/sudoku.glb?v=7dddcdcf","./assets/budgie.glb?v=7dddcdcf","./assets/pony.glb?v=7dddcdcf"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}</script>
+  <link rel="stylesheet" href="./styles.css?v=1b800c88">
+  <script>{const E=window.early={};E.pictures=["./assets/valley.webp?v=1b800c88","./assets/alpenglow.webp?v=1b800c88"].map(f=>{const i=new Image();i.crossOrigin='anonymous';i.fetchPriority='low';i.src=f;return i});for(const f of ["./assets/train.glb?v=1b800c88","./assets/sudoku.glb?v=1b800c88","./assets/budgie.glb?v=1b800c88","./assets/pony.glb?v=1b800c88"])(E[f]=fetch(f,{priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(f+' '+r.status)))).catch(()=>{})}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,12 +24,12 @@
     <div id="stage" aria-hidden="true">
       <div id="world">
         <picture>
-          <source media="(min-aspect-ratio: 1/1) and (max-height: 560px)" srcset="./assets/poster-side.webp?v=7dddcdcf" type="image/webp">
-          <source media="(min-width: 768px), (min-aspect-ratio: 1/1)" srcset="./assets/poster-desktop.webp?v=7dddcdcf" type="image/webp">
+          <source media="(min-aspect-ratio: 1/1) and (max-height: 560px)" srcset="./assets/poster-side.webp?v=1b800c88" type="image/webp">
+          <source media="(min-width: 768px), (min-aspect-ratio: 1/1)" srcset="./assets/poster-desktop.webp?v=1b800c88" type="image/webp">
           <img
             id="poster-img"
             class="poster-img"
-            src="./assets/poster-phone.webp?v=7dddcdcf"
+            src="./assets/poster-phone.webp?v=1b800c88"
             alt=""
             decoding="async"
             fetchpriority="high"
@@ -48,7 +48,7 @@
         </header>
         <canvas id="board" aria-hidden="true"></canvas>
         <div class="caps">
-<article class="cap on" aria-label="Vitalii Yehorov"><h1 class="big"><span class="sr">Vitalii Yehorov. </span>I lead engineers and a fleet of AI agents. Both ship to production.</h1><p>Engineering Manager at ToolSense. Based in Vienna.</p><div class="world-controls" role="group" aria-label="Miniature train controls">
+<article class="cap on" aria-label="Vitalii Yehorov"><h1 class="big"><span class="sr">Vitalii Yehorov. </span>I lead engineers and a fleet of AI agents. Both ship to production.</h1><p>Engineering Manager at ToolSense. Based in Vienna.</p><!-- ukraine badge --><div class="world-controls" role="group" aria-label="Miniature train controls">
     <button id="btn-bell" class="world-btn world-btn--bell" type="button">
       <svg class="bell-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       <span>Ring the bell</span>
@@ -222,6 +222,7 @@
           </div>
         </div>
 
+        <!-- ukraine section -->
         <p class="credit">Knee bones: <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>; bent, cut, smoothed and repainted. The joint is an illustration.</p>
         <footer class="site-footer">
           <span>Vitalii Yehorov. Based in Vienna. Languages: English, Ukrainian.</span>
@@ -231,6 +232,6 @@
     </section>
   </main>
 
-  <script type="module" src="./app.js?v=7dddcdcf"></script>
+  <script type="module" src="./app.js?v=1b800c88"></script>
 </body>
 </html>

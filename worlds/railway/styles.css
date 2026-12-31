@@ -1,0 +1,732 @@
+/* Self-hosted SIL OFL 1.1 fonts (zero external CDN requests) */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./fonts/bricolage-latin.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/dmsans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/jbmono-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #89788b; /* The evening zenith of the first scene, behind iOS Safari status bar at scroll 0 */
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+
+/* Below the ride Safari paints this colour behind its toolbar and past the end of the page. */
+html.below {
+  background-color: var(--color-paper);
+}
+
+body {
+  margin: 0;
+  min-height: 100lvh;
+  background-color: transparent;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--space-4);
+  z-index: var(--z-skip);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-ink);
+  color: var(--color-ink-light);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  top: max(var(--space-4), env(safe-area-inset-top));
+}
+
+/* Visible instant focus rings (never animated, >= 3:1 contrast) */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* iOS 26 Safari layered stage: sticky overscanned #world behind both Safari bars (NEVER position:fixed) */
+main {
+  position: relative;
+}
+
+.shade {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  pointer-events: none;
+}
+
+#stage {
+  position: absolute;
+  /* The directory follows inside main: stop above its end, or on iPhone the scene sticks out below the footer. */
+  inset: 0 0 200px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#world {
+  --over: 0px;
+  position: sticky;
+  top: calc(-1 * var(--over));
+  height: calc(100lvh + 2 * var(--over));
+  margin-block: calc(-1 * var(--over));
+  width: 100%;
+  pointer-events: none;
+  background: linear-gradient(180deg, #89788b 0%, #869eb2 44%, #e5be9e 76%, #506c38 100%);
+}
+
+#world picture {
+  position: absolute;
+  inset: var(--over) 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-out);
+}
+
+#world picture.is-hidden {
+  opacity: 0;
+}
+
+.poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+}
+
+#scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@supports (-webkit-touch-callout: none) {
+  #world {
+    --over: 90px;
+  }
+  #stage::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 72px;
+    background: linear-gradient(#89788b, transparent);
+    z-index: 4;
+    pointer-events: none;
+  }
+}
+
+.world-btn {
+  pointer-events: auto;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid oklch(98% 0.01 80 / 0.48);
+  background: oklch(97% 0.008 90 / 0.84);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 20px oklch(18% 0.03 240 / 0.16), inset 0 1px 0 oklch(100% 0 0 / 0.65);
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out);
+  touch-action: manipulation;
+}
+
+.world-btn--bell {
+  background: var(--color-accent);
+  border-color: oklch(72% 0.14 78 / 0.65);
+  color: var(--color-ink-light);
+  box-shadow: 0 8px 22px oklch(35% 0.16 26 / 0.32), inset 0 1px 0 oklch(92% 0.06 60 / 0.42);
+}
+
+.world-btn--icon {
+  padding: 0 0.85rem;
+}
+
+.world-btn:active {
+  transform: scale(0.96);
+}
+
+.world-btn.is-ringing .bell-icon {
+  animation: bell-shake 260ms var(--ease-out);
+}
+
+@keyframes bell-shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(18deg); }
+  55% { transform: rotate(-14deg); }
+  80% { transform: rotate(7deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.world-btn[hidden],
+.world-btn svg[hidden],
+[hidden] {
+  display: none !important;
+}
+
+
+
+
+
+@media (hover: hover) and (pointer: fine) {
+  .world-btn:hover {
+    transform: translateY(-1px);
+  }
+  .world-btn--bell:hover {
+    background: var(--color-accent-dark);
+  }
+}
+
+/* Top transparent navigation (z-index 3, zero background so Safari status bar stays transparent!) */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  width: 100%;
+  padding-top: max(var(--space-2), env(safe-area-inset-top));
+  padding-inline: max(var(--space-4), env(safe-area-inset-left)) max(var(--space-4), env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  pointer-events: none;
+}
+
+.brand-mark {
+  pointer-events: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-light);
+  text-decoration: none;
+  text-shadow: 0 1px 8px oklch(16% 0.03 240 / 0.35);
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.top-nav a {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-ink-light);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  text-shadow: 0 1px 8px oklch(16% 0.03 240 / 0.35);
+  transition: background-color var(--dur-ui) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+.top-nav a:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .top-nav a:hover {
+    background: oklch(98% 0.01 80 / 0.22);
+  }
+}
+
+/* ==========================================================================
+   CHAPTER 5: QUIET FINAL DIRECTORY (All Remaining Projects & Links Plainly Listed)
+   ========================================================================== */
+
+.directory {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-top: 1px solid var(--color-rule);
+  padding-top: var(--space-12);
+  padding-inline: max(var(--space-5), env(safe-area-inset-left)) max(var(--space-5), env(safe-area-inset-right));
+  padding-bottom: max(var(--space-16), calc(env(safe-area-inset-bottom) + 5rem));
+}
+
+.directory-inner {
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.directory-head {
+  max-width: 40rem;
+  margin-bottom: var(--space-8);
+}
+
+.directory-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: normal;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.directory-head p {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-muted);
+}
+
+.dir-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.dir-group h3 {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: normal;
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.dir-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.dir-item {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-solid);
+  border: 1px solid var(--color-rule);
+}
+
+.dir-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.dir-item h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: normal;
+  font-size: 1.125rem;
+  color: var(--color-ink);
+}
+
+.dir-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.credit {
+  margin-top: var(--space-6);
+  max-width: 68ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.credit a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.dir-item p {
+  margin: var(--space-2) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.dir-links {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.dir-links a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  white-space: nowrap;
+}
+
+.dir-facts {
+  margin-top: var(--space-10);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.site-footer {
+  margin-top: var(--space-10);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   DESKTOP COMPOSITION (>= 820px) — Own Asymmetric Framing Over Wide 3D Canvas!
+   ========================================================================== */
+
+@media (min-width: 820px) {
+  .site-header {
+    padding-top: var(--space-6);
+    padding-inline: var(--space-10);
+  }
+
+  .chapter--hero {
+    padding-top: max(5.2rem, calc(env(safe-area-inset-top) + 4.4rem));
+    padding-inline: var(--space-10);
+  }
+
+  .chapter--career {
+    padding-inline: var(--space-10);
+    align-items: flex-start;
+  }
+
+  .chapter--work {
+    padding-inline: 0;
+  }
+
+  .strip-bar {
+    padding-inline: var(--space-10);
+  }
+
+  .work-strip {
+    padding-inline: var(--space-10);
+    scroll-padding-inline: var(--space-10);
+    gap: var(--space-6);
+  }
+
+  .work-panel {
+    flex: 0 0 calc(100% - 140px); /* Generous desktop peek of next stop! */
+    align-items: flex-start;
+  }
+
+  .chapter--method {
+    padding-inline: var(--space-10);
+    align-items: flex-start;
+  }
+
+  .chapter--contact {
+    padding-inline: var(--space-10);
+    align-items: flex-start;
+  }
+
+  .dir-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dir-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: Reduced Motion, Reduced Transparency & High Contrast
+   ========================================================================== */
+
+@media (prefers-reduced-transparency: reduce) {
+  .station-card,
+  .world-btn,
+  .strip-status,
+  .strip-arrow {
+    background: var(--color-surface-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .station-card,
+  .world-btn,
+  .strip-status,
+  .strip-arrow {
+    background: var(--color-paper);
+    border: 2px solid var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+  .world-btn:active,
+  .chip-link:active,
+  .strip-arrow:active {
+    transform: none;
+  }
+}
+
+
+.world-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#line{position:relative;touch-action:pan-y pinch-zoom;cursor:grab}
+#line.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.leg{width:1px;pointer-events:none}
+.ride{position:sticky;top:0;z-index:2;height:100svh;margin-bottom:-100svh;padding:max(.25rem,env(safe-area-inset-top)) max(1.1rem,env(safe-area-inset-right)) max(.6rem,env(safe-area-inset-bottom)) max(1.1rem,env(safe-area-inset-left));display:flex;flex-direction:column;color:var(--color-ink-light)}
+.site-header{position:static;padding:0;flex:none}
+.brand-mark{justify-content:flex-start}
+.top-nav a:last-child{margin-right:-.75rem}
+#board{display:block;width:100%;max-width:34rem;flex:none;border-radius:.35rem;box-shadow:0 .5rem 1rem -.15rem #10182455}
+.caps{position:relative;flex:1;pointer-events:none}
+.cap{position:absolute;inset:auto 0 0;max-width:32rem;visibility:hidden;transition:visibility 0s .2s;text-wrap:pretty;text-shadow:0 1px 14px #0c1a12b0,0 0 3px #0c1a1270}
+.cap.on{visibility:visible;transition-delay:0s;pointer-events:auto}
+.cap :is(h1,h2,p){margin:0}
+.cap h2,.cap .big{font:700 clamp(1.5rem,6.4vw,2.35rem)/1.12 var(--font-display);letter-spacing:-.025em}
+.cap p:not(.big){font-size:clamp(1.05rem,4.3vw,1.25rem);line-height:1.35;font-weight:500;margin-top:.35rem}
+.cap .w{opacity:0;transform:translate(10px,-16px) scale(1.06);transition:opacity .17s ease-in,transform .17s ease-in}
+.cap span.w{display:inline-block}
+.cap p.w{transform:translateY(-16px)}
+.cap.on:not(.approaching) .w{opacity:1;transform:none;transition:opacity .5s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i)*26ms + .24s)}
+.cap.on.approaching{visibility:hidden;pointer-events:none;transition:none}
+.cap.on.approaching .w{opacity:0;transition:none}
+.cap:not(.on) .w{--i:0}
+.tickets{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.tickets+.tickets{margin-top:.45rem}
+.tickets a{--cut:radial-gradient(circle at 0 50%,#0000 .36rem,#000 .4rem) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 .36rem,#000 .4rem) right/51% 100% no-repeat;-webkit-mask:var(--cut);mask:var(--cut);display:inline-flex;align-items:center;min-height:46px;padding:0 1.05rem;background:#fff1d6;color:#1b232b;font-weight:700;text-decoration:none;text-shadow:none;border-radius:.3rem;white-space:nowrap}
+.tickets:not(.tickets+.tickets) a:first-child{background:#c82b20;color:#fff6e8}
+.tickets a:active{transform:scale(.96)!important;transition-delay:0s!important}
+#route{position:relative;flex:none;display:flex;align-items:center;gap:.4rem;margin-top:.7rem;max-width:34rem;padding-bottom:1.35rem}
+#route button{flex:none;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:#1b232bd9;color:#fff6e8;cursor:pointer;touch-action:manipulation;transition:opacity .2s,transform .13s}
+#route button:active{transform:scale(.93)}
+#route button:disabled{opacity:.35}
+#route-back{margin-left:-.2rem}#route-next{margin-right:-.2rem}
+.rail{position:relative;flex:1;height:22px;margin-inline:1.1rem}
+.rail:before{content:"";position:absolute;inset:auto -.6rem 2px;height:8px;border-top:2px solid #fff6e8;background:repeating-linear-gradient(90deg,#fff6e8b0 0 2px,#0000 2px 9px);filter:drop-shadow(0 1px 3px #0c1a12)}
+#route-dots i{position:absolute;bottom:-9px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff6e870}
+#route-dots i.on{background:#f4c25b}
+#route-train{transition:transform .35s var(--ease-out);position:absolute;left:-17px;bottom:9px;height:22px;filter:drop-shadow(0 1px 3px #0c1a12)}
+#hint{position:absolute;inset:auto 0 0;margin:0;text-align:center;font-size:.875rem;font-weight:600;text-shadow:0 1px 8px #0c1a12}
+@media(min-aspect-ratio:1/1){.ride{padding-inline:max(4vw,1.5rem,env(safe-area-inset-left)) max(4vw,1.5rem,env(safe-area-inset-right))}#board{width:min(40vw,33rem);margin-top:.5rem}.caps{max-width:36rem}#route{width:min(46vw,33rem)}}
+@media(max-height:560px){#board{width:min(100%,19rem)}.cap h2,.cap .big{font-size:1.2rem}.cap p:not(.big){font-size:1rem}}
+/* A phone held sideways: everything beside the train, in what the bars leave of the height. */
+@media(min-aspect-ratio:1/1) and (max-height:560px){
+  .ride{padding-bottom:.25rem}
+  #board{width:15rem;margin:-2.6rem 0 0 3rem}
+  .caps{max-width:48vw}
+  .cap{isolation:isolate}
+  .cap::before{content:"";position:absolute;z-index:-1;inset:-1.6rem -2.6rem -1.6rem -4rem;background:radial-gradient(closest-side,#0c1a12b8 45%,#0c1a1200)}
+  .cap h2,.cap .big{font-size:1.05rem}
+  .cap p:not(.big),.cap:first-child p{font-size:.875rem;margin-top:.2rem}
+  .tickets,.world-controls{gap:.35rem;margin-top:.45rem}
+  .cap:has(.tickets+.tickets){display:flex;flex-wrap:wrap;column-gap:.35rem}
+  .cap:has(.tickets+.tickets) h2{flex-basis:100%}
+  .world-controls button{min-width:44px;justify-content:center;padding-inline:.5rem;font-size:.8125rem}
+  #btn-tilt svg{display:none}
+  .tickets a,.tickets:has(>a:nth-child(4)) a{min-width:44px;min-height:44px;justify-content:center;padding-inline:.5rem;font-size:.8125rem}
+  #route{margin-top:.35rem;padding-bottom:1.1rem}
+  #hint{display:none}
+  .poster-img{object-position:70%}
+}
+@media(prefers-reduced-motion:reduce){.cap,.cap .w,.cap.on:not(.approaching) .w{transition:none;filter:none;transform:none}}
+#hint{transition:opacity .3s}#route.hinted #hint{opacity:0;visibility:hidden}
+.site-header a{text-shadow:0 0 2px #101c26,0 1px 4px #101c26,0 0 14px #101c26}
+.ride,.caps{visibility:hidden}.ride>*:not(.caps){visibility:visible}
+/* A wide visible box at the top edge, even an empty one, makes iPhone Safari paint the status bar flat: only the words themselves may be seen there. */
+/* no box of its own: the name stays for VoiceOver when the wide box inside is hidden */
+.site-header nav{display:contents}
+@supports(-webkit-touch-callout:none){.ride>.site-header,.top-nav{visibility:hidden}.brand-mark,.top-nav a{visibility:visible}}
+
+#world{-webkit-touch-callout:none}
+/* A 100px wheel step must clear the controller's 15% threshold even
+   on a tall display. Preserve the final viewport above the directory. */
+.leg:not(#contact){max-height:640px}
+
+/* Four destinations share the same rail on a standard phone. Keep the
+   46px tap height and allow wrapping on small or zoomed screens. */
+@media(max-width:540px) and (orientation:portrait){
+  .tickets:has(>a:nth-child(4)){gap:.3rem}
+  .tickets:has(>a:nth-child(4)) a{font-size:.875rem;padding-inline:.63rem}
+  .cap:has(>.tickets) .big{font-size:clamp(1.28rem,5.75vw,1.5rem)}
+}
+
+
+/* Preserve the engine's full silhouette when Safari shows the tilt prompt.
+   Keep the touch targets full height even on the shortest screens. */
+#world picture{overflow:hidden}
+.poster-img{position:absolute;max-width:none}
+@media (orientation:portrait) and (max-width:540px){
+  .world-controls{gap:.35rem;margin-top:.7rem}
+  .world-btn{padding-inline:.6rem;gap:.32rem;font-size:.875rem;min-width:44px;justify-content:center}
+  .world-btn--icon{padding-inline:.55rem}
+  .cap:first-child .big,.cap:last-child .big{font-size:clamp(1.25rem,6.1vw,1.58rem)}
+  .cap:first-child p{font-size:1rem;line-height:1.28}
+}
+@media (orientation:portrait) and (max-width:390px){
+  .tilt-detail{display:none}
+  .tickets:has(>a:nth-child(4)) a{padding-inline:.46rem}
+}
+
+#line{overscroll-behavior-x:none}
+html.finger-ride{scroll-snap-type:y mandatory}
+.leg{scroll-snap-align:start;scroll-snap-stop:always}
+#world{overflow:clip}
+
+.directory{scroll-snap-align:end}
+@media (max-width: 480px) {
+  .top-nav [href="#work"] { display: none; }
+}
+@media (max-width: 374px) {
+  .top-nav a { padding-inline: 0.375rem; font-size: 0.875rem; }
+}
+
+/* The phone picture carries no shading of its own: this is the scene's veil, on the frame it is really shown in.
+   Both fade as one, so the words never stand on a lighter picture. The desktop picture, chosen by the same query in the html, has its own. */
+#world picture::after{content:"";position:absolute;inset:calc(var(--over) * -1) 0;
+  background:linear-gradient(#1b304754,#1b30474f calc((var(--over) + 252px)*.15),#1b304747 calc((var(--over) + 252px)*.25),#1b30472a calc((var(--over) + 252px)*.5),#1b30470d calc((var(--over) + 252px)*.75),#1b304702 calc((var(--over) + 252px)*.91),#1b304700 calc(var(--over) + 252px)),linear-gradient(#0d1c1400 50.6%,#0d1c1420 59%,#0d1c1467 67.4%,#0d1c14ae 75.8%,#0d1c14cf 84.1%)}
+@media (min-width: 768px), (min-aspect-ratio: 1/1){
+  #world picture::after{content:none}
+}
+#project-count{position:absolute;inset:auto 0 0;text-align:center;font-size:.875rem;font-weight:600;text-shadow:0 1px 8px #0c1a12}
+#world:has(#project-still:not([hidden])){background:linear-gradient(#535966,#485049 38%,#19200f 74%)}
+#world:has(#project-still:not([hidden])) picture{opacity:0;transition:none}
+#project-still{position:absolute;z-index:3;left:50%;transform:translateX(-50%);height:auto;mask-image:linear-gradient(transparent,#000 17%,#000 77%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+@media(min-aspect-ratio:1/1){
+  #project-still{top:50%;left:auto;right:0;width:min(100%,160svh);transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 9%,#000 92%,transparent),linear-gradient(90deg,transparent,#000 39%,#000 94%,transparent)}
+}
+.dir-item-top h4 a{color:inherit;text-underline-offset:.2em}
+@media(max-width:350px){#route-dots i{width:5px;height:5px}}
+@media(min-aspect-ratio:1/1){
+  .cap{max-width:min(32rem,43vw)}
+}
+@media(min-aspect-ratio:1/1) and (max-height:560px){
+  .cap{max-width:48vw}
+  .tickets a,.tickets:has(>a:nth-child(4)) a{padding-inline:.42rem}
+}
+
+@media(max-width:540px) and (orientation:portrait){
+  .cap[aria-label="Unyoke"] .big,.cap[aria-label="Trust Me"] .big{font-size:clamp(1.17rem,5.25vw,1.4rem)}
+}
+/* The 3D is still on its way after half a second: the cue says so in its own place. Swipes count all along. It ends by itself, and with the first live picture. */
+:root:not(.flat):has(#world picture:not(.is-hidden)) #hint{animation:hush 12s .5s}
+:root:not(.flat):has(#world picture:not(.is-hidden)) #hint::after{content:"Raising steam";position:absolute;inset:0;color:#fff6e8;text-shadow:0 1px 8px #0c1a12;opacity:0;animation:sign 12s .5s}
+@media(scripting:none){#hint,#hint::after,.rail::after{animation:none!important}}
+@keyframes hush{4%,96%{color:#0000;text-shadow:none}}
+@keyframes sign{4%,96%{opacity:1}}
+
+/* Gold sleepers mark loading on the track. The bell remains a control. */
+:root:not(.flat):has(#world picture:not(.is-hidden)) .rail::after{
+  content:"";position:absolute;inset:auto -.6rem 2px;height:8px;
+  pointer-events:none;border-top:2px solid #ffc049;
+  background:repeating-linear-gradient(90deg,#ffbf48 0 2px,transparent 2px 9px);
+  filter:drop-shadow(0 0 3px #f1920c);
+  mask-image:linear-gradient(90deg,#000 calc(50% - 12px),transparent calc(50% + 12px));
+  mask-size:220% 100%;mask-position:100% 0;
+  animation:lay-track 12s linear .5s;
+}
+@keyframes lay-track{to{mask-position:0 0}}
+@media(prefers-reduced-motion:reduce){
+  :root:not(.flat):has(#world picture:not(.is-hidden)) .rail::after{
+    animation-duration:12s!important;
+    animation-timing-function:steps(12);
+  }
+}
+@media(min-aspect-ratio:1/1){
+  .cap:nth-child(n+7):nth-child(-n+15){isolation:isolate}
+  .cap:nth-child(n+7):nth-child(-n+15)::before{
+    content:"";position:absolute;z-index:-1;pointer-events:none;
+    inset:-4rem -5rem -4rem -7rem;
+    background:linear-gradient(90deg,#06150fba calc(100% - 5rem),transparent);
+    mask-image:linear-gradient(transparent,#000 3.8rem,#000 calc(100% - 3.8rem),transparent);
+  }
+}

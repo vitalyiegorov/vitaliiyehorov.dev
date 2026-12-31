@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grey box</title>
+<!-- A scroll story without art: three pinned scenes that pass the gate in SKILL.md. Copy its layout and motion, then replace the circle. -->
+<script>
+    // Without the class `live` the page is a plain stack of pictures and words. Every failure takes this one way back to it.
+    const root = document.documentElement, motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    const stop = () => {
+        if (!root.classList.contains('live')) return;
+        // The page gets shorter, so put the reader back: to the same scene, or to the same place below the story.
+        const story = document.querySelector('.story'), end = story?.getBoundingClientRect().bottom;
+        root.classList.remove('live');
+        root.style.removeProperty('--edge');
+        if (scrollY === 0) return;
+        if (end > 0) document.querySelector(`.scene[data-scene='${story.dataset.now}']`).scrollIntoView();
+        else scrollBy(0, story.getBoundingClientRect().bottom - end);
+    };
+    if (motion.matches) root.classList.add('live');
+    motion.addEventListener('change', stop);
+    // A story file that doesn't load ends the live story. So does a fault in its own code, through `guard` below, and a failed
+    // 3D import: `import('./stage.js').catch(stop)`. Never listen to every error on the page: an ad blocker must not end the 3D.
+    addEventListener('error', ({ target }) => { if (target.closest?.('.story, [data-story]')) stop(); }, true);
+    // The stills are always right, a half-broken stage isn't.
+    const guard = run => value => { try { run(value); } catch (error) { stop(); throw error; } };
+</script>
+<style>
+    *, ::before { box-sizing: border-box; margin: 0; }
+    html { background: var(--edge, #efe4d4); color: #14202b; font: 1.125rem/1.5 system-ui; transition: background 0.3s; }
+    a { color: inherit; }
+    h1, h2 { font-size: clamp(2rem, 8vw, 4rem); line-height: 1.05; }
+
+    /* Default: one still per scene, no script needed. Replace each gradient with a picture. */
+    [data-scene='0'] { --still: radial-gradient(circle at 50% 70%, #d9704a 0 18%, #efe4d4 18.5%); }
+    [data-scene='1'] { --still: radial-gradient(circle at 50% 70%, #4aa3d9 0 30%, #0d2a3a 30.5%); }
+    [data-scene='2'] { --still: radial-gradient(circle at 50% 70%, #58b56b 0 12%, #e3ecd9 12.5%); }
+    .scene { min-height: 100svh; background: var(--still); }
+    .scene[data-scene='1'] { color: #fff; }
+    .copy { padding: 6rem max(1.5rem, env(safe-area-inset-right)) 2rem max(1.5rem, env(safe-area-inset-left)); }
+    .stage { display: none; }
+    footer { padding: 6rem max(1.5rem, env(safe-area-inset-left)); min-height: 60rem; background: #14202b; color: #fff; }
+
+    /* `lvh` for pictures and distances, `svh` for words and buttons, never `dvh`. */
+    .live {
+        .story { --bleed: 0px; position: relative; height: calc((var(--last) + 1) * 100lvh); touch-action: pan-y pinch-zoom; }
+        .stage { display: block; position: sticky; top: 0; height: 100lvh; overflow: clip; }
+        .stage > * { position: absolute; left: 0; width: 100%; top: calc(-1 * var(--bleed)); height: calc(100% + 2 * var(--bleed)); }
+        .still { background: var(--still); opacity: 0; }
+        .story[data-now='0'] .still[data-scene='0'],
+        .story[data-now='1'] .still[data-scene='1'],
+        .story[data-now='2'] .still[data-scene='2'] { opacity: 1; }
+        canvas { opacity: 0; transition: opacity 0.4s; }
+        .story[data-ready] canvas { opacity: 1; }
+
+        /* Pinned over its whole range, which overlaps its neighbours: words never ride in from below. Empty space takes no taps. */
+        .scene {
+            position: absolute; inset-inline: 0; min-height: 0; background: none; pointer-events: none;
+            top: calc(var(--from) * 100lvh); height: calc((var(--to) - var(--from)) * 100lvh + 100svh);
+            scroll-margin-top: calc((var(--from) - var(--start)) * 100lvh);
+        }
+        .copy { position: sticky; top: 0; height: 100svh; overflow: clip; visibility: hidden; }
+        .copy > * { visibility: visible; opacity: 0; transition: opacity 0.1s; }
+        .scene[data-words] .copy > * { opacity: 1; animation: var(--entrance) 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+        .scene[data-words] a { pointer-events: auto; }
+        .scene[data-scene='0'] { --entrance: from-side; }
+        .scene[data-scene='1'] { --entrance: grow; }
+        .scene[data-scene='2'] { --entrance: turn; }
+    }
+
+    /* iPhone and iPad: run behind the bars, keep every pinned thing in a layer of its own. */
+    @supports (-webkit-touch-callout: none) {
+        .live {
+            .story { --bleed: 90px; will-change: opacity; }
+            .stage { overflow: clip visible; visibility: hidden; -webkit-touch-callout: none; }
+            .stage > * { visibility: visible; will-change: transform; }
+            .copy { will-change: transform; }
+        }
+    }
+
+    @keyframes from-side { from { opacity: 0; transform: translateX(-3rem); } }
+    @keyframes grow { from { opacity: 0; transform: scale(1.3); } }
+    @keyframes turn { from { opacity: 0; transform: perspective(50rem) rotateY(60deg); } }
+</style>
+</head>
+<body>
+<main>
+    <!-- The one table of the story, in window heights. The picture is finished from `start` to `end` and changes in between.
+         The words stay pinned `from` the end of the scene before `to` the start of the next. It is in the HTML, with the first
+         scene's words switched on, so the page is right before the script arrives. -->
+    <div class="story" data-now="0" style="--last: 3">
+        <div class="stage" aria-hidden="true">
+            <div class="still" data-scene="0"></div><div class="still" data-scene="1"></div><div class="still" data-scene="2"></div>
+            <canvas></canvas>
+        </div>
+        <section class="scene" data-scene="0" data-words style="--from: 0; --start: 0; --end: 0.2; --to: 1"><div class="copy"><h1>One idea.</h1><p><a href="#end">Start here</a></p></div></section>
+        <section class="scene" data-scene="1" style="--from: 0.2; --start: 1; --end: 1.6; --to: 2.4"><div class="copy"><h2>It changes everything.</h2><p><a href="#end">See how</a></p></div></section>
+        <section class="scene" data-scene="2" style="--from: 1.6; --start: 2.4; --end: 3; --to: 3"><div class="copy"><h2>And comes home.</h2><p><a href="#end">Go on</a></p></div></section>
+    </div>
+</main>
+<footer id="end"><h2>The normal page</h2></footer>
+<script type="module" data-story>
+    const LOOK = [{ size: 0.18, hue: '#d9704a', edge: '#efe4d4' }, { size: 0.3, hue: '#4aa3d9', edge: '#0d2a3a' }, { size: 0.12, hue: '#58b56b', edge: '#e3ecd9' }];
+    const STARTED = 0.1, WORDS = 0.12, BOUNCE = 0.05, IDLE = 0.15;
+    const story = document.querySelector('.story'), stage = document.querySelector('.stage'), canvas = document.querySelector('canvas');
+    const sections = [...document.querySelectorAll('.scene')], pen = canvas.getContext('2d');
+    const SCENES = sections.map(({ style }) => ({ start: Number(style.getPropertyValue('--start')), end: Number(style.getPropertyValue('--end')) }));
+    const LAST = SCENES.at(-1).end;
+    const damp = (from, to, rate, delta) => to + (from - to) * Math.exp(-rate * delta);
+    const state = { at: 0, place: 0, scroll: 0, lead: 0, heading: 1, farthest: 0, still: 0, last: 0, frame: 0, window: 1 };
+
+    // The finished picture that a scroll position belongs to, in the direction of travel.
+    const findRest = (scroll, heading) => {
+        const next = SCENES.findIndex(({ end }) => end >= scroll);
+        if (next < 1 || scroll >= SCENES[next].start) return scroll;
+        const [behind, ahead] = [SCENES[next - 1].end, SCENES[next].start];
+        const share = (scroll - behind) / (ahead - behind);
+        return share > (heading > 0 ? STARTED : 1 - STARTED) ? ahead : behind;
+    };
+    const follow = (scroll, delta) => {
+        const moved = Math.abs(scroll - state.scroll), further = (scroll - state.farthest) * state.heading;
+        if (further > 0 || further < -BOUNCE) { state.farthest = scroll; state.heading *= Math.sign(further); }
+        state.scroll = scroll;
+        state.still = moved > 0 ? 0 : state.still + delta;
+        state.lead = state.still > IDLE ? damp(state.lead, findRest(scroll, state.heading) - scroll, 4, delta)
+            : Math.sign(state.lead) * Math.max(Math.abs(state.lead) - moved, 0);
+        return scroll + state.lead;
+    };
+    const paint = () => {
+        const next = SCENES.findIndex(({ start }) => start > state.at), to = next < 0 ? SCENES.length - 1 : next, from = Math.max(to - 1, 0);
+        const span = Math.min(Math.max((state.at - SCENES[from].end) / (SCENES[to].start - SCENES[from].end), 0), 1);
+        const share = span * span * (3 - 2 * span), now = share < 0.5 ? from : to;
+        const { width, height } = canvas;
+        const size = (LOOK[from].size + (LOOK[to].size - LOOK[from].size) * share + Math.sin(share * Math.PI) * 0.9) * height;
+        pen.fillStyle = LOOK[from].edge; pen.fillRect(0, 0, width, height);
+        pen.fillStyle = LOOK[to].edge; pen.globalAlpha = share; pen.fillRect(0, 0, width, height); pen.globalAlpha = 1;
+        pen.fillStyle = LOOK[now].hue; pen.beginPath(); pen.arc(width / 2, height * 0.68, size / 2, 0, Math.PI * 2); pen.fill();
+        // The page colour tints Safari's bars: the scene's edge, then the footer's.
+        const edge = scrollY - state.top > (LAST + 0.9) * state.window ? '#14202b' : LOOK[now].edge;
+        if (state.edge !== edge) { state.edge = edge; root.style.setProperty('--edge', edge); }
+        story.dataset.now = now;
+    };
+    const draw = time => {
+        if (!root.classList.contains('live')) return;
+        const delta = Math.min((time - state.last) / 1000, 0.05);
+        state.last = time; state.frame = 0;
+        state.place = (scrollY - state.top) / state.window;
+        const target = follow(Math.min(Math.max(state.place, 0), LAST), delta);
+        // A long jump cuts to just before its goal, or every scene in between would flash by.
+        const near = Math.min(Math.max(state.at, target - 1.6), target + 1.6);
+        state.at = Math.abs(near - target) < 0.0005 ? target : damp(near, target, 11, delta);
+        for (const [index, { start, end }] of SCENES.entries()) {
+            const isShown = Math.min(state.at, target) >= start - WORDS && Math.max(state.at, target) <= end + WORDS;
+            sections[index].toggleAttribute('data-words', isShown);
+        }
+        paint();
+        if (state.at !== target || Math.abs(findRest(state.scroll, state.heading) - target) > 0.0005) wake();
+    };
+    const wake = () => { state.frame ||= requestAnimationFrame(guard(draw)); };
+    // Measured once per size change, never while scrolling.
+    const measure = () => {
+        if (!root.classList.contains('live')) return;
+        const ratio = Math.min(devicePixelRatio, 2), before = state.window;
+        state.window = stage.offsetHeight; state.top = story.offsetTop;
+        // Turning the phone changes every distance: stay in the same scene. Below the story the browser does it.
+        if (state.place > 0 && state.place <= LAST + 1 && before !== state.window) scrollTo(0, state.top + state.place * state.window);
+        canvas.width = canvas.offsetWidth * ratio; canvas.height = canvas.offsetHeight * ratio;
+        paint(); wake();
+    };
+
+    if (root.classList.contains('live')) {
+        canvas.addEventListener('webglcontextlost', stop);
+        // Once now: a scroll can come before the observer's first call.
+        guard(measure)();
+        new ResizeObserver(guard(measure)).observe(stage);
+        // After a turn the browser's scroll and the next frame come before the observer: measure first.
+        addEventListener('resize', guard(() => { if (stage.offsetHeight !== state.window) measure(); }));
+        addEventListener('scroll', wake, { passive: true });
+        // The browser scrolls a focused link only just into the window, which can be inside the scene before it.
+        story.addEventListener('focusin', ({ target }) => {
+            const scene = target.closest('.scene');
+            if (root.classList.contains('live') && !scene.hasAttribute('data-words') && target.matches(':focus-visible')) scene.scrollIntoView();
+        });
+        story.dataset.ready = '';
+    }
+</script>
+</body>
+</html>

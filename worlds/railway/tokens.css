@@ -1,0 +1,56 @@
+:root {
+  /* Core palette (OKLCH locked across entire page — daylight to warm sunset, never dark-mode flip) */
+  --color-sky-top: oklch(59% 0.058 242);          /* #5D7E96 alpine slate blue */
+  --color-sky-horizon: oklch(81% 0.068 52);       /* #E5BD9E warm sunset peach */
+  --color-paper: oklch(95.2% 0.006 115);          /* #EEF1EE cool limestone paper */
+  --color-paper-2: oklch(91.5% 0.008 115);        /* #E2E6E2 stepped limestone */
+  --color-surface-glass: oklch(96.5% 0.008 85 / 0.78);
+  --color-surface-solid: oklch(96.8% 0.007 90 / 0.94);
+  --color-ink: oklch(22% 0.020 240);              /* #172027 deep slate ink */
+  --color-ink-muted: oklch(38% 0.022 240);        /* #3B4954 secondary ink (AA > 6.5:1) */
+  --color-ink-light: oklch(97.5% 0.008 75);       /* #FAF6F0 crisp warm white over sky */
+  --color-accent: oklch(51% 0.195 27);            /* #C82B20 signal vermilion enamel */
+  --color-accent-dark: oklch(43% 0.175 27);       /* #A42118 pressed vermilion */
+  --color-brass: oklch(72% 0.125 78);             /* #CEA047 brushed brass */
+  --color-emerald: oklch(42% 0.095 162);          /* #1D644B budgie emerald */
+  --color-cobalt: oklch(45% 0.155 260);           /* #2457B2 suuudokuuu cobalt */
+  --color-rose: oklch(68% 0.120 355);             /* #D9728C pony blossom */
+  --color-rule: oklch(22% 0.020 240 / 0.14);
+  --color-rule-light: oklch(98% 0.01 80 / 0.28);
+  --color-focus: oklch(51% 0.195 27);
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* 4pt Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Shape consistency lock: crisp architectural miniature bevel (10px cards, 999px interactive pills) */
+  --radius-card: 12px;
+  --radius-pill: 999px;
+
+  /* Motion tokens (Emil Kowalski / Apple Fluid standards) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 130ms;
+  --dur-ui: 200ms;
+  --dur-reveal: 420ms;
+
+  /* Z-index hierarchy */
+  --z-poster: 1;
+  --z-canvas: 2;
+  --z-content: 10;
+  --z-controls: 20;
+  --z-skip: 40;
+}
