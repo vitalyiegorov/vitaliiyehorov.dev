@@ -200,3 +200,5 @@ body:not(.flat):has(#world:not(.ready)) .action::before{content:"";position:abso
 @media(max-aspect-ratio:108/100){
  main:has(#work.here) #world:is([data-view=unyoke],[data-view=jointlens]):after{height:calc(var(--over) + 37svh)}
 }
+/* upright, the statue stands where the badge would be: it goes above the button */
+@media(max-aspect-ratio:108/100){#home .ua-badge{position:absolute;left:var(--gutter);bottom:calc(var(--bottom) + 3.75rem);margin:0}}

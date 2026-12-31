@@ -9,18 +9,19 @@ const style = `<style>
 .ua-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 a.ua-badge { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 0.5em; width: max-content; min-width: 0; min-height: 0; margin: 0.6rem 0 0; padding: 0.45em 0.8em; border: 1px solid color-mix(in srgb, currentColor 32%, transparent); border-radius: 2em; background: color-mix(in srgb, currentColor 9%, transparent); color: inherit; font-size: 0.9375rem; font-weight: 600; line-height: 1.2; letter-spacing: normal; text-decoration: none; text-shadow: inherit; white-space: nowrap; }
 :where(#home) a.ua-badge { background: rgb(255 240 209 / 0.72); }
-:where(#hero) a.ua-badge { background: rgb(16 38 110 / 0.4); }
-#s0 a.ua-badge { margin-top: 0.25rem; }
+:where(#hero) a.ua-badge { margin-top: 0.35rem; background: rgb(16 38 110 / 0.4); }
+:where(#s0) a.ua-badge { margin-top: 0.25rem; background: rgb(238 205 164 / 0.85); }
 a.ua-badge::after { content: ""; position: absolute; inset: -0.5rem 0; }
 .ua-support { pointer-events: inherit; container-type: inline-size; position: relative; padding: 2.5rem 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .ua-support .ua-flag { display: block; font-size: 1.75rem; }
 #ukraine h2 { margin: 1rem 0 0.5rem; padding: 0; font-size: clamp(1.2rem, 7.2cqi, 2.75rem); font-weight: 700; font-synthesis: none; line-height: 1.1; text-transform: none; text-wrap: balance; }
 .ua-support p { max-width: 34rem; margin: 0; }
+.ua-support h2 + p { text-wrap: balance; }
 .ua-support a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .ua-support a.ua-donate { min-height: 3rem; margin: 1.25rem 0 1.5rem; padding: 0 1.25rem; border: 2px solid currentColor; border-radius: 1.5rem; color: inherit; font-weight: 700; text-decoration: none; }
 .ua-support a.ua-code { color: inherit; font-weight: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
-@media (min-width: 700px) {
-    #home a.ua-badge { margin-top: 1rem; }
+@media (min-aspect-ratio: 108/100) {
+    :where(#home) a.ua-badge { margin-top: 1rem; }
 }
 @media (orientation: landscape) and (max-height: 430px) {
     :is(#home, #hero, .cap) a.ua-badge { display: none; }

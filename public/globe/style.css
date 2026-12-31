@@ -122,3 +122,4 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stro
 .js [href="#work"].btn::before{content:"";position:absolute;top:0;bottom:0;right:0;width:calc(200% + 28px);z-index:-1;background:linear-gradient(90deg,#4468cc calc(50% - 14px),#0d1a42 calc(50% + 14px));animation:sign 12s .5s cubic-bezier(.1,.7,.2,1),gone .5s 12s forwards;transition:opacity .3s ease}
 .live [href="#work"].btn::before{opacity:0}
 @keyframes sign{96%,100%{transform:translateX(calc(50% + 14px))}}@keyframes gone{to{opacity:0}}
+.copy .ua-badge{margin-top:0}

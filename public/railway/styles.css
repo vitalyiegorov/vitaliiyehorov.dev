@@ -730,3 +730,4 @@ html.finger-ride{scroll-snap-type:y mandatory}
     mask-image:linear-gradient(transparent,#000 3.8rem,#000 calc(100% - 3.8rem),transparent);
   }
 }
+.ua-support { margin-top: 1.5rem; }
